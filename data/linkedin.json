@@ -1,0 +1,204 @@
+{
+  "education": [
+    {
+      "institution": "Gran Faculdade",
+      "program_pt": "Bacharelado em Ciência da Computação",
+      "program_en": "B.Sc. in Computer Science",
+      "period_pt": "Set 2025 – Set 2029",
+      "period_en": "Sep 2025 – Sep 2029",
+      "focus_pt": "Algoritmos, engenharia de software, sistemas distribuídos e computação científica.",
+      "focus_en": "Algorithms, software engineering, distributed systems, and scientific computing.",
+      "featured": true
+    },
+    {
+      "institution": "University of Cambridge",
+      "program_pt": "Estudos em Sustentabilidade (Sustainability Studies)",
+      "program_en": "Sustainability Studies",
+      "period_pt": "Ago – Set 2023",
+      "period_en": "Aug – Sep 2023",
+      "focus_pt": "Tecnologia, impacto socioambiental e sistemas sustentáveis.",
+      "focus_en": "Technology, socio-environmental impact, and sustainable systems.",
+      "featured": true
+    },
+    {
+      "institution": "The Hebrew University of Jerusalem",
+      "program_pt": "Aprendizado de Segunda Língua e Estudos Religiosos",
+      "program_en": "Second Language Learning & Religious Studies",
+      "period_pt": "2021",
+      "period_en": "2021",
+      "focus_pt": "Base acadêmica internacional em hebraico, contexto bíblico e humanidades.",
+      "focus_en": "International academic foundation in Hebrew, biblical context, and humanities.",
+      "featured": true
+    },
+    {
+      "institution": "Harvard Online",
+      "program_pt": "Justice",
+      "program_en": "Justice",
+      "period_pt": "2014",
+      "period_en": "2014",
+      "focus_pt": "Filosofia moral, ética pública e tomada de decisão.",
+      "focus_en": "Moral philosophy, public ethics, and decision-making.",
+      "featured": true
+    },
+    {
+      "institution": "Open Source Society University (OSSU)",
+      "program_pt": "Currículo Completo de Ciência da Computação",
+      "program_en": "Computer Science Curriculum",
+      "period_pt": "Formação contínua",
+      "period_en": "Continuous study",
+      "focus_pt": "Fundamentos de computação, matemática discreta, teoria e sistemas.",
+      "focus_en": "Computing fundamentals, discrete mathematics, theory, and systems.",
+      "featured": true
+    }
+  ],
+  "experience": [
+    {
+      "org": "Clube Amplexo Educação",
+      "role_pt": "Professor de Tecnologia & ICT Helper",
+      "role_en": "Technology Teacher & ICT Helper",
+      "period_pt": "Jun 2024 – Presente",
+      "period_en": "Jun 2024 – Present",
+      "summary_pt": "Docência em programação, IA, redes e front-end; preparação de equipes brasileiras para olimpíadas internacionais (1º e 3º globais na ICO 2025) e organização da ACSL no Brasil.",
+      "summary_en": "Teaching programming, AI, networking, and front-end; mentoring Brazilian teams for international olympiads (1st and 3rd global at ICO 2025) and organizing ACSL in Brazil.",
+      "featured": true
+    },
+    {
+      "org": "Rullst",
+      "role_pt": "Criador e Desenvolvedor Principal",
+      "role_en": "Creator & Main Developer",
+      "period_pt": "Mai 2026 – Presente",
+      "period_en": "May 2026 – Present",
+      "summary_pt": "Criador do framework web full-stack open-source em Rust (v13.0.0) sobre Axum e SQLx, com segurança padrão, i18n verificado em compilação e apps em produção (rullst.win, vene.win, academy.rullst.win).",
+      "summary_en": "Creator of the open-source full-stack Rust web framework (v13.0.0) on Axum and SQLx, featuring default security layers, compile-time checked i18n, and production apps.",
+      "featured": true
+    },
+    {
+      "org": "Creio.EU",
+      "role_pt": "Criador e Mantenedor",
+      "role_en": "Creator & Owner",
+      "period_pt": "Abr 2026 – Presente",
+      "period_en": "Apr 2026 – Present",
+      "summary_pt": "Plataforma educacional e de pesquisa integral onde rigor acadêmico, ciência e tecnologia encontram o estudo bíblico (incluindo o interlinear biblia.creio.eu em 7 idiomas antigos).",
+      "summary_en": "Integral knowledge platform where academic research, science, and technology meet biblical study (including the 7-language interlinear biblia.creio.eu).",
+      "featured": true
+    },
+    {
+      "org": "Google Cloud Arcade Facilitator Program",
+      "role_pt": "Facilitador — América Latina",
+      "role_en": "Facilitator — Latin America",
+      "period_pt": "Out 2024 – Presente",
+      "period_en": "Oct 2024 – Present",
+      "summary_pt": "Facilitação e mentoria em trilhas práticas de nuvem e IA no Google Cloud Skills Boost, preparando estudantes e profissionais para certificações.",
+      "summary_en": "Facilitating and mentoring hands-on cloud and AI labs on Google Cloud Skills Boost, guiding students toward cloud certifications.",
+      "featured": true
+    },
+    {
+      "org": "RNP — Hub Hackers do Bem",
+      "role_pt": "Moderador da Comunidade Nacional",
+      "role_en": "National Community Moderator",
+      "period_pt": "Mar 2025 – Out 2025",
+      "period_en": "Mar 2025 – Oct 2025",
+      "summary_pt": "Moderação técnica, curadoria de discussões e atuação como porta-voz em eventos do ecossistema brasileiro de cibersegurança (RNP, SOFTEX, Senai-SP e MCTI).",
+      "summary_en": "Technical moderation, knowledge curation, and community advocacy in Brazil's national cybersecurity ecosystem (RNP, SOFTEX, Senai-SP, and MCTI).",
+      "featured": true
+    },
+    {
+      "org": "Escola da Nuvem",
+      "role_pt": "Professor e Mentor Voluntário",
+      "role_en": "Education Volunteer & Mentor",
+      "period_pt": "Out 2024 – Jul 2025",
+      "period_en": "Oct 2024 – Jul 2025",
+      "summary_pt": "Aulas de nivelamento e mentoria técnica para alunos em preparação para múltiplas certificações AWS, GitHub e carreira em computação em nuvem.",
+      "summary_en": "Foundational instruction and technical mentorship for students preparing for AWS certifications, GitHub workflows, and cloud careers.",
+      "featured": true
+    },
+    {
+      "org": "Digital Innovation One (DIO)",
+      "role_pt": "Campus Representative & Tech Ambassador",
+      "role_en": "Campus Representative & Tech Ambassador",
+      "period_pt": "Jan 2022 – Ago 2023",
+      "period_en": "Jan 2022 – Aug 2023",
+      "summary_pt": "Representação acadêmica e fomento a comunidades de desenvolvimento de software no Brasil.",
+      "summary_en": "Academic representation and software developer community building across Brazil.",
+      "featured": false
+    },
+    {
+      "org": "@humorhacker",
+      "role_pt": "Editor de Conteúdo Online",
+      "role_en": "Online Content Editor",
+      "period_pt": "Mai 2021 – Mai 2026",
+      "period_en": "May 2021 – May 2026",
+      "summary_pt": "Produção editorial e divulgação de cultura hacker, programação e segurança digital.",
+      "summary_en": "Editorial production and outreach on hacker culture, programming, and digital security.",
+      "featured": false
+    },
+    {
+      "org": "Programming Hero",
+      "role_pt": "Tradutor",
+      "role_en": "Translator",
+      "period_pt": "Nov 2021 – Jul 2022",
+      "period_en": "Nov 2021 – Jul 2022",
+      "summary_pt": "Tradução de conteúdos educacionais de programação para ampliar o acesso em língua portuguesa.",
+      "summary_en": "Translating programming education content to expand access for Portuguese-speaking learners.",
+      "featured": false
+    }
+  ],
+  "linkedin_certifications": [
+    {
+      "name": "25ª edição do Workshop RNP (WRNP)",
+      "issuer": "RNP",
+      "date": "2024",
+      "url": null
+    },
+    {
+      "name": "Arcade NetworSkills",
+      "issuer": "Google Cloud Arcade",
+      "date": "2024",
+      "url": null
+    },
+    {
+      "name": "Banco de Dados",
+      "issuer": "Formação Técnica",
+      "date": null,
+      "url": null
+    },
+    {
+      "name": "Hebrew - Ulpan 1",
+      "issuer": "Hebrew Language",
+      "date": null,
+      "url": null
+    },
+    {
+      "name": "Nutrição aplicada às lutas",
+      "issuer": "Artes Marciais & Saúde",
+      "date": null,
+      "url": null
+    }
+  ],
+  "honors": [
+    {
+      "title_pt": "ICO 2025 — 1º e 3º lugar globais (Mentor)",
+      "title_en": "ICO 2025 — 1st & 3rd Global Teams (Mentor)",
+      "detail_pt": "Mentor das equipes brasileiras que conquistaram o 1º e o 3º lugar mundiais na International Computing Olympiad 2025.",
+      "detail_en": "Mentor of the Brazilian teams that won 1st and 3rd place worldwide at the 2025 International Computing Olympiad."
+    },
+    {
+      "title_pt": "ACSL Brasil — Advisor & Organizador Oficial",
+      "title_en": "ACSL Brazil — Official Advisor & Organizer",
+      "detail_pt": "Organização das inscrições brasileiras e mentoria para a American Computer Science League pelo Clube Amplexo Educação.",
+      "detail_en": "Organizing Brazilian registrations and mentoring study groups for the American Computer Science League with Clube Amplexo Educação."
+    },
+    {
+      "title_pt": "AWS re/Start Post Grad — Jan 2025 JAM Session",
+      "title_en": "AWS re/Start Post Grad — Jan 2025 JAM Session",
+      "detail_pt": "Reconhecimento em desafio prático de arquitetura e resolução de incidentes em nuvem AWS.",
+      "detail_en": "Recognition in hands-on AWS cloud architecture and incident-solving JAM challenge."
+    },
+    {
+      "title_pt": "LinkedIn Top Community Voice",
+      "title_en": "LinkedIn Top Community Voice",
+      "detail_pt": "Selo comunitário em Web Development e Web Applications.",
+      "detail_en": "Community voice recognition in Web Development and Web Applications."
+    }
+  ]
+}

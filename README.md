@@ -1,62 +1,42 @@
-# ✦ Venelouis
+# Venelouis (`venelouis.de`)
 
-<p align="center">
-  <img src="assets/vene.png" width="120" style="border-radius: 50%; border: 2px solid #6ff8ff;" alt="Venelouis">
-</p>
+Hub pessoal de autoridade de **Venelouis** (Educador de Tecnologia, Engenheiro Multi-Cloud, Mentor Olímpico ICO/ACSL e criador do framework **Rullst**), gerado estaticamente em **Rust** com a macro `html!` do **Rullst 13.0.0** para publicação no GitHub Pages.
 
-<p align="center">
-  <strong>Tech Educator | Builder | Google Arcade Facilitator</strong><br>
-  <em>Mentor de alunos para certificações AWS, Microsoft e outras.</em>
-</p>
+## Destaques
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Live-success?style=for-the-badge&logo=github" alt="Status">
-  <img src="https://img.shields.io/badge/Tech-HTML%2FJS%2FCSS-blue?style=for-the-badge&logo=javascript" alt="Tech">
-  <img src="https://img.shields.io/badge/Language-Bilingual-orange?style=for-the-badge" alt="Language">
-</p>
+- **Gerador estático em Rullst 13 (`rullst::html!`)**: páginas PT-BR (`/`, `/credenciais/`) e EN (`/en/`, `/en/credentials/`), `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` e `llms-full.txt`.
+- **Zero dependências externas em runtime**: Content-Security-Policy estrita, zero fontes/scripts/rastreadores de terceiros, assets com cache-busting SHA-256.
+- **Tema claro e escuro**: segue `prefers-color-scheme` com alternância manual sem flash (`site-assets/theme-init.js` + `light-dark()`).
+- **Credenciais verificadas**: catálogo completo dos 58 badges públicos do **Credly** (`data/credly_badges.json`) + formações, experiências e honras do **LinkedIn** (`data/linkedin.json`).
 
----
+## Comandos locais
 
-## ✦ Visão Geral
+```bash
+# Rodar verificações e testes (canonical, CSP, JSON-LD, assets e 58 badges)
+cargo test
 
-Este é o site pessoal de **Venelouis**, uma landing page de alto desempenho desenvolvida com uma estética *ultra-high-tech*. O foco central é a interseção entre educação, tecnologia e mentorias estratégicas para certificações globais (AWS, Microsoft).
+# Gerar o site estático em ./dist
+cargo run --release -- --out dist --clean
 
-## ✦ Destaques do Projeto
+# Visualizar localmente
+python3 -m http.server -d dist 8080
+```
 
-- 🚀 **Visual Cinematic**: Efeitos de partículas, brilhos neon, glassmorphism e animações de glitch digital.
-- 🎓 **Mentoria Especializada**: Foco em preparar alunos para certificações de nuvem e tecnologia.
-- 🌍 **Internacionalização**: Sistema bilingue completo (Português/Inglês).
-- 📱 **Ultra Responsivo**: Experiência fluida em qualquer dispositivo (Desktop, Tablet, Mobile).
-- ♿ **Acessibilidade**: Foco em padrões WCAG, suporte a redução de movimento e navegação por teclado.
-- ⚡ **Performance**: Carregamento instantâneo sem frameworks pesados.
+## Atualizar Credly e LinkedIn
 
-## ✦ Ecossistema de Projetos
-
-O site serve como hub para as principais iniciativas de Venelouis:
-
-- [**creio.eu**](https://creio.eu) - Plataforma gamificada que une Bíblia, ciência e tecnologia.
-- [**Clube Amplexo Educação**](https://amplexoedu.com) - Centro de excelência educacional com reconhecimento internacional.
-- [**biblia.creio.eu**](https://biblia.creio.eu) - Ferramenta avançada de estudo bíblico interlinear.
-
-## ✦ Conecte-se
-
-<p align="left">
-  <a href="https://instagram.com/venelouis"><img src="https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=Instagram&logoColor=white" alt="Instagram"></a>
-  <a href="https://www.linkedin.com/in/venelouis"><img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=LinkedIn&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://youtube.com/@venelouis"><img src="https://img.shields.io/badge/YouTube-%23FF0000.svg?style=for-the-badge&logo=YouTube&logoColor=white" alt="YouTube"></a>
-  <a href="https://github.com/venelouis"><img src="https://img.shields.io/badge/GitHub-%23121011.svg?style=for-the-badge&logo=GitHub&logoColor=white" alt="GitHub"></a>
-  <a href="https://wa.me/5585986794831"><img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"></a>
-</p>
-
----
-
-## ✦ Desenvolvimento Local
-
-1. Clone o repositório: `git clone https://github.com/venelouis/venelouis.de.git`
-2. Abra o arquivo `index.html` no seu navegador ou utilize um servidor estático:
+1. **Sincronizar novos badges do Credly:**
    ```bash
-   npx serve .
+   python3 scripts/sync_credly.py
+   ```
+2. **Importar exportação completa em CSV do LinkedIn** (*Configurações e privacidade → Privacidade de dados → Obter uma cópia dos seus dados*):
+   ```bash
+   python3 scripts/import_linkedin_csv.py ~/Downloads/Basic_LinkedInDataExport.zip
+   ```
+3. **Regenerar imagens otimizadas** (a partir de `assets/vene.png`):
+   ```bash
+   python3 scripts/optimize_assets.py
    ```
 
----
-*Desenvolvido com foco em excelência educacional e inovação tecnológica.*
+## Publicação (GitHub Pages)
+
+O workflow `.github/workflows/pages.yml` compila e publica `./dist` automaticamente a cada push na branch `main`. No repositório do GitHub, certifique-se de que **Settings → Pages → Build and deployment → Source** esteja configurado para **GitHub Actions**.

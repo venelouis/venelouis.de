@@ -1,0 +1,1093 @@
+{
+  "synced_at": "2026-12-12",
+  "profile_url": "https://www.credly.com/users/venelouis/badges",
+  "total_count": 58,
+  "badges": [
+    {
+      "id": "61297223-4257-4ec8-a404-467591d8651b",
+      "name": "Google AI Professional Certificate",
+      "issuer": "Coursera",
+      "issuer_slug": "coursera",
+      "issued_at": "2026-09-07",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/61297223-4257-4ec8-a404-467591d8651b/public_url",
+      "category": "AI & ML",
+      "featured": true,
+      "skills": [
+        "AI Acumen",
+        "AI for Data Analysis",
+        "AI for brainstorming and planning",
+        "AI for content creation",
+        "AI for research and insights",
+        "AI for writing and communicating",
+        "Artificial Intelligence (AI)",
+        "Prompt Engineering"
+      ]
+    },
+    {
+      "id": "6e2da58e-e0b0-49ef-b658-3aadc1dde3dd",
+      "name": "AWS Certified AI Practitioner",
+      "issuer": "AWS",
+      "issuer_slug": "aws",
+      "issued_at": "2026-07-06",
+      "expires_at": "2029-07-06",
+      "url": "https://www.credly.com/badges/6e2da58e-e0b0-49ef-b658-3aadc1dde3dd/public_url",
+      "category": "AI & ML",
+      "featured": true,
+      "skills": [
+        "AI and ML on AWS - Foundational",
+        "AWS",
+        "AWS Certification",
+        "AWS Cloud",
+        "Amazon Web Services",
+        "Artificial Intelligence (AI)",
+        "Cloud Certification",
+        "Foundation Models"
+      ]
+    },
+    {
+      "id": "8e071053-daf3-4a9d-9fd9-f4c498a17507",
+      "name": "Certificado Profissional de Suporte em TI do Google",
+      "issuer": "Coursera",
+      "issuer_slug": "coursera",
+      "issued_at": "2025-11-11",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/8e071053-daf3-4a9d-9fd9-f4c498a17507/public_url",
+      "category": "Education & Leadership",
+      "featured": true,
+      "skills": [
+        "Código binario",
+        "IPv4",
+        "Interface de comando",
+        "Linux",
+        "Modelo de rede",
+        "Powershell",
+        "Resolução de problemas",
+        "Serviço de Diretórios"
+      ]
+    },
+    {
+      "id": "896fb4af-3269-4bce-83e0-bd9cdda6a193",
+      "name": "LFQ102: Quantum Computing Essentials For Senior Leaders",
+      "issuer": "The Linux Foundation",
+      "issuer_slug": "linux-foundation",
+      "issued_at": "2025-11-10",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/896fb4af-3269-4bce-83e0-bd9cdda6a193/public_url",
+      "category": "Quantum",
+      "featured": true,
+      "skills": [
+        "Decision Making",
+        "Quantum Agility",
+        "Quantum Computing",
+        "Security Implications",
+        "Technical Innovation"
+      ]
+    },
+    {
+      "id": "8f818b93-61d2-4b29-9268-ea25ee6e352e",
+      "name": "Google Cloud Cybersecurity Certificate",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2025-05-18",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/8f818b93-61d2-4b29-9268-ea25ee6e352e/public_url",
+      "category": "Cybersecurity",
+      "featured": true,
+      "skills": [
+        "Cloud Backup",
+        "Cloud Computing",
+        "Cloud Security",
+        "Compliance Lifecycle",
+        "Cyber Security",
+        "Cyber Threat Intelligence",
+        "Cybersecurity",
+        "Cybersecurity Compliance"
+      ]
+    },
+    {
+      "id": "b23d1a80-2102-4f5a-902f-671248f5642d",
+      "name": "Generative AI Professional Certification – GAIPC™",
+      "issuer": "Certiprof",
+      "issuer_slug": "certiprof",
+      "issued_at": "2025-04-24",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/b23d1a80-2102-4f5a-902f-671248f5642d/public_url",
+      "category": "AI & ML",
+      "featured": true,
+      "skills": [
+        "Business Acumen",
+        "Communication Skills",
+        "Creativity And Innovation",
+        "Problem-Solving Skills",
+        "Teamwork And Collaboration"
+      ]
+    },
+    {
+      "id": "c593301a-9ba5-4755-b78e-f4b70fe73189",
+      "name": "OPSWAT Introduction to Critical Infrastructure Protection (ICIP)",
+      "issuer": "OPSWAT",
+      "issuer_slug": "opswat",
+      "issued_at": "2024-09-23",
+      "expires_at": "2025-09-23",
+      "url": "https://www.credly.com/badges/c593301a-9ba5-4755-b78e-f4b70fe73189/public_url",
+      "category": "Cybersecurity",
+      "featured": true,
+      "skills": [
+        "CIP",
+        "OPSWAT Academy",
+        "critical infrastructure"
+      ]
+    },
+    {
+      "id": "54eb2f77-b1ba-450d-8ace-abcf008bde0e",
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "AWS",
+      "issuer_slug": "aws",
+      "issued_at": "2024-09-10",
+      "expires_at": "2027-09-10",
+      "url": "https://www.credly.com/badges/54eb2f77-b1ba-450d-8ace-abcf008bde0e/public_url",
+      "category": "Cloud",
+      "featured": true,
+      "skills": [
+        "AWS",
+        "AWS Certification",
+        "AWS Cloud",
+        "Amazon Web Services",
+        "Cloud Certification",
+        "Cloud Computing",
+        "Cloud Platform",
+        "Cloud Services"
+      ]
+    },
+    {
+      "id": "7e0f623c-6d46-48ba-bac5-f03416ee961b",
+      "name": "Associate Cloud Engineer Certification",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-07-15",
+      "expires_at": "2027-07-15",
+      "url": "https://www.credly.com/badges/7e0f623c-6d46-48ba-bac5-f03416ee961b/public_url",
+      "category": "Cybersecurity",
+      "featured": true,
+      "skills": [
+        "Cloud Architecture",
+        "Cloud Computing",
+        "Cloud Security",
+        "Cloud Storage",
+        "Compute Engine",
+        "GKE",
+        "Google Cloud Platform (GCP)",
+        "Identity And Access Management (IAM)"
+      ]
+    },
+    {
+      "id": "7c7d9a0f-7f76-4c07-9233-faa247ed83bd",
+      "name": "CCNA: Enterprise Networking, Security, and Automation",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2024-05-09",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/7c7d9a0f-7f76-4c07-9233-faa247ed83bd/public_url",
+      "category": "Cybersecurity",
+      "featured": true,
+      "skills": [
+        "Dynamic Routing",
+        "Network Address Translation (NAT)",
+        "Network Automation Basics",
+        "Quality Of Service (QoS)",
+        "Security Threat Mitigation",
+        "Software Driven Networks",
+        "Virtualization",
+        "Wide Area Networks"
+      ]
+    },
+    {
+      "id": "bb4c9d50-2832-4c31-bf26-85a3b1170146",
+      "name": "DevNet Associate",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2024-04-28",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/bb4c9d50-2832-4c31-bf26-85a3b1170146/public_url",
+      "category": "Cybersecurity",
+      "featured": true,
+      "skills": [
+        "Application Deployment",
+        "Application Security",
+        "Applications",
+        "Automation",
+        "Cisco Platforms Cisco Development",
+        "Cloud",
+        "DevOps",
+        "DevOps Engineer"
+      ]
+    },
+    {
+      "id": "a30aefef-818d-4889-b13c-fc65704ce88a",
+      "name": "CyberOps Associate",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2022-04-25",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/a30aefef-818d-4889-b13c-fc65704ce88a/public_url",
+      "category": "Cybersecurity",
+      "featured": true,
+      "skills": [
+        "Attack Methods",
+        "Computer Forensics",
+        "Cryptography",
+        "Cybersecurity",
+        "Data And Event Analysis",
+        "Endpoint Threat Analysis",
+        "Host-based Analysis",
+        "Incident Response"
+      ]
+    },
+    {
+      "id": "3639803e-cf1a-493f-8cbd-7ea5da5100d9",
+      "name": "Google AI for App Building",
+      "issuer": "Coursera",
+      "issuer_slug": "coursera",
+      "issued_at": "2026-09-07",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/3639803e-cf1a-493f-8cbd-7ea5da5100d9/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "App building",
+        "Artificial Intelligence (AI)",
+        "vibe coding"
+      ]
+    },
+    {
+      "id": "823ee46d-cedc-4295-9295-a2c965b5f687",
+      "name": "Google AI for App Deployment",
+      "issuer": "Coursera",
+      "issuer_slug": "coursera",
+      "issued_at": "2026-09-07",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/823ee46d-cedc-4295-9295-a2c965b5f687/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "App building",
+        "Artificial Intelligence (AI)",
+        "vibe coding"
+      ]
+    },
+    {
+      "id": "17936303-aa36-4d19-9e56-e7a59cc6b989",
+      "name": "Google AI for Content Creation",
+      "issuer": "Coursera",
+      "issuer_slug": "coursera",
+      "issued_at": "2026-07-31",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/17936303-aa36-4d19-9e56-e7a59cc6b989/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Artificial Intelligence (AI)",
+        "Brand consistency",
+        "Content Strategy",
+        "Image Generation",
+        "Presentation Design",
+        "Prototyping",
+        "Video Generation",
+        "Visual Storytelling"
+      ]
+    },
+    {
+      "id": "93c598cb-436b-4b48-9017-63d577e215bf",
+      "name": "Google AI for Writing and Communicating",
+      "issuer": "Coursera",
+      "issuer_slug": "coursera",
+      "issued_at": "2026-07-31",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/93c598cb-436b-4b48-9017-63d577e215bf/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Artificial Intelligence (AI)",
+        "Collaboration",
+        "Communication",
+        "Editing",
+        "Stakeholder Engagement",
+        "Transcribing",
+        "Writing"
+      ]
+    },
+    {
+      "id": "f9824aaa-fc5b-411f-bbd6-592816566cc2",
+      "name": "Google AI for Brainstorming and Planning",
+      "issuer": "Coursera",
+      "issuer_slug": "coursera",
+      "issued_at": "2026-07-29",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/f9824aaa-fc5b-411f-bbd6-592816566cc2/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Artificial Intelligence (AI)",
+        "Brainstorming",
+        "Coordinating",
+        "Planning",
+        "Problem Solving",
+        "Process Improvement",
+        "Project Management",
+        "Time Management"
+      ]
+    },
+    {
+      "id": "ba5be100-86d0-4c85-8c92-40a29b49db91",
+      "name": "Google AI for Research and Insights",
+      "issuer": "Coursera",
+      "issuer_slug": "coursera",
+      "issued_at": "2026-07-29",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/ba5be100-86d0-4c85-8c92-40a29b49db91/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Artificial Intelligence (AI)",
+        "Information Synthesis",
+        "Reports",
+        "Research",
+        "Synthesis"
+      ]
+    },
+    {
+      "id": "8d9bb106-91f9-4dca-8e99-180ff22b4b1a",
+      "name": "Google AI Fundamentals",
+      "issuer": "Coursera",
+      "issuer_slug": "coursera",
+      "issued_at": "2026-07-29",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/8d9bb106-91f9-4dca-8e99-180ff22b4b1a/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "AI Acumen",
+        "Artificial Intelligence (AI)",
+        "Multimodal Prompting",
+        "Prompt Engineering",
+        "Prompt chaining",
+        "Responsible AI"
+      ]
+    },
+    {
+      "id": "6ad7c9b4-a126-49d7-88a4-7119eeb3e5d6",
+      "name": "AWS Educate Introduction to Generative AI - Training Badge",
+      "issuer": "AWS",
+      "issuer_slug": "aws",
+      "issued_at": "2026-05-16",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/6ad7c9b4-a126-49d7-88a4-7119eeb3e5d6/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "AI",
+        "AI and ML on AWS - Foundational",
+        "AWS Cloud",
+        "Amazon Web Services (AWS)"
+      ]
+    },
+    {
+      "id": "999e1d0f-7def-4b58-849f-2ef51cc17bab",
+      "name": "Lifelong Learning 2026",
+      "issuer": "Certiprof",
+      "issuer_slug": "certiprof",
+      "issued_at": "2026-01-23",
+      "expires_at": "2027-01-23",
+      "url": "https://www.credly.com/badges/999e1d0f-7def-4b58-849f-2ef51cc17bab/public_url",
+      "category": "Education & Leadership",
+      "featured": false,
+      "skills": [
+        "Career Development",
+        "Continuing Education",
+        "Enthusiasm For Lifelong Learning",
+        "Ethics - Professionalism - Values",
+        "Growth Mindset: Open To Evolving Continuously And Adopting A Lifelong Learning Attitude",
+        "Lifelong Learning",
+        "Open Education Resources"
+      ]
+    },
+    {
+      "id": "a9cd62bf-c5eb-4a02-9ea3-78b634666ccb",
+      "name": "LFQ101: Fundamentals of Quantum Computing",
+      "issuer": "The Linux Foundation",
+      "issuer_slug": "linux-foundation",
+      "issued_at": "2025-11-10",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/a9cd62bf-c5eb-4a02-9ea3-78b634666ccb/public_url",
+      "category": "Quantum",
+      "featured": false,
+      "skills": [
+        "Decision Making",
+        "Quantum Agility",
+        "Quantum Computing",
+        "Security Implications",
+        "Technical Innovation"
+      ]
+    },
+    {
+      "id": "a2f2ba91-6f55-4d1e-b752-6337a5e70a46",
+      "name": "Business Agility Learner 2025",
+      "issuer": "Certiprof",
+      "issuer_slug": "certiprof",
+      "issued_at": "2024-12-30",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/a2f2ba91-6f55-4d1e-b752-6337a5e70a46/public_url",
+      "category": "Education & Leadership",
+      "featured": false,
+      "skills": [
+        "Commitment",
+        "Initiative",
+        "Organization",
+        "Preparation",
+        "Self-learning"
+      ]
+    },
+    {
+      "id": "5405a573-160e-47cb-b3e3-80af97542502",
+      "name": "Cybersecurity Awareness Learner 2025",
+      "issuer": "Certiprof",
+      "issuer_slug": "certiprof",
+      "issued_at": "2024-12-30",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/5405a573-160e-47cb-b3e3-80af97542502/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "Commitment",
+        "Initiative",
+        "Organization",
+        "Preparation",
+        "Self-learning"
+      ]
+    },
+    {
+      "id": "9e620885-dc62-4ff0-b49c-ccfb0431ac04",
+      "name": "Build Real World AI Applications with Gemini and Imagen Skill Badge",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-12-05",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/9e620885-dc62-4ff0-b49c-ccfb0431ac04/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Gemini",
+        "Imagen",
+        "Natural Language Processing (NLP)",
+        "Vertex AI"
+      ]
+    },
+    {
+      "id": "6a7e97fb-4fb0-48a4-95e8-7e59d8a61b54",
+      "name": "Implement Cloud Storage and Data Protection Solutions",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-11-18",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/6a7e97fb-4fb0-48a4-95e8-7e59d8a61b54/public_url",
+      "category": "Cloud",
+      "featured": false,
+      "skills": [
+        "Bucket Lock",
+        "Cloud Storage",
+        "Cloud Storage Bucket"
+      ]
+    },
+    {
+      "id": "bcd2cdf9-0fb9-4364-9151-f87d542a01ce",
+      "name": "Implement Event-Driven Messaging and Automation Workflows",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-11-18",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/bcd2cdf9-0fb9-4364-9151-f87d542a01ce/public_url",
+      "category": "Cloud",
+      "featured": false,
+      "skills": [
+        "Cloud Scheduler",
+        "Pub/sub",
+        "Pub/sub lite"
+      ]
+    },
+    {
+      "id": "e3744010-be19-4106-be9c-6475d12e6100",
+      "name": "Inspect Rich Documents with Gemini Multimodality and Multimodal RAG Skill Badge",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-11-10",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/e3744010-be19-4106-be9c-6475d12e6100/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Gemini",
+        "Multimodality",
+        "RAG",
+        "Vertex AI"
+      ]
+    },
+    {
+      "id": "6ef0aa87-06cb-4f79-95a0-876cba7dc4dc",
+      "name": "Develop GenAI Apps with Gemini and Streamlit Skill Badge",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-11-02",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/6ef0aa87-06cb-4f79-95a0-876cba7dc4dc/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Application Development",
+        "Gemini",
+        "Generative AI",
+        "Python",
+        "Streamlit",
+        "Vertex AI"
+      ]
+    },
+    {
+      "id": "1d7488b2-698a-448c-b245-f7b1da08188e",
+      "name": "Lifelong Learning",
+      "issuer": "Certiprof",
+      "issuer_slug": "certiprof",
+      "issued_at": "2024-10-25",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/1d7488b2-698a-448c-b245-f7b1da08188e/public_url",
+      "category": "Education & Leadership",
+      "featured": false,
+      "skills": [
+        "Career Development",
+        "Continuing Education",
+        "Enthusiasm For Lifelong Learning",
+        "Ethics - Professionalism - Values",
+        "Growth Mindset: Open To Evolving Continuously And Adopting A Lifelong Learning Attitude",
+        "Lifelong Learning",
+        "Open Education Resources"
+      ]
+    },
+    {
+      "id": "2ddd30f5-7c52-4970-98eb-cd2c6f8712eb",
+      "name": "Prompt Design in Vertex AI Skill Badge",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-10-16",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/2ddd30f5-7c52-4970-98eb-cd2c6f8712eb/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Artificial Intelligence (AI)",
+        "Gemini APIs",
+        "Generative AI",
+        "Prompt Engineering"
+      ]
+    },
+    {
+      "id": "26fac50c-b736-4916-85f9-949290941603",
+      "name": "Certiprof Growth Players Summit Attendee",
+      "issuer": "Certiprof",
+      "issuer_slug": "certiprof",
+      "issued_at": "2024-10-15",
+      "expires_at": "2025-10-15",
+      "url": "https://www.credly.com/badges/26fac50c-b736-4916-85f9-949290941603/public_url",
+      "category": "Networking & Dev",
+      "featured": false,
+      "skills": [
+        "Agility",
+        "Collaboration and Networking",
+        "Digital Transformation",
+        "Innovation",
+        "Project Management",
+        "Technology Leadership"
+      ]
+    },
+    {
+      "id": "3aa31b78-9fae-4e24-a145-997acc2b965a",
+      "name": "Pearson English Language AI Explorer",
+      "issuer": "Pearson",
+      "issuer_slug": "pearson",
+      "issued_at": "2024-09-30",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/3aa31b78-9fae-4e24-a145-997acc2b965a/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Artificial Intelligence (AI)",
+        "Digital Literacy",
+        "Education Technology",
+        "English Language Teaching",
+        "Generative AI",
+        "Innovation",
+        "Professional Development"
+      ]
+    },
+    {
+      "id": "72a23174-c146-4f23-930e-8fe515b85cf7",
+      "name": "Google Cloud Computing Foundations Certificate",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-09-15",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/72a23174-c146-4f23-930e-8fe515b85cf7/public_url",
+      "category": "Cloud",
+      "featured": false,
+      "skills": [
+        "APIs",
+        "AppDev",
+        "BigQuery",
+        "Cloud Computing",
+        "Cloud Foundations",
+        "Cloud Functions",
+        "Cloud Infrastructure",
+        "Cloud Storage"
+      ]
+    },
+    {
+      "id": "3a8ee7f4-80dd-44c3-ba2e-4f1d38fe73b3",
+      "name": "Prepare Data for ML APIs on Google Cloud Skill Badge",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-09-15",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/3a8ee7f4-80dd-44c3-ba2e-4f1d38fe73b3/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Cloud Natural Language API",
+        "Data Pipeline",
+        "Data Preparation",
+        "DataProc",
+        "Dataflow",
+        "Google Cloud Speech API",
+        "Machine Learning",
+        "Python"
+      ]
+    },
+    {
+      "id": "f8682d85-d6b6-4cd3-828d-b25e30e0e110",
+      "name": "AWS re/Start Graduate",
+      "issuer": "AWS",
+      "issuer_slug": "aws",
+      "issued_at": "2024-09-10",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/f8682d85-d6b6-4cd3-828d-b25e30e0e110/public_url",
+      "category": "Cloud",
+      "featured": false,
+      "skills": [
+        "AWS Cloud",
+        "AWS Cloud Computing",
+        "Amazon Web Services",
+        "Cloud Platform",
+        "Cloud Services"
+      ]
+    },
+    {
+      "id": "f91d2e31-9449-44c4-8a8f-f22f35e5b4cf",
+      "name": "AWS Educate Getting Started with Networking - Training Badge",
+      "issuer": "AWS",
+      "issuer_slug": "aws",
+      "issued_at": "2024-09-01",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/f91d2e31-9449-44c4-8a8f-f22f35e5b4cf/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "AWS Cloud",
+        "AWS Networking",
+        "Amazon Web Services (AWS)"
+      ]
+    },
+    {
+      "id": "752204ef-b8fb-4b4b-9154-b1911030c161",
+      "name": "Explore Emerging Tech",
+      "issuer": "IBM SkillsBuild",
+      "issuer_slug": "ibm",
+      "issued_at": "2024-08-27",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/752204ef-b8fb-4b4b-9154-b1911030c161/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "Artificial Intelligence (AI)",
+        "Blockchain",
+        "Career Exploration In Technology",
+        "Cloud Computing",
+        "Cybersecurity",
+        "Data And Analytics (Data Science)",
+        "Distributed Ledger Technology",
+        "Information Technology Operations"
+      ]
+    },
+    {
+      "id": "bead521e-0350-4418-a776-fdea19358127",
+      "name": "Fundamentals of Sustainability and Technology",
+      "issuer": "IBM SkillsBuild",
+      "issuer_slug": "ibm",
+      "issued_at": "2024-08-27",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/bead521e-0350-4418-a776-fdea19358127/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "Artificial Intelligence",
+        "Cloud Computing",
+        "Conservation",
+        "Data Analytics",
+        "Hybrid Cloud",
+        "PWID-B0637000",
+        "Sustainability"
+      ]
+    },
+    {
+      "id": "13a99f29-dab2-49f4-afb2-d93c6d5ed2fe",
+      "name": "Cybersecurity Awareness - CAPC !",
+      "issuer": "Certiprof",
+      "issuer_slug": "certiprof",
+      "issued_at": "2024-08-01",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/13a99f29-dab2-49f4-afb2-d93c6d5ed2fe/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "Adapability",
+        "Collaboration",
+        "Communication",
+        "Critical Thinking",
+        "Incident Response",
+        "Leadership",
+        "Risk Management"
+      ]
+    },
+    {
+      "id": "bd71023e-298d-4b45-9559-bf4dd95109f3",
+      "name": "Junior Cybersecurity Analyst Career Path",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2024-06-16",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/bd71023e-298d-4b45-9559-bf4dd95109f3/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "Access Controls",
+        "Antimalware Protection",
+        "Application Security",
+        "Cloud Security",
+        "Commom Cyber Threats",
+        "Defending Systems And Devices",
+        "Defense-in-Depth",
+        "Firewalls"
+      ]
+    },
+    {
+      "id": "b449ca50-de3e-44f7-98ba-568eb104341b",
+      "name": "Build Infrastructure with Terraform on Google Cloud Skill Badge",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-05-21",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/b449ca50-de3e-44f7-98ba-568eb104341b/public_url",
+      "category": "Cloud",
+      "featured": false,
+      "skills": [
+        "Google Cloud Platform (GCP)",
+        "Infrastructure as Code (IaC)",
+        "Terraform"
+      ]
+    },
+    {
+      "id": "f01b5621-b563-45ee-8d41-687c12b85849",
+      "name": "Develop Your Google Cloud Network Skill Badge",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-05-20",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/f01b5621-b563-45ee-8d41-687c12b85849/public_url",
+      "category": "Cloud",
+      "featured": false,
+      "skills": [
+        "Cloud Functions",
+        "Cloud Storage",
+        "IAM",
+        "Monitoring",
+        "Pub/sub"
+      ]
+    },
+    {
+      "id": "99056e98-6510-4f4c-9155-d6fa822716a3",
+      "name": "Build a Secure Google Cloud Network Skill Badge",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-05-19",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/99056e98-6510-4f4c-9155-d6fa822716a3/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "Cloud Security",
+        "Networking",
+        "VPC Network"
+      ]
+    },
+    {
+      "id": "fa978601-6159-498e-9e77-824cbb3b4b04",
+      "name": "Set Up an App Dev Environment on Google Cloud Skill Badge",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-05-17",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/fa978601-6159-498e-9e77-824cbb3b4b04/public_url",
+      "category": "Cloud",
+      "featured": false,
+      "skills": [
+        "Cloud Functions",
+        "Cloud Storage",
+        "IAM",
+        "Monitoring",
+        "Pub/sub"
+      ]
+    },
+    {
+      "id": "da502e9e-206d-4624-9bb5-dfdd2bd72d8b",
+      "name": "CCNA: Switching, Routing, and Wireless Essentials",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2024-05-09",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/da502e9e-206d-4624-9bb5-dfdd2bd72d8b/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "Access Connectivity",
+        "Access Security",
+        "First-hop Redundancy",
+        "High Availability",
+        "IP services",
+        "Routing",
+        "Switching Protocols",
+        "Wireless LAN Controllers"
+      ]
+    },
+    {
+      "id": "4a1be9f1-808b-4331-bae6-688e8aa1a193",
+      "name": "Implement Load Balancing on Compute Engine Skill Badge",
+      "issuer": "Google Cloud",
+      "issuer_slug": "google-cloud",
+      "issued_at": "2024-04-05",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/4a1be9f1-808b-4331-bae6-688e8aa1a193/public_url",
+      "category": "Cloud",
+      "featured": false,
+      "skills": [
+        "Cloud Computing",
+        "Compute Engine",
+        "GKE",
+        "Kubernetes",
+        "Networking"
+      ]
+    },
+    {
+      "id": "2148c1bc-d504-445a-8767-dd2ddf10a8c5",
+      "name": "Networking Academy Learn-A-Thon 2024",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2024-03-31",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/2148c1bc-d504-445a-8767-dd2ddf10a8c5/public_url",
+      "category": "Networking & Dev",
+      "featured": false,
+      "skills": [
+        "Self Motivated"
+      ]
+    },
+    {
+      "id": "e2572a7f-75de-4518-9756-b0fabb96dd8c",
+      "name": "Endpoint Security",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2024-03-18",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/e2572a7f-75de-4518-9756-b0fabb96dd8c/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "Antimalware Protection",
+        "Application Security",
+        "Common Cyber Threats",
+        "Defending Systems And Devices",
+        "Host-based Intrusion Prevention",
+        "IP/TCP/UDP Vulnerabilities",
+        "Linux Basics",
+        "Mitigating Common Network Attacks"
+      ]
+    },
+    {
+      "id": "03c3df8b-9a69-42b1-9ed2-38fef6312a7b",
+      "name": "AWS Educate Getting Started with Storage - Training Badge",
+      "issuer": "AWS",
+      "issuer_slug": "aws",
+      "issued_at": "2024-03-08",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/03c3df8b-9a69-42b1-9ed2-38fef6312a7b/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "AWS Cloud",
+        "AWS Storage Services",
+        "Amazon Web Services (AWS)"
+      ]
+    },
+    {
+      "id": "8dd56cc9-3345-4637-9b4d-655797335a9d",
+      "name": "AWS Educate Getting Started with Compute - Training Badge",
+      "issuer": "AWS",
+      "issuer_slug": "aws",
+      "issued_at": "2024-02-13",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/8dd56cc9-3345-4637-9b4d-655797335a9d/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "AWS Cloud",
+        "AWS Compute",
+        "Amazon Web Services (AWS)"
+      ]
+    },
+    {
+      "id": "7095c0d9-ff0a-4df0-827c-6e4a88ed6ae8",
+      "name": "AWS Educate Introduction to Cloud 101 - Training Badge",
+      "issuer": "AWS",
+      "issuer_slug": "aws",
+      "issued_at": "2024-02-12",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/7095c0d9-ff0a-4df0-827c-6e4a88ed6ae8/public_url",
+      "category": "AI & ML",
+      "featured": false,
+      "skills": [
+        "AWS Cloud",
+        "AWS Cloud Computing",
+        "Amazon Web Services (AWS)",
+        "Cloud Foundations"
+      ]
+    },
+    {
+      "id": "d4328654-e126-461a-83c5-a266c1960588",
+      "name": "Network Security",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2023-07-31",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/d4328654-e126-461a-83c5-a266c1960588/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "AAA",
+        "ASA",
+        "Access Control Lists",
+        "Authentication",
+        "Confidentiality",
+        "Cryptography",
+        "Data Confidentiality",
+        "Integrity"
+      ]
+    },
+    {
+      "id": "69358a61-2077-450e-98a9-3fa96767e784",
+      "name": "Networking Academy Learn-A-Thon 2023",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2023-05-19",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/69358a61-2077-450e-98a9-3fa96767e784/public_url",
+      "category": "Networking & Dev",
+      "featured": false,
+      "skills": [
+        "Self Motivated"
+      ]
+    },
+    {
+      "id": "83cd7bec-a774-4092-9fc2-98e7e7e40474",
+      "name": "Python Essentials 1",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2023-05-04",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/83cd7bec-a774-4092-9fc2-98e7e7e40474/public_url",
+      "category": "Cloud",
+      "featured": false,
+      "skills": [
+        "Algorithmic Thinking",
+        "Analytical Thinking",
+        "Basic Python Programming",
+        "Best Practices in Programming",
+        "Computer Programming",
+        "Design, Develop, and Debug Scripts",
+        "Entry-level",
+        "Procedural Programming"
+      ]
+    },
+    {
+      "id": "9eb976ca-38d3-4c07-9f51-9dc6e90409cf",
+      "name": "Cybersecurity Essentials",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2022-03-24",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/9eb976ca-38d3-4c07-9f51-9dc6e90409cf/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "Availability",
+        "Confidentiality",
+        "Encryption",
+        "Integrity",
+        "Network Security"
+      ]
+    },
+    {
+      "id": "125f90a3-6a65-4741-a189-f9da8bc86670",
+      "name": "CCNA: Introduction to Networks",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2022-02-03",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/125f90a3-6a65-4741-a189-f9da8bc86670/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "Ethernet",
+        "IP Subnetting",
+        "IP connectivity",
+        "IP services",
+        "IPv4 And IPv6 Addressing",
+        "Network Fundamentals",
+        "Security Fundamentals",
+        "Switching"
+      ]
+    },
+    {
+      "id": "72d1238c-4730-4daf-bef1-fe07e49f7e59",
+      "name": "Introduction to Cybersecurity",
+      "issuer": "Cisco",
+      "issuer_slug": "cisco",
+      "issued_at": "2021-02-18",
+      "expires_at": null,
+      "url": "https://www.credly.com/badges/72d1238c-4730-4daf-bef1-fe07e49f7e59/public_url",
+      "category": "Cybersecurity",
+      "featured": false,
+      "skills": [
+        "Cyber Best Practices",
+        "Cybersecurity",
+        "Network Vulnerabilities",
+        "Privacy And Data Confidentiality",
+        "Threat Detection"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+name: Deploy venelouis.de to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run Rullst static site checks
+        run: cargo test
+
+      - name: Build static site with Rullst 13
+        run: cargo run --release -- --out dist --clean
+
+      - name: Report page weights
+        run: |
+          ls -lh dist/index.html dist/en/index.html dist/credenciais/index.html dist/assets/
+          gzip -c dist/index.html | wc -c | xargs -I{} echo "index.html gzipped: {} bytes"
+          gzip -c dist/assets/site.css | wc -c | xargs -I{} echo "site.css gzipped: {} bytes"
+          gzip -c dist/assets/site.js | wc -c | xargs -I{} echo "site.js gzipped: {} bytes"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

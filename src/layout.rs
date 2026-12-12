@@ -1,0 +1,491 @@
+//! Shared HTML document shell, navigation bar, theme toggle, JSON-LD, and footer.
+
+use rullst::html;
+use rullst::html::{Markup, RawHtml};
+
+use crate::assets::Assets;
+use crate::data::SiteData;
+
+pub const RULLST_VERSION: &str = env!("RULLST_VERSION");
+pub const SITE_ORIGIN: &str = "https://venelouis.de";
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Lang {
+    PtBr,
+    En,
+}
+
+impl Lang {
+    pub fn is_pt(self) -> bool {
+        self == Lang::PtBr
+    }
+
+    pub fn code(self) -> &'static str {
+        if self.is_pt() { "pt-BR" } else { "en" }
+    }
+
+    pub fn home_href(self) -> &'static str {
+        if self.is_pt() { "/" } else { "/en/" }
+    }
+
+    pub fn credentials_href(self) -> &'static str {
+        if self.is_pt() {
+            "/credenciais/"
+        } else {
+            "/en/credentials/"
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ActivePage {
+    Home,
+    Credentials,
+    NotFound,
+}
+
+pub struct PageMeta<'a> {
+    pub lang: Lang,
+    pub active: ActivePage,
+    pub title: &'a str,
+    pub description: &'a str,
+    pub canonical: &'a str,
+    pub pt_url: &'a str,
+    pub en_url: &'a str,
+    pub pt_path: &'a str,
+    pub en_path: &'a str,
+}
+
+pub struct RenderContext<'a> {
+    pub assets: &'a Assets,
+    pub data: &'a SiteData,
+}
+
+fn json_ld(meta: &PageMeta, data: &SiteData) -> Markup {
+    let creds: Vec<serde_json::Value> = data
+        .featured_badges()
+        .map(|b| {
+            serde_json::json!({
+                "@type": "EducationalOccupationalCredential",
+                "name": b.name,
+                "url": b.url,
+                "recognizedBy": {
+                    "@type": "Organization",
+                    "name": b.issuer
+                }
+            })
+        })
+        .collect();
+
+    let graph = serde_json::json!({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@id": format!("{SITE_ORIGIN}/#website"),
+                "@type": "WebSite",
+                "name": "Venelouis",
+                "url": format!("{SITE_ORIGIN}/"),
+                "inLanguage": ["pt-BR", "en"]
+            },
+            {
+                "@id": format!("{}#webpage", meta.canonical),
+                "@type": "WebPage",
+                "url": meta.canonical,
+                "name": meta.title,
+                "description": meta.description,
+                "inLanguage": meta.lang.code(),
+                "isPartOf": { "@id": format!("{SITE_ORIGIN}/#website") },
+                "about": { "@id": format!("{SITE_ORIGIN}/#person") }
+            },
+            {
+                "@id": format!("{SITE_ORIGIN}/#person"),
+                "@type": "Person",
+                "name": "Venelouis",
+                "alternateName": ["Venelouis T. S. Palhano", "Tio Vené"],
+                "url": format!("{SITE_ORIGIN}/"),
+                "image": format!("{SITE_ORIGIN}/assets/og-image.png"),
+                "jobTitle": "Technology Educator, Multi-Cloud Engineer & Rullst Framework Creator",
+                "description": meta.description,
+                "affiliation": {
+                    "@type": "EducationalOrganization",
+                    "name": "Clube Amplexo Educação",
+                    "url": "https://amplexoedu.com/"
+                },
+                "alumniOf": [
+                    { "@type": "CollegeOrUniversity", "name": "Gran Faculdade" },
+                    { "@type": "CollegeOrUniversity", "name": "University of Cambridge" },
+                    { "@type": "CollegeOrUniversity", "name": "The Hebrew University of Jerusalem" }
+                ],
+                "award": [
+                    "Mentor of 1st and 3rd global teams at ICO 2025 (International Computing Olympiad)",
+                    "Official Organizer & Advisor of Brazilian teams at ACSL (American Computer Science League)",
+                    "LinkedIn Top Community Voice — Web Development & Web Applications"
+                ],
+                "knowsAbout": [
+                    "Rust",
+                    "Rullst Framework",
+                    "Multi-Cloud Architecture (AWS & Google Cloud)",
+                    "Artificial Intelligence",
+                    "Cybersecurity",
+                    "Computer Science Education",
+                    "Competitive Programming (ICO, ACSL, OBI)"
+                ],
+                "knowsLanguage": ["pt-BR", "en", "es"],
+                "hasCredential": creds,
+                "sameAs": [
+                    "https://www.linkedin.com/in/venelouis",
+                    "https://github.com/venelouis",
+                    "https://www.credly.com/users/venelouis/badges",
+                    "https://vene.win/",
+                    "https://rullst.win/",
+                    "https://sessionize.com/venelouis",
+                    "https://dev.to/venelouis",
+                    "https://g.dev/venelouis",
+                    "https://instagram.com/venelouis",
+                    "https://youtube.com/@venelouis",
+                    "https://x.com/venelouis"
+                ]
+            }
+        ]
+    });
+
+    let safe_json = serde_json::to_string(&graph)
+        .expect("JSON-LD serialization cannot fail")
+        .replace("</", "<\\/");
+    html! { <script type="application/ld+json">{RawHtml(safe_json)}</script> }
+}
+
+fn sun_icon() -> Markup {
+    html! {
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+    }
+}
+
+fn moon_icon() -> Markup {
+    html! {
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+    }
+}
+
+fn menu_icon() -> Markup {
+    html! {
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+    }
+}
+
+fn status_banner(lang: Lang) -> Markup {
+    let pt = lang.is_pt();
+    let (label, msg, link) = if pt {
+        (
+            "Status do site",
+            format!(
+                "Feito com Rullst {RULLST_VERSION} · Estático em Rust (html!) · Zero scripts de terceiros"
+            ),
+            "Credenciais verificadas ↗",
+        )
+    } else {
+        (
+            "Site status",
+            format!(
+                "Built with Rullst {RULLST_VERSION} · Static Rust (html!) · Zero third-party scripts"
+            ),
+            "Verified credentials ↗",
+        )
+    };
+    html! {
+        <aside class="status-banner" aria-label={label}>
+            <span class="status-dot" aria-hidden="true"></span>
+            <strong>{format!("Rullst {RULLST_VERSION}")}</strong>
+            <span>{msg}</span>
+            <a href={lang.credentials_href()}>{link}</a>
+        </aside>
+    }
+}
+
+fn header(meta: &PageMeta) -> Markup {
+    let pt = meta.lang.is_pt();
+    let home = meta.lang.home_href();
+    let creds = meta.lang.credentials_href();
+
+    let (
+        nav_label,
+        menu_label,
+        lang_label,
+        home_txt,
+        about_txt,
+        eco_txt,
+        creds_txt,
+        journey_txt,
+        contact_txt,
+        to_light_txt,
+        to_dark_txt,
+    ) = if pt {
+        (
+            "Navegação principal",
+            "Menu",
+            "Idioma",
+            "Início",
+            "Sobre",
+            "Ecossistema",
+            "Credenciais",
+            "Trajetória",
+            "Contato",
+            "Alternar para tema claro",
+            "Alternar para tema escuro",
+        )
+    } else {
+        (
+            "Primary navigation",
+            "Menu",
+            "Language",
+            "Home",
+            "About",
+            "Ecosystem",
+            "Credentials",
+            "Journey",
+            "Contact",
+            "Switch to light theme",
+            "Switch to dark theme",
+        )
+    };
+
+    let section_href = |hash: &str| -> String {
+        if meta.active == ActivePage::Home {
+            hash.to_string()
+        } else {
+            format!("{home}{hash}")
+        }
+    };
+
+    let home_current = (meta.active == ActivePage::Home).then_some("page");
+    let creds_current = (meta.active == ActivePage::Credentials).then_some("page");
+    let pt_current = meta.lang.is_pt().then_some("page");
+    let en_current = (!meta.lang.is_pt()).then_some("page");
+
+    html! {
+        <header class="site-header" data-site-header="true">
+            <div class="shell nav-inner" data-nav-inner="true">
+                <a class="brand" href={home} aria-label="Venelouis">
+                    <span class="brand-mark" aria-hidden="true">"V"</span>
+                    <span class="brand-text">"venelouis"<span class="brand-period">"."</span></span>
+                </a>
+
+                <nav class="site-nav" aria-label={nav_label}>
+                    <button
+                        class="menu-button"
+                        type="button"
+                        popovertarget="site-menu"
+                        popovertargetaction="toggle"
+                        aria-controls="site-menu"
+                        aria-expanded="false"
+                        data-menu-button="true"
+                    >
+                        {menu_icon()}
+                        <span>{menu_label}</span>
+                    </button>
+
+                    <ul id="site-menu" class="site-menu">
+                        <li><a href={home} aria-current?={home_current}>{home_txt}</a></li>
+                        <li><a href={section_href("#sobre")}>{about_txt}</a></li>
+                        <li><a href={section_href("#ecossistema")}>{eco_txt}</a></li>
+                        <li><a href={creds} aria-current?={creds_current}>{creds_txt}</a></li>
+                        <li><a href={section_href("#trajetoria")}>{journey_txt}</a></li>
+                        <li><a href={section_href("#contato")}>{contact_txt}</a></li>
+                        <li class="nav-cta-item">
+                            <a class="nav-pill" href={if pt { "https://vene.win/" } else { "https://vene.win/en" }} target="_blank" rel="noopener noreferrer">
+                                "vene.win ↗"
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="nav-tools">
+                    <div class="lang-switch" role="group" aria-label={lang_label}>
+                        <a href={meta.pt_path} hreflang="pt-BR" lang="pt-BR" aria-current?={pt_current}>
+                            <img src="/assets/flags/br.svg" alt="" width="20" height="14" />
+                            <span>"PT"</span>
+                        </a>
+                        <a href={meta.en_path} hreflang="en" lang="en" aria-current?={en_current}>
+                            <img src="/assets/flags/us.svg" alt="" width="20" height="14" />
+                            <span>"EN"</span>
+                        </a>
+                    </div>
+
+                    <button
+                        class="theme-toggle"
+                        type="button"
+                        data-theme-toggle="true"
+                        aria-pressed="false"
+                    >
+                        {sun_icon()}
+                        {moon_icon()}
+                        <span class="theme-label-to-light sr-only">{to_light_txt}</span>
+                        <span class="theme-label-to-dark sr-only">{to_dark_txt}</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+    }
+}
+
+fn footer(lang: Lang, badge_count: usize) -> Markup {
+    let pt = lang.is_pt();
+    let (
+        tagline,
+        col_eco,
+        col_cred,
+        col_open,
+        privacy_title,
+        privacy_body,
+        built_line,
+        top_txt,
+        source_txt,
+    ) = if pt {
+        (
+            "Educador de tecnologia, engenheiro multi-cloud, mentor olímpico (ICO & ACSL) e criador do framework Rullst.",
+            "Ecossistema",
+            "Credenciais & Perfis",
+            "Transparência",
+            "Pegada mínima. Zero rastreadores.",
+            "Este site é gerado estaticamente em Rust com a macro html! do Rullst 13, aplica Content-Security-Policy estrita, não carrega fontes, scripts ou pixels de terceiros e não usa cookies.",
+            format!("Gerado em Rust com Rullst {RULLST_VERSION} (html!) · {badge_count} badges verificados do Credly."),
+            "Voltar ao topo ↑",
+            "Código-fonte no GitHub ↗",
+        )
+    } else {
+        (
+            "Technology educator, multi-cloud engineer, olympiad mentor (ICO & ACSL), and creator of the Rullst framework.",
+            "Ecosystem",
+            "Credentials & Profiles",
+            "Transparency",
+            "Minimal footprint. Zero trackers.",
+            "This website is statically generated in Rust using Rullst 13's html! macro, enforces a strict Content-Security-Policy, loads zero third-party scripts or fonts, and sets no cookies.",
+            format!("Generated in Rust with Rullst {RULLST_VERSION} (html!) · {badge_count} verified Credly badges."),
+            "Back to top ↑",
+            "Source on GitHub ↗",
+        )
+    };
+
+    html! {
+        <footer class="site-footer">
+            <div class="shell">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a class="brand" href={lang.home_href()}>
+                            <span class="brand-mark" aria-hidden="true">"V"</span>
+                            <span class="brand-text">"venelouis"<span class="brand-period">"."</span></span>
+                        </a>
+                        <p>{tagline}</p>
+                        <p class="footer-epigraph">"\"Gold may glitter, but knowledge enlightens.\""</p>
+                    </div>
+
+                    <div class="footer-col">
+                        <h2>{col_eco}</h2>
+                        <a href="https://rullst.win/" target="_blank" rel="noopener noreferrer">"Rullst Framework ↗"</a>
+                        <a href="https://vene.win/" target="_blank" rel="noopener noreferrer">"Tio Vené (vene.win) ↗"</a>
+                        <a href="https://academy.rullst.win/" target="_blank" rel="noopener noreferrer">"Rullst Academy ↗"</a>
+                        <a href="https://amplexoedu.com/" target="_blank" rel="noopener noreferrer">"Clube Amplexo Educação ↗"</a>
+                        <a href="https://creio.eu" target="_blank" rel="noopener noreferrer">"Creio.EU ↗"</a>
+                        <a href="https://biblia.creio.eu" target="_blank" rel="noopener noreferrer">"biblia.creio.eu ↗"</a>
+                    </div>
+
+                    <div class="footer-col">
+                        <h2>{col_cred}</h2>
+                        <a href={lang.credentials_href()}>{if pt { "Todas as credenciais" } else { "All credentials" }}</a>
+                        <a href="https://www.credly.com/users/venelouis/badges" target="_blank" rel="noopener noreferrer">"Credly (58 badges) ↗"</a>
+                        <a href="https://www.linkedin.com/in/venelouis" target="_blank" rel="noopener noreferrer">"LinkedIn ↗"</a>
+                        <a href="https://sessionize.com/venelouis" target="_blank" rel="noopener noreferrer">"Sessionize ↗"</a>
+                        <a href="https://dev.to/venelouis" target="_blank" rel="noopener noreferrer">"DEV Community ↗"</a>
+                        <a href="https://g.dev/venelouis" target="_blank" rel="noopener noreferrer">"Google Developer ↗"</a>
+                    </div>
+
+                    <div class="footer-col">
+                        <h2>{col_open}</h2>
+                        <a href="/llms.txt">"llms.txt"</a>
+                        <a href="/llms-full.txt">"llms-full.txt"</a>
+                        <a href="/sitemap.xml">"sitemap.xml"</a>
+                        <a href="https://github.com/venelouis/venelouis.de" target="_blank" rel="noopener noreferrer">{source_txt}</a>
+                    </div>
+                </div>
+
+                <div class="footer-notice">
+                    <strong>{privacy_title}</strong>" "{privacy_body}
+                </div>
+
+                <div class="footer-bottom">
+                    <span>{built_line}</span>
+                    <a href="#main">{top_txt}</a>
+                </div>
+            </div>
+        </footer>
+    }
+}
+
+pub fn document(cx: &RenderContext, meta: &PageMeta, body: Markup) -> Markup {
+    let skip_text = if meta.lang.is_pt() {
+        "Pular para o conteúdo"
+    } else {
+        "Skip to content"
+    };
+    let og_locale = if meta.lang.is_pt() { "pt_BR" } else { "en_US" };
+    let og_alt = if meta.lang.is_pt() { "en_US" } else { "pt_BR" };
+
+    html! {
+        <!doctype html>
+        <html lang={meta.lang.code()}>
+            <head>
+                <meta charset="utf-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <meta name="color-scheme" content="light dark" />
+                <script src={cx.assets.theme_init.as_str()}></script>
+                <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+                <meta name="referrer" content="no-referrer" />
+                <meta name="description" content={meta.description} />
+                <meta name="author" content="Venelouis" />
+                <meta name="theme-color" content="#08090d" />
+                <title>{meta.title}</title>
+                <link rel="canonical" href={meta.canonical} />
+                <link rel="alternate" hreflang="pt-BR" href={meta.pt_url} />
+                <link rel="alternate" hreflang="en" href={meta.en_url} />
+                <link rel="alternate" hreflang="x-default" href={meta.pt_url} />
+                <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs summary" />
+                <meta property="og:type" content="website" />
+                <meta property="og:site_name" content="Venelouis" />
+                <meta property="og:url" content={meta.canonical} />
+                <meta property="og:title" content={meta.title} />
+                <meta property="og:description" content={meta.description} />
+                <meta property="og:locale" content={og_locale} />
+                <meta property="og:locale:alternate" content={og_alt} />
+                <meta property="og:image" content="https://venelouis.de/assets/og-image.png" />
+                <meta property="og:image:width" content="1200" />
+                <meta property="og:image:height" content="630" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content={meta.title} />
+                <meta name="twitter:description" content={meta.description} />
+                <meta name="twitter:image" content="https://venelouis.de/assets/og-image.png" />
+                <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+                <link rel="icon" type="image/png" href="/assets/favicon.png" />
+                <link rel="stylesheet" href={cx.assets.css.as_str()} />
+                <script src={cx.assets.js.as_str()} defer></script>
+                {json_ld(meta, cx.data)}
+            </head>
+            <body>
+                <a class="skip-link" href="#main">{skip_text}</a>
+                <div class="ambient-scene" aria-hidden="true"><span></span><span></span></div>
+                {status_banner(meta.lang)}
+                {header(meta)}
+                <main id="main">
+                    {body}
+                </main>
+                {footer(meta.lang, cx.data.credly.total_count)}
+            </body>
+        </html>
+    }
+}
