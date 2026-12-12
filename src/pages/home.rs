@@ -3,7 +3,7 @@
 use rullst::html;
 use rullst::html::Markup;
 
-use crate::data::PROJECTS;
+use crate::data::{FAQS, PROJECTS};
 use crate::layout::{ActivePage, Lang, PageMeta, RenderContext, SITE_ORIGIN, document};
 
 fn hero(cx: &RenderContext, lang: Lang) -> Markup {
@@ -584,6 +584,42 @@ fn contact(lang: Lang) -> Markup {
     }
 }
 
+fn faq(lang: Lang) -> Markup {
+    let pt = lang.is_pt();
+    let items: Markup = FAQS
+        .iter()
+        .map(|item| {
+            let (q, a) = if pt {
+                (item.q_pt, item.a_pt)
+            } else {
+                (item.q_en, item.a_en)
+            };
+            html! {
+                <details class="faq-item">
+                    <summary>{q}</summary>
+                    <p>{a}</p>
+                </details>
+            }
+        })
+        .collect();
+
+    html! {
+        <section class="section" id="faq" aria-labelledby="faq-heading">
+            <div class="shell">
+                <div class="section-head">
+                    <div>
+                        <p class="kicker">"FAQ"</p>
+                        <h2 id="faq-heading">{if pt { "Perguntas frequentes." } else { "Frequently asked questions." }}</h2>
+                    </div>
+                </div>
+                <div class="faq-list">
+                    {items}
+                </div>
+            </div>
+        </section>
+    }
+}
+
 pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
     let pt = lang.is_pt();
     let meta = PageMeta {
@@ -616,6 +652,7 @@ pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
         {ecosystem(lang)}
         {credentials_preview(cx, lang)}
         {journey(cx, lang)}
+        {faq(lang)}
         {contact(lang)}
     };
 

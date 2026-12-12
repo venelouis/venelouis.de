@@ -46,6 +46,15 @@ pub fn verify_page(
     if !html.contains("<meta name=\"color-scheme\" content=\"light dark\" />") {
         return Err(format!("{page}: missing <meta name=\"color-scheme\" content=\"light dark\" />"));
     }
+    if !html.contains("<meta property=\"og:image:alt\"") {
+        return Err(format!("{page}: missing og:image:alt"));
+    }
+    if !html.contains("href=\"https://venelouis.de/llms.txt\"") {
+        return Err(format!("{page}: missing absolute llms.txt alternate link"));
+    }
+    if page == "404.html" && !html.contains("<meta name=\"robots\" content=\"noindex\" />") {
+        return Err(format!("{page}: missing noindex robots meta"));
+    }
 
     // Disallow third-party scripts or stylesheets
     for bad in ["<script src=\"http", "<link rel=\"stylesheet\" href=\"http"] {
@@ -81,8 +90,24 @@ pub fn verify_page(
             .find("</script>")
             .ok_or_else(|| format!("{page}: unterminated JSON-LD script"))?;
         let raw_json = rest[..end].replace("<\\/", "</");
-        serde_json::from_str::<serde_json::Value>(&raw_json)
+        let parsed = serde_json::from_str::<serde_json::Value>(&raw_json)
             .map_err(|err| format!("{page}: invalid JSON-LD: {err}"))?;
+        if matches!(page, "index.html" | "en/index.html") {
+            let graph = parsed
+                .get("@graph")
+                .and_then(|v| v.as_array())
+                .ok_or_else(|| format!("{page}: JSON-LD missing @graph"))?;
+            let has_type = |expected: &str| {
+                graph
+                    .iter()
+                    .any(|node| node.get("@type").and_then(|t| t.as_str()) == Some(expected))
+            };
+            for req in ["ProfilePage", "FAQPage", "SoftwareApplication"] {
+                if !has_type(req) {
+                    return Err(format!("{page}: JSON-LD missing {req} node"));
+                }
+            }
+        }
     } else {
         return Err(format!("{page}: missing JSON-LD metadata"));
     }

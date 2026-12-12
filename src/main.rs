@@ -82,12 +82,14 @@ fn run(args: &Args) -> Result<usize, String> {
         count += 1;
     }
 
+    let sitemap = discovery::sitemap_xml(&data.credly.synced_at);
     let llms = discovery::llms_txt(&data);
     let llms_full = discovery::llms_full_txt(&data);
     for (path, content) in [
         ("CNAME", discovery::cname().as_bytes()),
         ("robots.txt", discovery::robots_txt().as_bytes()),
-        ("sitemap.xml", discovery::sitemap_xml().as_bytes()),
+        (".well-known/security.txt", discovery::security_txt().as_bytes()),
+        ("sitemap.xml", sitemap.as_bytes()),
         ("llms.txt", llms.as_bytes()),
         ("llms-full.txt", llms_full.as_bytes()),
     ] {

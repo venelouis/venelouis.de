@@ -11,36 +11,49 @@ pub fn robots_txt() -> &'static str {
     "User-agent: *\nAllow: /\n\nSitemap: https://venelouis.de/sitemap.xml\n"
 }
 
-pub fn sitemap_xml() -> &'static str {
-    r#"<?xml version="1.0" encoding="UTF-8"?>
+pub fn security_txt() -> &'static str {
+    "Contact: mailto:venelouistyago@gmail.com\n\
+     Expires: 2027-12-12T00:00:00.000Z\n\
+     Preferred-Languages: pt, en\n\
+     Canonical: https://venelouis.de/.well-known/security.txt\n"
+}
+
+pub fn sitemap_xml(lastmod: &str) -> String {
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://venelouis.de/</loc>
+    <lastmod>{lastmod}</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://venelouis.de/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://venelouis.de/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://venelouis.de/" />
   </url>
   <url>
     <loc>https://venelouis.de/en/</loc>
+    <lastmod>{lastmod}</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://venelouis.de/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://venelouis.de/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://venelouis.de/" />
   </url>
   <url>
     <loc>https://venelouis.de/credenciais/</loc>
+    <lastmod>{lastmod}</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://venelouis.de/credenciais/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://venelouis.de/en/credentials/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://venelouis.de/credenciais/" />
   </url>
   <url>
     <loc>https://venelouis.de/en/credentials/</loc>
+    <lastmod>{lastmod}</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://venelouis.de/credenciais/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://venelouis.de/en/credentials/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://venelouis.de/credenciais/" />
   </url>
 </urlset>
 "#
+    )
 }
 
 pub fn llms_txt(data: &SiteData) -> String {

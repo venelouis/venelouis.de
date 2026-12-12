@@ -234,6 +234,40 @@ impl SiteData {
     }
 }
 
+pub struct FaqItem {
+    pub q_pt: &'static str,
+    pub a_pt: &'static str,
+    pub q_en: &'static str,
+    pub a_en: &'static str,
+}
+
+pub const FAQS: [FaqItem; 4] = [
+    FaqItem {
+        q_pt: "Quem é Venelouis (Tio Vené)?",
+        a_pt: "Venelouis T. S. Palhano é professor de tecnologia no Clube Amplexo Educação, engenheiro multi-cloud (AWS e Google Cloud), facilitador do Google Cloud Arcade, mentor das equipes brasileiras 1º e 3º lugar globais na ICO 2025, advisor oficial da ACSL no Brasil e criador do framework web Rullst em Rust.",
+        q_en: "Who is Venelouis (Tio Vené)?",
+        a_en: "Venelouis T. S. Palhano is a technology educator at Clube Amplexo Educação, multi-cloud engineer (AWS and Google Cloud), Google Cloud Arcade facilitator, mentor of Brazil's 1st and 3rd global teams at ICO 2025, official ACSL Brazil advisor, and creator of the Rullst Rust web framework.",
+    },
+    FaqItem {
+        q_pt: "O que é o framework Rullst?",
+        a_pt: "Rullst (rullst.win) é uma suíte open-source full-stack em Rust construída sobre Axum e SQLx, atualmente na versão 13.0.0. Oferece starters Blank, API e SaaS, segurança habilitada por padrão (CSP nonce, CSRF e WAF), internacionalização verificada em compilação e ferramentas de medição como cargo rullst footprint.",
+        q_en: "What is the Rullst framework?",
+        a_en: "Rullst (rullst.win) is an open-source full-stack Rust web framework suite built on Axum and SQLx, currently at version 13.0.0. It provides Blank, API, and SaaS starters, security layers on by default (CSP nonce, CSRF, and WAF), compile-time checked i18n, and footprint auditing.",
+    },
+    FaqItem {
+        q_pt: "Como agendar aulas particulares ou mentoria para a ACSL?",
+        a_pt: "As aulas particulares online (programação, criação de jogos, inteligência artificial e preparação para olimpíadas como ACSL, OBI e ICO) são organizadas pelo vene.win em português, inglês e espanhol, com contato direto via WhatsApp (+55 85 98679-4831) ou formulário no próprio vene.win.",
+        q_en: "How can I book private lessons or ACSL mentorship?",
+        a_en: "Live online private lessons covering programming, game development, AI, and science olympiads (ACSL, OBI, ICO) are organized through vene.win in Portuguese, English, and Spanish, with direct booking via WhatsApp (+55 85 98679-4831) or the vene.win request form.",
+    },
+    FaqItem {
+        q_pt: "Onde verificar as 58 certificações e badges do Credly?",
+        a_pt: "Todas as 58 conquistas públicas verificadas (Google Cloud, AWS, Cisco, Coursera, IBM SkillsBuild, The Linux Foundation Quantum, OPSWAT, Certiprof e Pearson) estão listadas na página /credenciais/ deste site com links individuais para verificação oficial no Credly.",
+        q_en: "Where can I verify the 58 Credly certifications and badges?",
+        a_en: "All 58 public verified badges (Google Cloud, AWS, Cisco, Coursera, IBM SkillsBuild, The Linux Foundation Quantum, OPSWAT, Certiprof, and Pearson) are cataloged on /en/credentials/ with individual direct verification links on Credly.",
+    },
+];
+
 #[cfg(test)]
 mod tests {
     use super::SiteData;

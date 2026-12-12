@@ -1,40 +1,48 @@
-/* venelouis.de — Rullst 13 static design system (rullst.win / vene.win architecture, crimson + amber + neutral light/dark) */
+/* venelouis.de — Rullst 13 static design system (rullst.win style: navy slate + lime green + orange + sky blue, light/dark) */
 
 :root {
   color-scheme: light dark;
 
-  --bg-light: #faf9f7;
-  --bg-dark: #08090d;
-  --bg2-light: #f2efe9;
-  --bg2-dark: #0d1018;
+  --bg-light: #f6f8fc;
+  --bg-dark: #070b15;
+  --bg2-light: #edf2f8;
+  --bg2-dark: #0c1222;
   --panel-light: #ffffff;
-  --panel-dark: #11131b;
-  --panel2-light: #f6f4ef;
-  --panel2-dark: #161925;
-  --line-light: #e2dfd8;
-  --line-dark: #242838;
-  --line-strong-light: #cfc9be;
-  --line-strong-dark: #383e54;
-  --text-light: #14151c;
-  --text-dark: #f3f4f8;
-  --muted-light: #505466;
-  --muted-dark: #a6adc2;
-  --dim-light: #6e7386;
-  --dim-dark: #8890a8;
-  --accent-light: #c41e2e;
-  --accent-dark: #ff4d5a;
-  --accent-soft-light: rgba(196, 30, 46, 0.09);
-  --accent-soft-dark: rgba(255, 77, 90, 0.14);
-  --amber-light: #9a5700;
-  --amber-dark: #ffb454;
-  --amber-soft-light: rgba(154, 87, 0, 0.09);
-  --amber-soft-dark: rgba(255, 180, 84, 0.14);
+  --panel-dark: #101827;
+  --panel2-light: #f1f5fa;
+  --panel2-dark: #151f33;
+  --line-light: #d4deec;
+  --line-dark: #26364a;
+  --line-strong-light: #b3c4da;
+  --line-strong-dark: #3a4f6b;
+  --text-light: #0f172a;
+  --text-dark: #f1f5fb;
+  --muted-light: #475569;
+  --muted-dark: #a9b7cd;
+  --dim-light: #64748b;
+  --dim-dark: #7f91ad;
+  --accent-light: #1e6b3a;
+  --accent-dark: #b0f588;
+  --accent-soft-light: rgba(30, 107, 58, 0.10);
+  --accent-soft-dark: rgba(176, 245, 136, 0.12);
+  --amber-light: #c2590a;
+  --amber-dark: #ffad72;
+  --amber-soft-light: rgba(194, 89, 10, 0.11);
+  --amber-soft-dark: rgba(255, 173, 114, 0.14);
+  --blue-light: #1d5fb8;
+  --blue-dark: #80baff;
+  --blue-soft-light: rgba(29, 95, 184, 0.10);
+  --blue-soft-dark: rgba(128, 186, 255, 0.13);
   --green-light: #15803d;
-  --green-dark: #4ade80;
+  --green-dark: #b0f588;
   --on-accent-light: #ffffff;
-  --on-accent-dark: #160406;
-  --header-bg-light: rgba(250, 249, 247, 0.88);
-  --header-bg-dark: rgba(8, 9, 13, 0.88);
+  --on-accent-dark: #07120a;
+  --header-bg-light: rgba(246, 248, 252, 0.90);
+  --header-bg-dark: rgba(7, 11, 21, 0.90);
+  --banner-bg-light: #eaf6ee;
+  --banner-bg-dark: #102016;
+  --banner-line-light: #b9dfc6;
+  --banner-line-dark: #294731;
 
   --bg: var(--bg-light);
   --bg-2: var(--bg2-light);
@@ -49,9 +57,13 @@
   --accent-soft: var(--accent-soft-light);
   --amber: var(--amber-light);
   --amber-soft: var(--amber-soft-light);
+  --blue: var(--blue-light);
+  --blue-soft: var(--blue-soft-light);
   --green: var(--green-light);
   --on-accent: var(--on-accent-light);
   --header-bg: var(--header-bg-light);
+  --banner-bg: var(--banner-bg-light);
+  --banner-line: var(--banner-line-light);
 
   @media (prefers-color-scheme: dark) {
     --bg: var(--bg-dark);
@@ -67,9 +79,13 @@
     --accent-soft: var(--accent-soft-dark);
     --amber: var(--amber-dark);
     --amber-soft: var(--amber-soft-dark);
+    --blue: var(--blue-dark);
+    --blue-soft: var(--blue-soft-dark);
     --green: var(--green-dark);
     --on-accent: var(--on-accent-dark);
     --header-bg: var(--header-bg-dark);
+    --banner-bg: var(--banner-bg-dark);
+    --banner-line: var(--banner-line-dark);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -86,9 +102,13 @@
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
     --amber: light-dark(var(--amber-light), var(--amber-dark));
     --amber-soft: light-dark(var(--amber-soft-light), var(--amber-soft-dark));
+    --blue: light-dark(var(--blue-light), var(--blue-dark));
+    --blue-soft: light-dark(var(--blue-soft-light), var(--blue-soft-dark));
     --green: light-dark(var(--green-light), var(--green-dark));
     --on-accent: light-dark(var(--on-accent-light), var(--on-accent-dark));
     --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
+    --banner-bg: light-dark(var(--banner-bg-light), var(--banner-bg-dark));
+    --banner-line: light-dark(var(--banner-line-light), var(--banner-line-dark));
   }
 
   --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -124,8 +144,8 @@ body {
   min-height: 100vh;
   color: var(--text);
   background:
-    radial-gradient(ellipse 60rem 36rem at 88% -8%, var(--accent-soft), transparent 62%),
-    radial-gradient(ellipse 46rem 30rem at 6% 12%, var(--amber-soft), transparent 58%),
+    radial-gradient(ellipse 46rem 34rem at 82% 4%, var(--blue-soft), transparent 64%),
+    radial-gradient(ellipse 36rem 26rem at 4% 14%, var(--accent-soft), transparent 58%),
     var(--bg);
   font: 16px/1.65 var(--sans);
   overflow-x: hidden;
@@ -145,7 +165,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--amber);
   outline-offset: 4px;
 }
 
@@ -207,12 +227,12 @@ summary:focus-visible {
   padding: 0.45rem 1rem;
   font-size: 0.76rem;
   color: var(--muted);
-  background: var(--bg-2);
-  border-bottom: 1px solid var(--line);
+  background: var(--banner-bg);
+  border-bottom: 1px solid var(--banner-line);
 }
 
 .status-banner strong {
-  color: var(--text);
+  color: var(--accent);
   font-family: var(--mono);
 }
 
@@ -285,7 +305,7 @@ summary:focus-visible {
 }
 
 .brand-period {
-  color: var(--accent);
+  color: var(--amber);
 }
 
 .site-nav {
@@ -612,8 +632,8 @@ h3 {
   padding: 0.32rem 0.7rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--muted);
+  background: var(--blue-soft);
+  color: var(--blue);
   font-family: var(--mono);
   font-size: 0.76rem;
 }
@@ -955,7 +975,8 @@ h3 {
   padding: 0.16rem 0.5rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  color: var(--muted);
+  background: var(--blue-soft);
+  color: var(--blue);
 }
 
 .badge-card h3 {
@@ -1145,6 +1166,36 @@ h3 {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.76rem;
+}
+
+/* FAQ */
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faq-item {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 0 1.25rem;
+}
+
+.faq-item summary {
+  padding: 1.05rem 0;
+  font-weight: 700;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.faq-item[open] summary {
+  color: var(--accent);
+}
+
+.faq-item p {
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+  font-size: 0.94rem;
 }
 
 /* Footer */

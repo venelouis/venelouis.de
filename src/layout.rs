@@ -4,7 +4,7 @@ use rullst::html;
 use rullst::html::{Markup, RawHtml};
 
 use crate::assets::Assets;
-use crate::data::SiteData;
+use crate::data::{FAQS, SiteData};
 
 pub const RULLST_VERSION: &str = env!("RULLST_VERSION");
 pub const SITE_ORIGIN: &str = "https://venelouis.de";
@@ -77,76 +77,129 @@ fn json_ld(meta: &PageMeta, data: &SiteData) -> Markup {
         })
         .collect();
 
+    let webpage_type = if meta.active == ActivePage::Home {
+        "ProfilePage"
+    } else {
+        "WebPage"
+    };
+
+    let mut page_node = serde_json::json!({
+        "@id": format!("{}#webpage", meta.canonical),
+        "@type": webpage_type,
+        "url": meta.canonical,
+        "name": meta.title,
+        "description": meta.description,
+        "inLanguage": meta.lang.code(),
+        "isPartOf": { "@id": format!("{SITE_ORIGIN}/#website") },
+        "about": { "@id": format!("{SITE_ORIGIN}/#person") }
+    });
+    if meta.active == ActivePage::Home {
+        page_node["mainEntity"] = serde_json::json!({ "@id": format!("{SITE_ORIGIN}/#person") });
+    }
+
+    let mut nodes = vec![
+        serde_json::json!({
+            "@id": format!("{SITE_ORIGIN}/#website"),
+            "@type": "WebSite",
+            "name": "Venelouis",
+            "url": format!("{SITE_ORIGIN}/"),
+            "inLanguage": ["pt-BR", "en"]
+        }),
+        page_node,
+        serde_json::json!({
+            "@id": format!("{SITE_ORIGIN}/#person"),
+            "@type": "Person",
+            "name": "Venelouis",
+            "alternateName": ["Venelouis T. S. Palhano", "Tio Vené"],
+            "url": format!("{SITE_ORIGIN}/"),
+            "image": format!("{SITE_ORIGIN}/assets/og-image.png"),
+            "jobTitle": "Technology Educator, Multi-Cloud Engineer & Rullst Framework Creator",
+            "description": meta.description,
+            "affiliation": {
+                "@type": "EducationalOrganization",
+                "name": "Clube Amplexo Educação",
+                "url": "https://amplexoedu.com/"
+            },
+            "alumniOf": [
+                { "@type": "CollegeOrUniversity", "name": "Gran Faculdade" },
+                { "@type": "CollegeOrUniversity", "name": "University of Cambridge" },
+                { "@type": "CollegeOrUniversity", "name": "The Hebrew University of Jerusalem" }
+            ],
+            "award": [
+                "Mentor of 1st and 3rd global teams at ICO 2025 (International Computing Olympiad)",
+                "Official Organizer & Advisor of Brazilian teams at ACSL (American Computer Science League)",
+                "LinkedIn Top Community Voice — Web Development & Web Applications"
+            ],
+            "knowsAbout": [
+                "Rust",
+                "Rullst Framework",
+                "Multi-Cloud Architecture (AWS & Google Cloud)",
+                "Artificial Intelligence",
+                "Cybersecurity",
+                "Computer Science Education",
+                "Competitive Programming (ICO, ACSL, OBI)"
+            ],
+            "knowsLanguage": ["pt-BR", "en", "es"],
+            "hasCredential": creds,
+            "sameAs": [
+                "https://www.linkedin.com/in/venelouis",
+                "https://github.com/venelouis",
+                "https://www.credly.com/users/venelouis/badges",
+                "https://vene.win/",
+                "https://rullst.win/",
+                "https://sessionize.com/venelouis",
+                "https://dev.to/venelouis",
+                "https://g.dev/venelouis",
+                "https://instagram.com/venelouis",
+                "https://youtube.com/@venelouis",
+                "https://x.com/venelouis"
+            ]
+        }),
+        serde_json::json!({
+            "@id": "https://rullst.win/#software",
+            "@type": "SoftwareApplication",
+            "name": "Rullst",
+            "softwareVersion": RULLST_VERSION,
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "programmingLanguage": "Rust",
+            "url": "https://rullst.win/",
+            "author": { "@id": format!("{SITE_ORIGIN}/#person") },
+            "creator": { "@id": format!("{SITE_ORIGIN}/#person") }
+        }),
+    ];
+
+    if meta.active == ActivePage::Home {
+        let faq_entities: Vec<serde_json::Value> = FAQS
+            .iter()
+            .map(|item| {
+                let (q, a) = if meta.lang.is_pt() {
+                    (item.q_pt, item.a_pt)
+                } else {
+                    (item.q_en, item.a_en)
+                };
+                serde_json::json!({
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": a
+                    }
+                })
+            })
+            .collect();
+
+        nodes.push(serde_json::json!({
+            "@id": format!("{}#faq", meta.canonical),
+            "@type": "FAQPage",
+            "inLanguage": meta.lang.code(),
+            "mainEntity": faq_entities
+        }));
+    }
+
     let graph = serde_json::json!({
         "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@id": format!("{SITE_ORIGIN}/#website"),
-                "@type": "WebSite",
-                "name": "Venelouis",
-                "url": format!("{SITE_ORIGIN}/"),
-                "inLanguage": ["pt-BR", "en"]
-            },
-            {
-                "@id": format!("{}#webpage", meta.canonical),
-                "@type": "WebPage",
-                "url": meta.canonical,
-                "name": meta.title,
-                "description": meta.description,
-                "inLanguage": meta.lang.code(),
-                "isPartOf": { "@id": format!("{SITE_ORIGIN}/#website") },
-                "about": { "@id": format!("{SITE_ORIGIN}/#person") }
-            },
-            {
-                "@id": format!("{SITE_ORIGIN}/#person"),
-                "@type": "Person",
-                "name": "Venelouis",
-                "alternateName": ["Venelouis T. S. Palhano", "Tio Vené"],
-                "url": format!("{SITE_ORIGIN}/"),
-                "image": format!("{SITE_ORIGIN}/assets/og-image.png"),
-                "jobTitle": "Technology Educator, Multi-Cloud Engineer & Rullst Framework Creator",
-                "description": meta.description,
-                "affiliation": {
-                    "@type": "EducationalOrganization",
-                    "name": "Clube Amplexo Educação",
-                    "url": "https://amplexoedu.com/"
-                },
-                "alumniOf": [
-                    { "@type": "CollegeOrUniversity", "name": "Gran Faculdade" },
-                    { "@type": "CollegeOrUniversity", "name": "University of Cambridge" },
-                    { "@type": "CollegeOrUniversity", "name": "The Hebrew University of Jerusalem" }
-                ],
-                "award": [
-                    "Mentor of 1st and 3rd global teams at ICO 2025 (International Computing Olympiad)",
-                    "Official Organizer & Advisor of Brazilian teams at ACSL (American Computer Science League)",
-                    "LinkedIn Top Community Voice — Web Development & Web Applications"
-                ],
-                "knowsAbout": [
-                    "Rust",
-                    "Rullst Framework",
-                    "Multi-Cloud Architecture (AWS & Google Cloud)",
-                    "Artificial Intelligence",
-                    "Cybersecurity",
-                    "Computer Science Education",
-                    "Competitive Programming (ICO, ACSL, OBI)"
-                ],
-                "knowsLanguage": ["pt-BR", "en", "es"],
-                "hasCredential": creds,
-                "sameAs": [
-                    "https://www.linkedin.com/in/venelouis",
-                    "https://github.com/venelouis",
-                    "https://www.credly.com/users/venelouis/badges",
-                    "https://vene.win/",
-                    "https://rullst.win/",
-                    "https://sessionize.com/venelouis",
-                    "https://dev.to/venelouis",
-                    "https://g.dev/venelouis",
-                    "https://instagram.com/venelouis",
-                    "https://youtube.com/@venelouis",
-                    "https://x.com/venelouis"
-                ]
-            }
-        ]
+        "@graph": nodes
     });
 
     let safe_json = serde_json::to_string(&graph)
@@ -436,6 +489,12 @@ pub fn document(cx: &RenderContext, meta: &PageMeta, body: Markup) -> Markup {
     };
     let og_locale = if meta.lang.is_pt() { "pt_BR" } else { "en_US" };
     let og_alt = if meta.lang.is_pt() { "en_US" } else { "pt_BR" };
+    let og_image_alt = if meta.lang.is_pt() {
+        "Venelouis — Educador de tecnologia, engenheiro multi-cloud, mentor olímpico (ICO & ACSL) e criador do framework Rullst"
+    } else {
+        "Venelouis — Technology educator, multi-cloud engineer, olympiad mentor (ICO & ACSL), and creator of the Rullst framework"
+    };
+    let robots_noindex = (meta.active == ActivePage::NotFound).then_some("noindex");
 
     html! {
         <!doctype html>
@@ -447,15 +506,18 @@ pub fn document(cx: &RenderContext, meta: &PageMeta, body: Markup) -> Markup {
                 <script src={cx.assets.theme_init.as_str()}></script>
                 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
                 <meta name="referrer" content="no-referrer" />
+                @if let Some(robots) = robots_noindex {
+                    <meta name="robots" content={robots} />
+                }
                 <meta name="description" content={meta.description} />
                 <meta name="author" content="Venelouis" />
-                <meta name="theme-color" content="#08090d" />
+                <meta name="theme-color" content="#070b15" />
                 <title>{meta.title}</title>
                 <link rel="canonical" href={meta.canonical} />
                 <link rel="alternate" hreflang="pt-BR" href={meta.pt_url} />
                 <link rel="alternate" hreflang="en" href={meta.en_url} />
                 <link rel="alternate" hreflang="x-default" href={meta.pt_url} />
-                <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs summary" />
+                <link rel="alternate" type="text/markdown" href="https://venelouis.de/llms.txt" title="LLMs summary" />
                 <meta property="og:type" content="website" />
                 <meta property="og:site_name" content="Venelouis" />
                 <meta property="og:url" content={meta.canonical} />
@@ -466,10 +528,12 @@ pub fn document(cx: &RenderContext, meta: &PageMeta, body: Markup) -> Markup {
                 <meta property="og:image" content="https://venelouis.de/assets/og-image.png" />
                 <meta property="og:image:width" content="1200" />
                 <meta property="og:image:height" content="630" />
+                <meta property="og:image:alt" content={og_image_alt} />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content={meta.title} />
                 <meta name="twitter:description" content={meta.description} />
                 <meta name="twitter:image" content="https://venelouis.de/assets/og-image.png" />
+                <meta name="twitter:image:alt" content={og_image_alt} />
                 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
                 <link rel="icon" type="image/png" href="/assets/favicon.png" />
                 <link rel="stylesheet" href={cx.assets.css.as_str()} />
