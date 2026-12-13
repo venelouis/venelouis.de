@@ -96,7 +96,7 @@ pub fn llms_full_txt(data: &SiteData) -> String {
 
     out.push_str("## Identity & Highlights\n");
     out.push_str("- **Name:** Venelouis (Venelouis T. S. Palhano / Tio Vené)\n");
-    out.push_str("- **Roles:** Technology Educator at Clube Amplexo Educação, Multi-Cloud Engineer, Creator & Main Developer of Rullst (Rust), Google Cloud Arcade Facilitator (LATAM).\n");
+    out.push_str("- **Roles:** Technology Educator at Clube Amplexo Educação, Multi-Cloud Engineer, Creator & Main Developer of Rullst (Rust), former Google Cloud Arcade Facilitator (LATAM).\n");
     out.push_str("- **Olympiad Mentoring:** Mentor of 1st and 3rd global teams at ICO 2025; Official Organizer & Advisor for Brazilian teams in ACSL.\n");
     out.push_str("- **Teaching Languages:** Portuguese (native), English, Spanish.\n\n");
 

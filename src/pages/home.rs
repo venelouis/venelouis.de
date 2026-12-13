@@ -21,7 +21,6 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
         cta_lessons,
         lessons_href,
         role_line,
-        org_line,
         fact_olympiad_label,
         fact_olympiad_val,
         fact_cloud_label,
@@ -34,13 +33,12 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
             "Tecnologia que ",
             "ensina",
             ", constrói e permanece.",
-            "Eu sou Venelouis (Tio Vené): educador no Clube Amplexo Educação, facilitador do Google Cloud Arcade, mentor das equipes brasileiras 1º e 3º lugar globais na ICO 2025, advisor da ACSL Brasil e criador do framework web Rullst em Rust.",
+            "Olá, eu sou o professor Venelouis (Tio Vené): facilitador, instrutor, educador, mentor e advisor. Já fui facilitador no programa Google Cloud Arcade, mentor das equipes brasileiras 1º e 3º lugar globais na ICO (International Computing Olympiad) 2025, advisor e organizador da ACSL (American Computer Science League) Brasil e criador do framework Rullst em Rust.",
             "Explorar ecossistema",
             format!("{badge_count} badges Credly"),
             "Aulas particulares (vene.win) ↗",
             "https://vene.win/",
-            "Educador, Multi-Cloud & Rust Builder",
-            "Clube Amplexo Educação · Fortaleza / Brasil",
+            "Educador Tech · Multi-Cloud · Criador do Rullst",
             "Olimpíadas Internacionais",
             "ICO 2025 (1º & 3º globais) · ACSL Brasil",
             "Nuvem, IA & Segurança",
@@ -54,13 +52,12 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
             "Technology that ",
             "teaches",
             ", builds, and endures.",
-            "I am Venelouis (Tio Vené): technology teacher at Clube Amplexo Educação, Google Cloud Arcade Facilitator, mentor of Brazil's 1st and 3rd global teams at ICO 2025, ACSL Brazil advisor, and creator of the Rullst Rust web framework.",
+            "Hello, I am Professor Venelouis (Tio Vené): facilitator, instructor, educator, mentor, and advisor. Former Google Cloud Arcade program facilitator, mentor of Brazil's 1st and 3rd global teams at the 2025 ICO (International Computing Olympiad), advisor and organizer of ACSL (American Computer Science League) Brazil, and creator of the Rullst framework in Rust.",
             "Explore ecosystem",
             format!("{badge_count} Credly badges"),
             "Private lessons (vene.win) ↗",
             "https://vene.win/en",
-            "Educator, Multi-Cloud & Rust Builder",
-            "Clube Amplexo Educação · Brazil",
+            "Tech Educator · Multi-Cloud · Creator of Rullst",
             "International Olympiads",
             "ICO 2025 (1st & 3rd global) · ACSL Brazil",
             "Cloud, AI & Security",
@@ -113,7 +110,6 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
                             <div class="portrait-id">
                                 <strong>"Venelouis T. S. Palhano"</strong>
                                 <span>{role_line}</span>
-                                <span>{org_line}</span>
                                 <span class="mono-handle">"@venelouis"</span>
                             </div>
                         </div>

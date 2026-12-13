@@ -233,32 +233,14 @@ fn menu_icon() -> Markup {
     }
 }
 
-fn status_banner(lang: Lang) -> Markup {
-    let pt = lang.is_pt();
-    let (label, msg, link) = if pt {
-        (
-            "Status do site",
-            format!(
-                "Feito com Rullst {RULLST_VERSION} · Estático em Rust (html!) · Zero scripts de terceiros"
-            ),
-            "Credenciais verificadas ↗",
-        )
-    } else {
-        (
-            "Site status",
-            format!(
-                "Built with Rullst {RULLST_VERSION} · Static Rust (html!) · Zero third-party scripts"
-            ),
-            "Verified credentials ↗",
-        )
-    };
+fn brand_mark() -> Markup {
     html! {
-        <aside class="status-banner" aria-label={label}>
-            <span class="status-dot" aria-hidden="true"></span>
-            <strong>{format!("Rullst {RULLST_VERSION}")}</strong>
-            <span>{msg}</span>
-            <a href={lang.credentials_href()}>{link}</a>
-        </aside>
+        <svg class="brand-mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#0c1424" />
+            <rect x="1.25" y="1.25" width="33.5" height="33.5" rx="8.75" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.4" />
+            <path d="M9 10.5h4.9l4.1 11.8 4.1-11.8H27l-7.1 17h-3.8L9 10.5z" fill="#f1f5fb" />
+            <circle cx="26.5" cy="25.2" r="2.5" fill="#ffad72" />
+        </svg>
     }
 }
 
@@ -326,7 +308,7 @@ fn header(meta: &PageMeta) -> Markup {
         <header class="site-header" data-site-header="true">
             <div class="shell nav-inner" data-nav-inner="true">
                 <a class="brand" href={home} aria-label="Venelouis">
-                    <span class="brand-mark" aria-hidden="true">"V"</span>
+                    {brand_mark()}
                     <span class="brand-text">"venelouis"<span class="brand-period">"."</span></span>
                 </a>
 
@@ -388,15 +370,19 @@ fn header(meta: &PageMeta) -> Markup {
     }
 }
 
-fn footer(lang: Lang, badge_count: usize) -> Markup {
+fn footer(cx: &RenderContext, lang: Lang) -> Markup {
     let pt = lang.is_pt();
+    let badge_count = cx.data.credly.total_count;
     let (
         tagline,
         col_eco,
         col_cred,
         col_open,
-        privacy_title,
-        privacy_body,
+        rullst_kicker,
+        rullst_title,
+        rullst_body,
+        rullst_site_cta,
+        rullst_src_cta,
         built_line,
         top_txt,
         source_txt,
@@ -406,9 +392,12 @@ fn footer(lang: Lang, badge_count: usize) -> Markup {
             "Ecossistema",
             "Credenciais & Perfis",
             "Transparência",
-            "Pegada mínima. Zero rastreadores.",
-            "Este site é gerado estaticamente em Rust com a macro html! do Rullst 13, aplica Content-Security-Policy estrita, não carrega fontes, scripts ou pixels de terceiros e não usa cookies.",
-            format!("Gerado em Rust com Rullst {RULLST_VERSION} (html!) · {badge_count} badges verificados do Credly."),
+            format!("FEITO COM RULLST {RULLST_VERSION}"),
+            "Gerado estaticamente em Rust com a macro html! do Rullst.",
+            "Content-Security-Policy estrita, zero scripts de terceiros, zero fontes externas e zero cookies.",
+            "Conhecer o Rullst ↗",
+            "Código no GitHub ↗",
+            format!("Rullst {RULLST_VERSION} (Rust) · {badge_count} badges verificados do Credly."),
             "Voltar ao topo ↑",
             "Código-fonte no GitHub ↗",
         )
@@ -418,9 +407,12 @@ fn footer(lang: Lang, badge_count: usize) -> Markup {
             "Ecosystem",
             "Credentials & Profiles",
             "Transparency",
-            "Minimal footprint. Zero trackers.",
-            "This website is statically generated in Rust using Rullst 13's html! macro, enforces a strict Content-Security-Policy, loads zero third-party scripts or fonts, and sets no cookies.",
-            format!("Generated in Rust with Rullst {RULLST_VERSION} (html!) · {badge_count} verified Credly badges."),
+            format!("BUILT WITH RULLST {RULLST_VERSION}"),
+            "Statically generated in Rust with Rullst's html! macro.",
+            "Strict Content-Security-Policy, zero third-party scripts, zero external fonts, and zero cookies.",
+            "Explore Rullst ↗",
+            "GitHub source ↗",
+            format!("Rullst {RULLST_VERSION} (Rust) · {badge_count} verified Credly badges."),
             "Back to top ↑",
             "Source on GitHub ↗",
         )
@@ -432,7 +424,7 @@ fn footer(lang: Lang, badge_count: usize) -> Markup {
                 <div class="footer-grid">
                     <div class="footer-brand">
                         <a class="brand" href={lang.home_href()}>
-                            <span class="brand-mark" aria-hidden="true">"V"</span>
+                            {brand_mark()}
                             <span class="brand-text">"venelouis"<span class="brand-period">"."</span></span>
                         </a>
                         <p>{tagline}</p>
@@ -468,9 +460,37 @@ fn footer(lang: Lang, badge_count: usize) -> Markup {
                     </div>
                 </div>
 
-                <div class="footer-notice">
-                    <strong>{privacy_title}</strong>" "{privacy_body}
-                </div>
+                <aside class="rullst-showcase" aria-label={rullst_kicker}>
+                    <div class="rullst-showcase-brand">
+                        <picture>
+                            <source srcset={cx.assets.rullst_webp.as_str()} type="image/webp" />
+                            <img
+                                src={cx.assets.rullst_png.as_str()}
+                                alt="Rullst"
+                                width="52"
+                                height="52"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </picture>
+                        <div class="rullst-showcase-copy">
+                            <p class="rullst-showcase-kicker">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                {rullst_kicker}
+                            </p>
+                            <p class="rullst-showcase-title">{rullst_title}</p>
+                            <p class="rullst-showcase-sub">{rullst_body}</p>
+                        </div>
+                    </div>
+                    <div class="rullst-showcase-actions">
+                        <a class="btn btn-primary" href={if pt { "https://rullst.win/pt-br/" } else { "https://rullst.win/" }} target="_blank" rel="noopener noreferrer">
+                            {rullst_site_cta}
+                        </a>
+                        <a class="btn" href="https://github.com/Rullst/Rullst" target="_blank" rel="noopener noreferrer">
+                            {rullst_src_cta}
+                        </a>
+                    </div>
+                </aside>
 
                 <div class="footer-bottom">
                     <span>{built_line}</span>
@@ -543,12 +563,11 @@ pub fn document(cx: &RenderContext, meta: &PageMeta, body: Markup) -> Markup {
             <body>
                 <a class="skip-link" href="#main">{skip_text}</a>
                 <div class="ambient-scene" aria-hidden="true"><span></span><span></span></div>
-                {status_banner(meta.lang)}
                 {header(meta)}
                 <main id="main">
                     {body}
                 </main>
-                {footer(meta.lang, cx.data.credly.total_count)}
+                {footer(cx, meta.lang)}
             </body>
         </html>
     }

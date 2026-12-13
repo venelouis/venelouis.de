@@ -12,6 +12,8 @@ fn main() {
     println!("cargo:rerun-if-changed=site-assets/og-image.png");
     println!("cargo:rerun-if-changed=site-assets/favicon.svg");
     println!("cargo:rerun-if-changed=site-assets/favicon.png");
+    println!("cargo:rerun-if-changed=site-assets/rullst-logo.webp");
+    println!("cargo:rerun-if-changed=site-assets/rullst-logo.png");
 
     let lock = std::fs::read_to_string("Cargo.lock").unwrap_or_default();
     let mut lines = lock.lines();

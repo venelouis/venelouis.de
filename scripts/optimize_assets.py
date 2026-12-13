@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC_PORTRAIT = ROOT / "assets" / "vene.png"
+SRC_RULLST = ROOT / "assets" / "rullst-logo.png"
 OUT_DIR = ROOT / "site-assets"
 
 
@@ -41,6 +42,16 @@ def build_portraits() -> None:
 
     fav = cropped.resize((64, 64), Image.Resampling.LANCZOS)
     fav.save(OUT_DIR / "favicon.png", format="PNG", optimize=True)
+
+    if SRC_RULLST.exists():
+        rullst = Image.open(SRC_RULLST).convert("RGBA")
+        # Pad proportionally into a crisp 112x112 square for footer showcase
+        rullst.thumbnail((112, 112), Image.Resampling.LANCZOS)
+        canvas = Image.new("RGBA", (112, 112), (0, 0, 0, 0))
+        offset = ((112 - rullst.width) // 2, (112 - rullst.height) // 2)
+        canvas.paste(rullst, offset, rullst)
+        canvas.save(OUT_DIR / "rullst-logo.webp", format="WEBP", quality=88, method=6)
+        canvas.save(OUT_DIR / "rullst-logo.png", format="PNG", optimize=True)
 
 
 def build_og_image() -> None:

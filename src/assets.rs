@@ -9,12 +9,14 @@ const FAVICON_SVG: &[u8] = include_bytes!("../site-assets/favicon.svg");
 const FAVICON_PNG: &[u8] = include_bytes!("../site-assets/favicon.png");
 const PORTRAIT_WEBP: &[u8] = include_bytes!("../site-assets/vene-320.webp");
 const PORTRAIT_PNG: &[u8] = include_bytes!("../site-assets/vene-320.png");
+const RULLST_WEBP: &[u8] = include_bytes!("../site-assets/rullst-logo.webp");
+const RULLST_PNG: &[u8] = include_bytes!("../site-assets/rullst-logo.png");
 const OG_IMAGE: &[u8] = include_bytes!("../site-assets/og-image.png");
 const FLAG_BR: &[u8] = include_bytes!("../site-assets/flags/br.svg");
 const FLAG_US: &[u8] = include_bytes!("../site-assets/flags/us.svg");
 
 /// Published path of each embedded static asset and its raw bytes.
-pub const FILES: [(&str, &[u8]); 10] = [
+pub const FILES: [(&str, &[u8]); 12] = [
     ("assets/site.css", CSS),
     ("assets/site.js", JS),
     ("assets/theme-init.js", THEME_INIT),
@@ -22,6 +24,8 @@ pub const FILES: [(&str, &[u8]); 10] = [
     ("assets/favicon.png", FAVICON_PNG),
     ("assets/vene-320.webp", PORTRAIT_WEBP),
     ("assets/vene-320.png", PORTRAIT_PNG),
+    ("assets/rullst-logo.webp", RULLST_WEBP),
+    ("assets/rullst-logo.png", RULLST_PNG),
     ("assets/og-image.png", OG_IMAGE),
     ("assets/flags/br.svg", FLAG_BR),
     ("assets/flags/us.svg", FLAG_US),
@@ -34,6 +38,8 @@ pub struct Assets {
     pub theme_init: String,
     pub portrait_webp: String,
     pub portrait_png: String,
+    pub rullst_webp: String,
+    pub rullst_png: String,
 }
 
 /// First 16 hex digits of SHA-256(bytes).
@@ -53,6 +59,8 @@ impl Assets {
             theme_init: format!("/assets/theme-init.js?v={}", version(THEME_INIT)),
             portrait_webp: format!("/assets/vene-320.webp?v={}", version(PORTRAIT_WEBP)),
             portrait_png: format!("/assets/vene-320.png?v={}", version(PORTRAIT_PNG)),
+            rullst_webp: format!("/assets/rullst-logo.webp?v={}", version(RULLST_WEBP)),
+            rullst_png: format!("/assets/rullst-logo.png?v={}", version(RULLST_PNG)),
         }
     }
 
@@ -71,6 +79,8 @@ impl Assets {
             "assets/theme-init.js" => Some(&self.theme_init),
             "assets/vene-320.webp" => Some(&self.portrait_webp),
             "assets/vene-320.png" => Some(&self.portrait_png),
+            "assets/rullst-logo.webp" => Some(&self.rullst_webp),
+            "assets/rullst-logo.png" => Some(&self.rullst_png),
             _ => None,
         }
     }

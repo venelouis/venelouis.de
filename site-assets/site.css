@@ -217,35 +217,6 @@ summary:focus-visible {
   mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 78%);
 }
 
-/* Status banner */
-.status-banner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.75rem;
-  padding: 0.45rem 1rem;
-  font-size: 0.76rem;
-  color: var(--muted);
-  background: var(--banner-bg);
-  border-bottom: 1px solid var(--banner-line);
-}
-
-.status-banner strong {
-  color: var(--accent);
-  font-family: var(--mono);
-}
-
-.status-banner a {
-  color: var(--accent);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.status-banner a:hover {
-  text-decoration: underline;
-}
-
 .status-dot {
   display: inline-block;
   width: 7px;
@@ -293,15 +264,17 @@ summary:focus-visible {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 1rem;
-  font-weight: 800;
+  display: block;
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.brand:hover .brand-mark {
+  transform: translateY(-1px);
+  color: var(--blue);
 }
 
 .brand-period {
@@ -1250,14 +1223,64 @@ h3 {
   color: var(--text);
 }
 
-.footer-notice {
-  margin-top: 2rem;
-  padding: 1rem 1.15rem;
+.rullst-showcase {
+  margin-top: 2.25rem;
+  padding: 1.35rem 1.5rem;
   border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--panel);
-  font-size: 0.84rem;
+  border: 1px solid var(--banner-line);
+  background: var(--banner-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.rullst-showcase-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.rullst-showcase-brand picture,
+.rullst-showcase-brand img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.rullst-showcase-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.rullst-showcase-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.rullst-showcase-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
   color: var(--muted);
+}
+
+.rullst-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .footer-bottom {
