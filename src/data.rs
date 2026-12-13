@@ -244,9 +244,9 @@ pub struct FaqItem {
 pub const FAQS: [FaqItem; 4] = [
     FaqItem {
         q_pt: "Quem é Venelouis (Tio Vené)?",
-        a_pt: "Venelouis T. S. Palhano é professor de tecnologia no Clube Amplexo Educação, engenheiro multi-cloud (AWS e Google Cloud), ex-facilitador do Google Cloud Arcade, mentor das equipes brasileiras 1º e 3º lugar globais na ICO 2025, advisor oficial da ACSL no Brasil e criador do framework web Rullst em Rust.",
+        a_pt: "Venelouis T. S. Palhano é facilitador, instrutor, educador, mentor e advisor: facilitador com o maior número de conquistas de alunos no Google Cloud Arcade Brasil 2024, mentor das equipes brasileiras 1º e 3º lugar globais na ICO 2025, advisor e organizador da ACSL Brasil desde 2025, professor particular com alunos medalhistas e menção honrosa na IJAIO 2026 (Singapura) e criador e mantenedor do framework Rullst em Rust.",
         q_en: "Who is Venelouis (Tio Vené)?",
-        a_en: "Venelouis T. S. Palhano is a technology educator at Clube Amplexo Educação, multi-cloud engineer (AWS and Google Cloud), former Google Cloud Arcade facilitator, mentor of Brazil's 1st and 3rd global teams at ICO 2025, official ACSL Brazil advisor, and creator of the Rullst Rust web framework.",
+        a_en: "Venelouis T. S. Palhano is a facilitator, instructor, educator, mentor, and advisor: leader of the cohort with the highest number of student achievements in Google Cloud Arcade Brasil 2024, mentor of Brazil's 1st and 3rd global teams at ICO 2025, ACSL Brazil advisor and organizer since 2025, private coach for students earning medals and honorable mention at Singapore's IJAIO 2026, and creator and maintainer of the Rullst Rust framework.",
     },
     FaqItem {
         q_pt: "O que é o framework Rullst?",

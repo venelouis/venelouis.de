@@ -33,14 +33,14 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
             "Tecnologia que ",
             "ensina",
             ", constrói e permanece.",
-            "Olá, eu sou o professor Venelouis (Tio Vené): facilitador, instrutor, educador, mentor e advisor. Já fui facilitador no programa Google Cloud Arcade, mentor das equipes brasileiras 1º e 3º lugar globais na ICO (International Computing Olympiad) 2025, advisor e organizador da ACSL (American Computer Science League) Brasil e criador do framework Rullst em Rust.",
+            "Olá, eu sou o professor Venelouis (Tio Vené): facilitador, instrutor, educador, mentor e advisor. Fui o facilitador com o maior número de conquistas de alunos no programa Google Cloud Arcade Brasil em 2024, mentor das equipes brasileiras que conquistaram o 1º e o 3º lugar globais na ICO (International Computing Olympiad) 2025 e, desde 2025, advisor e organizador da ACSL (American Computer Science League) Brasil, em que estudantes tiveram ótimas conquistas nacionais e internacionais. Também atuo como professor particular para competições e olimpíadas, como a IJAIO (International Junior Artificial Intelligence Olympiad) de Singapura, da qual participo desde 2026 e na qual meus alunos conquistaram medalhas e menção honrosa. Além disso, sou criador e mantenedor do Rullst, um framework web full-stack desenvolvido na linguagem de programação Rust.",
             "Explorar ecossistema",
             format!("{badge_count} badges Credly"),
             "Aulas particulares (vene.win) ↗",
             "https://vene.win/",
             "Educador Tech · Multi-Cloud · Criador do Rullst",
             "Olimpíadas Internacionais",
-            "ICO 2025 (1º & 3º globais) · ACSL Brasil",
+            "ICO 2025 (1º & 3º) · IJAIO 2026 · ACSL Brasil",
             "Nuvem, IA & Segurança",
             "Google ACE · AWS AI & Cloud · Cisco CCNA/CyberOps",
             "Idiomas de ensino",
@@ -52,14 +52,14 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
             "Technology that ",
             "teaches",
             ", builds, and endures.",
-            "Hello, I am Professor Venelouis (Tio Vené): facilitator, instructor, educator, mentor, and advisor. Former Google Cloud Arcade program facilitator, mentor of Brazil's 1st and 3rd global teams at the 2025 ICO (International Computing Olympiad), advisor and organizer of ACSL (American Computer Science League) Brazil, and creator of the Rullst framework in Rust.",
+            "Hello, I am Professor Venelouis (Tio Vené): facilitator, instructor, educator, mentor, and advisor. I was the facilitator with the highest number of student achievements in the 2024 Google Cloud Arcade Brazil program, mentor of the Brazilian teams that won 1st and 3rd place worldwide at the 2025 ICO (International Computing Olympiad) and, since 2025, advisor and organizer of ACSL (American Computer Science League) Brazil, where students have earned excellent national and international results. I also coach students privately for competitions and olympiads, such as Singapore's IJAIO (International Junior Artificial Intelligence Olympiad), which I have taken part in since 2026 and where my students won medals and an honorable mention. I am also the creator and maintainer of Rullst, a full-stack web framework built in the Rust programming language.",
             "Explore ecosystem",
             format!("{badge_count} Credly badges"),
             "Private lessons (vene.win) ↗",
             "https://vene.win/en",
             "Tech Educator · Multi-Cloud · Creator of Rullst",
             "International Olympiads",
-            "ICO 2025 (1st & 3rd global) · ACSL Brazil",
+            "ICO 2025 (1st & 3rd) · IJAIO 2026 · ACSL Brazil",
             "Cloud, AI & Security",
             "Google ACE · AWS AI & Cloud · Cisco CCNA/CyberOps",
             "Teaching Languages",
@@ -133,9 +133,9 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
 
                 <div class="proof-grid" aria-label={if pt { "Indicadores principais" } else { "Key highlights" }}>
                     <article class="proof-card">
-                        <span class="proof-index">"ICO 2025 & ACSL"</span>
-                        <p class="proof-value">{if pt { "1º & 3º Globais" } else { "1st & 3rd Global" }}</p>
-                        <p class="proof-desc">{if pt { "Mentor das equipes brasileiras campeãs na ICO 2025 e organizador/advisor da ACSL no Brasil." } else { "Mentor of Brazil's winning teams at ICO 2025 and official ACSL Brazil organizer & advisor." }}</p>
+                        <span class="proof-index">"ICO · IJAIO · ACSL"</span>
+                        <p class="proof-value">{if pt { "Medalhas & Top 3 Global" } else { "Medals & Top 3 Global" }}</p>
+                        <p class="proof-desc">{if pt { "ICO 2025 (1º & 3º globais), IJAIO 2026 Singapura (medalhas e menção honrosa) e ACSL Brasil desde 2025." } else { "ICO 2025 (1st & 3rd global), Singapore IJAIO 2026 (medals & honorable mention), and ACSL Brazil since 2025." }}</p>
                     </article>
 
                     <article class="proof-card">

@@ -126,8 +126,10 @@ fn json_ld(meta: &PageMeta, data: &SiteData) -> Markup {
                 { "@type": "CollegeOrUniversity", "name": "The Hebrew University of Jerusalem" }
             ],
             "award": [
+                "Facilitator with the highest number of student achievements at Google Cloud Arcade Brazil 2024",
                 "Mentor of 1st and 3rd global teams at ICO 2025 (International Computing Olympiad)",
-                "Official Organizer & Advisor of Brazilian teams at ACSL (American Computer Science League)",
+                "Official Organizer & Advisor of Brazilian teams at ACSL (American Computer Science League) since 2025",
+                "Private coach for medalists and honorable mention at Singapore IJAIO (International Junior Artificial Intelligence Olympiad) since 2026",
                 "LinkedIn Top Community Voice — Web Development & Web Applications"
             ],
             "knowsAbout": [

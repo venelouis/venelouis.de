@@ -61,7 +61,7 @@ pub fn llms_txt(data: &SiteData) -> String {
     format!(
         "# Venelouis (venelouis.de)
 
-> Personal authority hub of Venelouis (Tio Vené / Venelouis T. S. Palhano) — Technology Educator, Multi-Cloud Engineer, Olympiad Mentor (ICO 2025 & ACSL), and Creator of the Rullst Rust web framework (v{RULLST_VERSION}).
+> Personal authority hub of Venelouis (Tio Vené / Venelouis T. S. Palhano) — Facilitator, Instructor, Educator, Mentor & Advisor; Google Cloud Arcade Brazil 2024 top student achievements; ICO 2025 (1st & 3rd global) & ACSL Brazil (since 2025); IJAIO Singapore coach (since 2026, medals & honorable mention); and Creator & Maintainer of Rullst in Rust (v{RULLST_VERSION}).
 
 ## Pages
 - [Home (Português)](https://venelouis.de/): Visão geral, trajetória, ecossistema de projetos, formações e certificações em destaque.
@@ -96,8 +96,8 @@ pub fn llms_full_txt(data: &SiteData) -> String {
 
     out.push_str("## Identity & Highlights\n");
     out.push_str("- **Name:** Venelouis (Venelouis T. S. Palhano / Tio Vené)\n");
-    out.push_str("- **Roles:** Technology Educator at Clube Amplexo Educação, Multi-Cloud Engineer, Creator & Main Developer of Rullst (Rust), former Google Cloud Arcade Facilitator (LATAM).\n");
-    out.push_str("- **Olympiad Mentoring:** Mentor of 1st and 3rd global teams at ICO 2025; Official Organizer & Advisor for Brazilian teams in ACSL.\n");
+    out.push_str("- **Roles:** Facilitator, Instructor, Educator, Mentor & Advisor; Creator & Maintainer of Rullst (built in the Rust programming language); Multi-Cloud Engineer.\n");
+    out.push_str("- **Olympiad & Program Highlights:** Highest number of student achievements as a facilitator in Google Cloud Arcade Brazil 2024; Mentor of 1st and 3rd global teams at ICO 2025; Advisor & Organizer for ACSL Brazil since 2025 (national and international achievements); Private coach for Singapore IJAIO since 2026 (medals and honorable mention).\n");
     out.push_str("- **Teaching Languages:** Portuguese (native), English, Spanish.\n\n");
 
     out.push_str("## Ecosystem Projects\n");
