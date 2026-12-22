@@ -88,7 +88,10 @@ fn run(args: &Args) -> Result<usize, String> {
     for (path, content) in [
         ("CNAME", discovery::cname().as_bytes()),
         ("robots.txt", discovery::robots_txt().as_bytes()),
-        (".well-known/security.txt", discovery::security_txt().as_bytes()),
+        (
+            ".well-known/security.txt",
+            discovery::security_txt().as_bytes(),
+        ),
         ("sitemap.xml", sitemap.as_bytes()),
         ("llms.txt", llms.as_bytes()),
         ("llms-full.txt", llms_full.as_bytes()),

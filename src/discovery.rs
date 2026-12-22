@@ -102,7 +102,10 @@ pub fn llms_full_txt(data: &SiteData) -> String {
 
     out.push_str("## Ecosystem Projects\n");
     for p in PROJECTS {
-        out.push_str(&format!("- **{}** ({}): {}\n", p.title_en, p.href_en, p.body_en));
+        out.push_str(&format!(
+            "- **{}** ({}): {}\n",
+            p.title_en, p.href_en, p.body_en
+        ));
     }
     out.push('\n');
 

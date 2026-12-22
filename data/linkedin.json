@@ -49,6 +49,116 @@
       "focus_pt": "Fundamentos de computação, matemática discreta, teoria e sistemas.",
       "focus_en": "Computing fundamentals, discrete mathematics, theory, and systems.",
       "featured": true
+    },
+    {
+      "institution": "Universidade Anhembi Morumbi",
+      "program_pt": "Licenciatura",
+      "program_en": "Licentiate Degree",
+      "period_pt": "Jul 2022 – Dez 2025",
+      "period_en": "Jul 2022 – Dec 2025",
+      "focus_pt": "Formação docente voltada à educação e tecnologia.",
+      "focus_en": "Teacher training focused on education and technology.",
+      "featured": false
+    },
+    {
+      "institution": "Gran Faculdade",
+      "program_pt": "Segurança da Informação",
+      "program_en": "Information Security",
+      "period_pt": "Em andamento",
+      "period_en": "In progress",
+      "focus_pt": "Estudos aplicados em cibersegurança, defesa de sistemas e privacidade.",
+      "focus_en": "Applied studies in cybersecurity, system defense, and privacy.",
+      "featured": false
+    },
+    {
+      "institution": "MITx on edX",
+      "program_pt": "24.00x: Introduction to Philosophy",
+      "program_en": "24.00x: Introduction to Philosophy",
+      "period_pt": "2014",
+      "period_en": "2014",
+      "focus_pt": "God, Knowledge and Consciousness — curso verificado pelo MITx na edX.",
+      "focus_en": "God, Knowledge and Consciousness — verified MITx course on edX.",
+      "featured": false
+    },
+    {
+      "institution": "The University of Edinburgh",
+      "program_pt": "Estudos Universitários (Coursera)",
+      "program_en": "University Coursework (Coursera)",
+      "period_pt": "2017",
+      "period_en": "2017",
+      "focus_pt": "Certificado verificado na plataforma Coursera.",
+      "focus_en": "Verified certificate on Coursera.",
+      "featured": false
+    },
+    {
+      "institution": "University of Michigan",
+      "program_pt": "Estudos Universitários (Coursera)",
+      "program_en": "University Coursework (Coursera)",
+      "period_pt": "2017",
+      "period_en": "2017",
+      "focus_pt": "Certificado verificado na plataforma Coursera.",
+      "focus_en": "Verified certificate on Coursera.",
+      "featured": false
+    },
+    {
+      "institution": "SANS Technology Institute",
+      "program_pt": "Estudos em Cibersegurança",
+      "program_en": "Cybersecurity Studies",
+      "period_pt": "Formação complementar",
+      "period_en": "Continuing education",
+      "focus_pt": "Fundamentos e práticas de segurança defensiva.",
+      "focus_en": "Foundations and practices of defensive security.",
+      "featured": false
+    },
+    {
+      "institution": "Cisco Networking Academy",
+      "program_pt": "Redes & Cibersegurança (CCNA / CyberOps)",
+      "program_en": "Networking & Cybersecurity (CCNA / CyberOps)",
+      "period_pt": "2021 – 2024",
+      "period_en": "2021 – 2024",
+      "focus_pt": "Trilhas completas de redes, defesa cibernética e operações de segurança com badges Credly.",
+      "focus_en": "Networking, cyber defense, and security operations tracks with verified Credly badges.",
+      "featured": false
+    },
+    {
+      "institution": "Escola da Nuvem",
+      "program_pt": "AWS re/Start",
+      "program_en": "AWS re/Start",
+      "period_pt": "Jun 2024 – Set 2024",
+      "period_en": "Jun 2024 – Sep 2024",
+      "focus_pt": "Formação intensiva em computação em nuvem AWS, Linux, redes, bancos de dados e desenvolvimento profissional.",
+      "focus_en": "Intensive AWS cloud computing, Linux, networking, databases, and career readiness program.",
+      "featured": false
+    },
+    {
+      "institution": "INCO Academy",
+      "program_pt": "Green Digital Certificate",
+      "program_en": "Green Digital Certificate",
+      "period_pt": "Abr 2025 – Mai 2025",
+      "period_en": "Apr 2025 – May 2025",
+      "focus_pt": "Computação verde, eficiência energética de software e sustentabilidade digital.",
+      "focus_en": "Green computing, software energy efficiency, and digital sustainability.",
+      "featured": false
+    },
+    {
+      "institution": "IFSUL — Instituto Federal Sul-rio-grandense",
+      "program_pt": "Formação Técnica e Extensão",
+      "program_en": "Technical & Extension Studies",
+      "period_pt": "2020",
+      "period_en": "2020",
+      "focus_pt": "Estudos certificados pelo Instituto Federal Sul-rio-grandense.",
+      "focus_en": "Certified coursework from Instituto Federal Sul-rio-grandense.",
+      "featured": false
+    },
+    {
+      "institution": "UNINABUCO",
+      "program_pt": "Graduação",
+      "program_en": "Undergraduate Studies",
+      "period_pt": "Formação superior",
+      "period_en": "Higher education",
+      "focus_pt": "Estudos de graduação registrados no perfil acadêmico.",
+      "focus_en": "Undergraduate coursework recorded in the academic profile.",
+      "featured": false
     }
   ],
   "experience": [
@@ -141,6 +251,46 @@
       "summary_pt": "Tradução de conteúdos educacionais de programação para ampliar o acesso em língua portuguesa.",
       "summary_en": "Translating programming education content to expand access for Portuguese-speaking learners.",
       "featured": false
+    },
+    {
+      "org": "The Best Of Martial Arts",
+      "role_pt": "The Master of Masters",
+      "role_en": "The Master of Masters",
+      "period_pt": "Dec 2022 – Dec 2023",
+      "period_en": "Dec 2022 – Dec 2023",
+      "summary_pt": "The Best Of Martial Arts",
+      "summary_en": "The Best Of Martial Arts",
+      "featured": false
+    },
+    {
+      "org": "@dominandointeligencia",
+      "role_pt": "Owner",
+      "role_en": "Owner",
+      "period_pt": "Apr 2023 – Aug 2023",
+      "period_en": "Apr 2023 – Aug 2023",
+      "summary_pt": "@dominandointeligencia",
+      "summary_en": "@dominandointeligencia",
+      "featured": false
+    },
+    {
+      "org": "Taekwondo Campolim",
+      "role_pt": "Assistant Instructor",
+      "role_en": "Assistant Instructor",
+      "period_pt": "Jun 2022 – Nov 2022",
+      "period_en": "Jun 2022 – Nov 2022",
+      "summary_pt": "@taekwondocampolim",
+      "summary_en": "@taekwondocampolim",
+      "featured": false
+    },
+    {
+      "org": "Técnicas de Invasão",
+      "role_pt": "Forum support",
+      "role_en": "Forum support",
+      "period_pt": "Mar 2021 – Jun 2021",
+      "period_en": "Mar 2021 – Jun 2021",
+      "summary_pt": "https://forum.tecnicasdeinvasao.com/",
+      "summary_en": "https://forum.tecnicasdeinvasao.com/",
+      "featured": false
     }
   ],
   "linkedin_certifications": [
@@ -171,6 +321,1272 @@
     {
       "name": "Nutrição aplicada às lutas",
       "issuer": "Artes Marciais & Saúde",
+      "date": null,
+      "url": null
+    },
+    {
+      "name": "La Web 3.0 en la Educación",
+      "issuer": "Universidad Tecnológica Israel",
+      "date": "Mar 2020",
+      "url": "https://miriadax.net/files/10132/badge/e2a8b8fe-ddd8-4d0f-abce-2aadf2c67328.pdf"
+    },
+    {
+      "name": "Diseño de experiencia de usuario",
+      "issuer": "Universidad Tecnológica Nacional - Facultad Regional Buenos Aires",
+      "date": "Mar 2020",
+      "url": "https://miriadax.net/files/10132/badge/544397d2-8915-4b95-9199-59babfd92526.pdf"
+    },
+    {
+      "name": "Biblical Archaeology",
+      "issuer": "Moriah International Center",
+      "date": "Oct 2019",
+      "url": null
+    },
+    {
+      "name": "Human Hacks",
+      "issuer": "Pontifícia Universidade Católica do Paraná",
+      "date": "Jul 2020",
+      "url": "https://slash.eadbox.com/certificates/5efa6d596e4c560030627921"
+    },
+    {
+      "name": "BUILDING HUMAN CONNECTION IN A DIGITAL WORLD",
+      "issuer": "Samsung Electronics",
+      "date": "Oct 2020",
+      "url": "https://www.futurelearn.com/certificates/dpv9vho"
+    },
+    {
+      "name": "HTML Course",
+      "issuer": "SoloLearn",
+      "date": "Feb 2016",
+      "url": null
+    },
+    {
+      "name": "Introduction to Cybersecurity",
+      "issuer": "Cisco",
+      "date": "Feb 2021",
+      "url": "https://www.youracclaim.com/badges/72d1238c-4730-4daf-bef1-fe07e49f7e59?source=linked_in_profile"
+    },
+    {
+      "name": "PRIVACIDADE E PROTEÇÃO DE DADOS (LGPD)",
+      "issuer": "SENAI – Escola Senai Santos Dumont – São José dos Campos/SP",
+      "date": "Apr 2021",
+      "url": "www.sp.senai.br/consulta-certificado?qrcode=0009464/6389663"
+    },
+    {
+      "name": "Mobile Security Fundamentals",
+      "issuer": "Cybrary",
+      "date": "Apr 2021",
+      "url": "https://app.cybrary.it/courses/api/certificate/CC-844e6877-4910-443b-bf64-05a993c22ef2/view"
+    },
+    {
+      "name": "Ethical Hacking Certification Course",
+      "issuer": "Programming Hub",
+      "date": "May 2021",
+      "url": "https://storage.googleapis.com/programminghub/certificate%2F1622493161238.pdf"
+    },
+    {
+      "name": "Bootcamp Become Remote",
+      "issuer": "Impulso",
+      "date": "Jun 2021",
+      "url": "https://certificates.digitalinnovation.one/04E27B10"
+    },
+    {
+      "name": "Mindfulness: Fundamentos da Atenção Plena",
+      "issuer": "LinkedIn",
+      "date": "Jun 2021",
+      "url": "https://www.linkedin.com/learning/certificates/2357f804205e551f9a36f3d4d9e0e2a1e0a2e9cf059fc1175dd70f88d18eab71?trk=backfilled_certificate"
+    },
+    {
+      "name": "ER22.1x: Justice",
+      "issuer": "Harvard University",
+      "date": "Jul 2014",
+      "url": "https://verify.edx.org/cert/16de269e7b7743838dd60aabf89dd3a4"
+    },
+    {
+      "name": "Como Melhorar o Foco",
+      "issuer": "LinkedIn",
+      "date": "Jun 2021",
+      "url": "https://www.linkedin.com/learning/certificates/6f732e5143430d69c5530e4509d9fb0dc4ffc5f8003b574d3ed7d4cfe09645c8?trk=backfilled_certificate"
+    },
+    {
+      "name": "Truques para Mudar ou Criar Novos Hábitos",
+      "issuer": "LinkedIn",
+      "date": "Jun 2021",
+      "url": "https://www.linkedin.com/learning/certificates/3eeaa8dfb27d2dbb66652202ac2bda160fc8ee6f4fc437e8298a2fcf92fe1c90?trk=backfilled_certificate"
+    },
+    {
+      "name": "Técnicas de Comunicação Interpessoal",
+      "issuer": "LinkedIn",
+      "date": "Jun 2021",
+      "url": "https://www.linkedin.com/learning/certificates/e1d02fccf3b325a78fd09d6d03af0a7eab768f0b30ad31b146a2e0d005ce420b?trk=backfilled_certificate"
+    },
+    {
+      "name": "Introduction to Philosophy: God, Knowledge and Consciousness",
+      "issuer": "MITx on edX",
+      "date": "Dec 2014",
+      "url": "https://verify.edx.org/cert/5378d846d03b46d2af6f6b483e92fbc5"
+    },
+    {
+      "name": "Fundamentos del desarrollo web: Full Stack o Front-end",
+      "issuer": "LinkedIn",
+      "date": "Jun 2021",
+      "url": "https://www.linkedin.com/learning/certificates/b98a88d5b85fba6950dc70f90f06d7869dacad362298fe1079778a9db5a70cfc?trk=backfilled_certificate"
+    },
+    {
+      "name": "Como Desenvolver a Resiliência",
+      "issuer": "LinkedIn",
+      "date": "Jul 2021",
+      "url": "https://www.linkedin.com/learning/certificates/ea3b944902856e19598658335acaab2f26cad3650281978ecdcbbcae59c069e8"
+    },
+    {
+      "name": "IT Basics",
+      "issuer": "Programming Hub",
+      "date": null,
+      "url": "https://storage.googleapis.com/programminghub/certificate%2F1629119011810.pdf"
+    },
+    {
+      "name": "Python Programming",
+      "issuer": "Programming Hub",
+      "date": "Jun 2021",
+      "url": "https://storage.googleapis.com/programminghub/certificate%2F1630957576345.jpg"
+    },
+    {
+      "name": "Understanding the Impact of Deepfake Videos",
+      "issuer": "LinkedIn",
+      "date": "Oct 2021",
+      "url": "https://www.linkedin.com/learning/certificates/5d727d9420f1ef4315c384402d8b04856820b9ce6380d7444d117f86957d5862?trk=backfilled_certificate"
+    },
+    {
+      "name": "Ethical Hacking: Introduction to Ethical Hacking",
+      "issuer": "CompTIA",
+      "date": "Oct 2021",
+      "url": "https://www.linkedin.com/learning/certificates/1a49fdd531aee6b1b3bf48c7ce6515c53d4c62ed04aa586d162a78e302a68207"
+    },
+    {
+      "name": "Cómo reinventarse y capacitarse en tiempos de crisis",
+      "issuer": "LinkedIn",
+      "date": "Nov 2021",
+      "url": "https://www.linkedin.com/learning/certificates/f92eeec0c42e12181b695b7a76790b49abbb4bcef5d7b8fcd162f5362ee45448?trk=backfilled_certificate"
+    },
+    {
+      "name": "How to Work Smarter, Not Harder: Save Time and Money and Increase Productivity",
+      "issuer": "LinkedIn",
+      "date": "Nov 2021",
+      "url": "https://www.linkedin.com/learning/certificates/f2477e4fd60e63205acebb4a4096f27020eeadd4c78b4dceba9713170e02e564?trk=backfilled_certificate"
+    },
+    {
+      "name": "Programador Web",
+      "issuer": "IFSUL - Instituto Federal Sul-rio-grandense",
+      "date": "Nov 2021",
+      "url": "https://mundi.ifsul.edu.br/ava/mod/simplecertificate/verify.php"
+    },
+    {
+      "name": "Certificação em liderança, capacidade de aprender e resiliência (Malala, Karnal e Flávio)",
+      "issuer": "Pontifícia Universidade Católica do Rio Grande do Sul",
+      "date": "Nov 2021",
+      "url": "https://certificado.pucrs.br/e559db02-8129-4c92-92de-ed04257fa98c"
+    },
+    {
+      "name": "Introdução à Acessibilidade na Web",
+      "issuer": "Dell Technologies",
+      "date": "Dec 2021",
+      "url": null
+    },
+    {
+      "name": "Make Your Own Cryptocurrency",
+      "issuer": "Programming Hub",
+      "date": "Jan 2022",
+      "url": "https://storage.googleapis.com/programminghub/certificate%2F1642183833828.pdf"
+    },
+    {
+      "name": "Git",
+      "issuer": "Programming Hub",
+      "date": "Jan 2022",
+      "url": "https://storage.googleapis.com/programminghub/certificate%2F1642288423663.pdf"
+    },
+    {
+      "name": "CCNA: Introduction to Networks",
+      "issuer": "Cisco",
+      "date": "Feb 2022",
+      "url": "https://www.credly.com/badges/125f90a3-6a65-4741-a189-f9da8bc86670?source=linked_in_profile"
+    },
+    {
+      "name": "Metodologia de ensino para crianças",
+      "issuer": "Confederacao Brasileira De Taekwondo",
+      "date": "Jul 2022",
+      "url": null
+    },
+    {
+      "name": "Recharge Your Energy for Peak Performance",
+      "issuer": "NASBA",
+      "date": "Nov 2022",
+      "url": "https://www.linkedin.com/learning/certificates/8ab3b3795ecc14ab79557aa2ec58cdcb651154c87f5eec8a1a4fd36050e98d94"
+    },
+    {
+      "name": "Nutrição aplicada as lutas",
+      "issuer": "Confederacao Brasileira De Taekwondo",
+      "date": "Oct 2022",
+      "url": null
+    },
+    {
+      "name": "Chair Work: Yoga Fitness and Stretching at Your Desk",
+      "issuer": "Desk Yogi",
+      "date": "Nov 2022",
+      "url": "https://www.linkedin.com/learning/certificates/dacb50949d25947561ccca8c91729fb1374a7105a1edcdf65b47035a94f04b83"
+    },
+    {
+      "name": "Enhancing Your Productivity",
+      "issuer": "Project Management Institute",
+      "date": "Nov 2022",
+      "url": "https://www.linkedin.com/learning/certificates/be3564fd66fcb589e1616c4b91de01b939078f408b32875817e611b0e457a23a"
+    },
+    {
+      "name": "CyberOps Associate",
+      "issuer": "Cisco Networking Academy",
+      "date": "Apr 2022",
+      "url": "https://www.credly.com/badges/a30aefef-818d-4889-b13c-fc65704ce88a"
+    },
+    {
+      "name": "Inglês Comercial: Como Escrever E-mails Empresariais Bem-Sucedidos",
+      "issuer": "LinkedIn",
+      "date": "Dec 2022",
+      "url": "https://www.linkedin.com/learning/certificates/20c436449850e0e36e790d224c66c2411e5411cbca21f1a4c433ee7b2def5dda"
+    },
+    {
+      "name": "Inglês Comercial: Small Talk",
+      "issuer": "LinkedIn",
+      "date": "Dec 2022",
+      "url": "https://www.linkedin.com/learning/certificates/2f7dba731a36487a9fe54b506d9dc8983e00e261a34b87adce60eb458e6facc3"
+    },
+    {
+      "name": "Learning Path: Melhore seu Inglês no Trabalho",
+      "issuer": "LinkedIn",
+      "date": "Dec 2022",
+      "url": "https://www.linkedin.com/learning/certificates/241828e60952ee45693369db725a5ac121f1b0c67b67a0fdac11f279e51e5dd9"
+    },
+    {
+      "name": "Python Essential Trainning",
+      "issuer": "LinkedIn",
+      "date": "Dec 2022",
+      "url": "https://www.linkedin.com/learning/certificates/e8366131cea17b5f90349c22e52fedf67749a712380b2e2fb33b6c65ae169540"
+    },
+    {
+      "name": "Community Week 2022",
+      "issuer": "DIO",
+      "date": "Dec 2022",
+      "url": null
+    },
+    {
+      "name": "Desenvolvimento Web com Python e Django",
+      "issuer": "DIO",
+      "date": "Jan 2023",
+      "url": "https://www.dio.me/certificate/21355AEB"
+    },
+    {
+      "name": "Persistência",
+      "issuer": "Sebrae Santa Catarina",
+      "date": "Jan 2023",
+      "url": null
+    },
+    {
+      "name": "Produtividade Inteligente",
+      "issuer": "Escola Conquer",
+      "date": "Feb 2023",
+      "url": "https://www.conquerplus.com.br/certificates/86eb05a5-f31c-4acd-9ed1-3352b722705d"
+    },
+    {
+      "name": "Dio Campus Expert Turma 6",
+      "issuer": "DIO",
+      "date": "May 2023",
+      "url": "https://www.dio.me/certificate/2FCA31C4/share"
+    },
+    {
+      "name": "Dio Campus Expert turma 2",
+      "issuer": "DIO",
+      "date": "Mar 2022",
+      "url": "https://drive.google.com/file/d/1pnZ36R6G8pFgIo2l63ctJ04mrfV8eppd/view?usp=sharing"
+    },
+    {
+      "name": "Versionamento de Código com Git e GitHub",
+      "issuer": "DIO",
+      "date": "Jan 2024",
+      "url": "https://www.dio.me/certificate/AD0E0E65/share"
+    },
+    {
+      "name": "Dominando o Git com o GitHub",
+      "issuer": "ByLearn",
+      "date": "Jan 2024",
+      "url": "https://drive.google.com/file/d/1s8oDA36DwHaKAzn6Pwb1Jkh66noQX0Bl/view?usp=sharing"
+    },
+    {
+      "name": "CyberSecurity, CCNA7, Dev-Net, CyberOps, EndPoint and Network Security.",
+      "issuer": "Cisco",
+      "date": "May 2024",
+      "url": "https://www.credly.com/users/venelouis/badges"
+    },
+    {
+      "name": "AWS Educate Introduction to Cloud 101",
+      "issuer": "Amazon Web Services (AWS)",
+      "date": "Feb 2024",
+      "url": "https://www.credly.com/badges/7095c0d9-ff0a-4df0-827c-6e4a88ed6ae8/linked_in_profile"
+    },
+    {
+      "name": "ISC2 Candidate",
+      "issuer": "ISC2",
+      "date": "Feb 2024",
+      "url": "https://www.credly.com/badges/382dbca1-501e-417b-9802-da32d477db22/linked_in_profile"
+    },
+    {
+      "name": "Treinamento de Segurança Ofensiva e Teste de Invasão (Pentest)",
+      "issuer": "Técnicas de Invasão",
+      "date": "Mar 2024",
+      "url": "https://secreto.tecnicasdeinvasao.com/certificates/bYjWe6"
+    },
+    {
+      "name": "Capture The Flag",
+      "issuer": "RNP",
+      "date": "Mar 2024",
+      "url": "https://gohacking.com.br/verificacao/YEmWlx3fFyirEeCwLoAp"
+    },
+    {
+      "name": "Semana da Capacitação",
+      "issuer": "NIC.br",
+      "date": "Apr 2024",
+      "url": "https://cursoseventos.nic.br/cursos/autenticidade"
+    },
+    {
+      "name": "Python Developer",
+      "issuer": "Sololearn",
+      "date": "May 2024",
+      "url": "https://www.sololearn.com/certificates/CC-EZOFTB67"
+    },
+    {
+      "name": "Gestão de Desempenho",
+      "issuer": "Qulture.Rocks",
+      "date": "Apr 2024",
+      "url": null
+    },
+    {
+      "name": "Ciência da Computação de Harvard no Brasil",
+      "issuer": "Fundação Estudar",
+      "date": "Mar 2024",
+      "url": null
+    },
+    {
+      "name": "Get that Cyber Security Role!",
+      "issuer": "ISC2",
+      "date": "May 2024",
+      "url": null
+    },
+    {
+      "name": "Set Up an App Dev Environment on Google Cloud",
+      "issuer": "Google",
+      "date": "May 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/9057176?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Essential Google Cloud Infrastructure: Foundation",
+      "issuer": "Google",
+      "date": "May 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/9058511?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Build a Secure Google Cloud Network",
+      "issuer": "Google",
+      "date": "May 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/9071094?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Aperfeiçoamento em Segurança de Endpoint",
+      "issuer": "Senac Goiás",
+      "date": "May 2024",
+      "url": null
+    },
+    {
+      "name": "14º Fórum da Internet no Brasil",
+      "issuer": "Brazilian Internet Steering Committee/CGI.br",
+      "date": "May 2024",
+      "url": null
+    },
+    {
+      "name": "1° Cybergame do Programa Hackers do Bem",
+      "issuer": "RNP",
+      "date": "May 2024",
+      "url": null
+    },
+    {
+      "name": "Maratona Tech pelo Rio Grande do Sul",
+      "issuer": "Governo do Estado do Rio Grande do Sul",
+      "date": "Jun 2024",
+      "url": null
+    },
+    {
+      "name": "Inteligência Artificial",
+      "issuer": "DIO",
+      "date": "Jun 2024",
+      "url": null
+    },
+    {
+      "name": "Microsoft Security, Compliance, and Identity Fundamentals (SC-900)",
+      "issuer": "Ka Solution",
+      "date": "Jun 2024",
+      "url": "www.kasolution.com.br/certificado"
+    },
+    {
+      "name": "Junior Cybersecurity Analyst Career Path",
+      "issuer": "Cisco",
+      "date": "Jun 2024",
+      "url": "https://www.credly.com/badges/bd71023e-298d-4b45-9559-bf4dd95109f3"
+    },
+    {
+      "name": "Trilha Digital Coders 24 DevOps",
+      "issuer": "Ada Tech",
+      "date": "Jun 2024",
+      "url": "https://ada.tech/certificado?code=d4778c0a-fa96-ada5-b743-dae0168bcd94"
+    },
+    {
+      "name": "Introduction to Moodle",
+      "issuer": "Moodle",
+      "date": null,
+      "url": "https://moodle.academy/badges/badge.php?hash=c8f234c4a15ac8627cd3fe6e574dc29b55fd12e0"
+    },
+    {
+      "name": "Microsoft Certified: Security, Compliance, and Identity Fundamentals",
+      "issuer": "Microsoft",
+      "date": "Jul 2024",
+      "url": "https://learn.microsoft.com/api/credentials/share/pt-br/venelouis/C6E85DFD37F43C73?sharingId"
+    },
+    {
+      "name": "Google Cloud Computing Foundations: Cloud Computing Fundamentals",
+      "issuer": "Google",
+      "date": "Jul 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/9837532?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Associate Cloud Engineer Certification",
+      "issuer": "Google",
+      "date": "Jul 2024",
+      "url": "https://www.credly.com/badges/7e0f623c-6d46-48ba-bac5-f03416ee961b"
+    },
+    {
+      "name": "SC-900: Microsoft Security, Compliance, and Identity Fundamentals",
+      "issuer": "WOMCY, LATAM Women in Cybersecurity",
+      "date": "Jul 2024",
+      "url": "https://learn.microsoft.com/pt-br/users/venelouis/credentials/c6e85dfd37f43c73?ref=https%3A%2F%2Fwww.linkedin.com%2F"
+    },
+    {
+      "name": "Cybersecurity Awareness - CAPC",
+      "issuer": "CertiProf",
+      "date": "Aug 2024",
+      "url": "https://www.credly.com/badges/13a99f29-dab2-49f4-afb2-d93c6d5ed2fe/linked_in_profile"
+    },
+    {
+      "name": "Teacher Of Computer Science",
+      "issuer": "Computer Science Teachers Association",
+      "date": "Aug 2024",
+      "url": "https://admin.membernova.com/305564/Entity/Details?ViewId=7c856640-97a1-4467-8f01-df0bcd6cbb0b&EntityId=036fe6ba-dee6-4737-82bb-6ec7abfc8370"
+    },
+    {
+      "name": "Certified in Cybersecurity",
+      "issuer": "ISC2",
+      "date": "Aug 2024",
+      "url": null
+    },
+    {
+      "name": "Da Identificação à Defesa: Desvendando o Ciclo de Vida das Detecções",
+      "issuer": "Tempest Security Intelligence",
+      "date": "Aug 2024",
+      "url": "https://www.even3.com.br/documentos/imprimir?i=18995078.83090862.6.8.89950788309086268&cc=91F315EA-CD71-4819-85CF-7E6511C6ADC8"
+    },
+    {
+      "name": "The Arcade Base Camp August 2024",
+      "issuer": "Google",
+      "date": "Aug 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/10593545?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "ITIL® Foundation",
+      "issuer": "ANETI - Associação Nacional dos Especialistas em TI",
+      "date": "Aug 2024",
+      "url": "https://aneti.org.br/membros/venelouis"
+    },
+    {
+      "name": "Google Cloud Computing Foundations: Networking & Security in Google Cloud",
+      "issuer": "Google",
+      "date": "Aug 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/10751703?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Level 3: Google Cloud Functions",
+      "issuer": "Google",
+      "date": "Aug 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/10641172?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "The Arcade-athon",
+      "issuer": "Google",
+      "date": "Aug 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/10855836?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Fundamentals of Sustainability and Technology",
+      "issuer": "IBM",
+      "date": "Aug 2024",
+      "url": "https://www.credly.com/badges/bead521e-0350-4418-a776-fdea19358127/linked_in_profile"
+    },
+    {
+      "name": "INTRA REDE: Cabos submarinos na américa latina",
+      "issuer": "NIC.br",
+      "date": "Aug 2024",
+      "url": null
+    },
+    {
+      "name": "AWS Educate Getting Started with Networking",
+      "issuer": "Amazon Web Services (AWS)",
+      "date": "Sep 2024",
+      "url": "https://www.credly.com/badges/f91d2e31-9449-44c4-8a8f-f22f35e5b4cf/linked_in_profile"
+    },
+    {
+      "name": "GL Programación con JavaScript - FT Ed 13",
+      "issuer": "Fundación Telefónica",
+      "date": "Sep 2024",
+      "url": "https://conectaempleo-formacion.fundaciontelefonica.com/pt/web/gl-programacion-con-javascript-ft-ed-13"
+    },
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services (AWS)",
+      "date": "Sep 2024",
+      "url": "https://www.credly.com/badges/54eb2f77-b1ba-450d-8ace-abcf008bde0e/linked_in_profile"
+    },
+    {
+      "name": "AWS re/Start Graduate",
+      "issuer": "Amazon Web Services (AWS)",
+      "date": "Sep 2024",
+      "url": "https://www.credly.com/badges/f8682d85-d6b6-4cd3-828d-b25e30e0e110/linked_in_profile"
+    },
+    {
+      "name": "Programa AWS re/Start da Escola da Nuvem",
+      "issuer": "Escola da Nuvem",
+      "date": "Sep 2024",
+      "url": null
+    },
+    {
+      "name": "Proteção de software e segurança da IA",
+      "issuer": "Santander",
+      "date": "Sep 2024",
+      "url": null
+    },
+    {
+      "name": "Google Cloud Computing Foundations Certificate",
+      "issuer": "Google",
+      "date": "Sep 2024",
+      "url": "https://www.credly.com/badges/72a23174-c146-4f23-930e-8fe515b85cf7/linked_in_profile"
+    },
+    {
+      "name": "Linkedin Community Top Voice",
+      "issuer": "LinkedIn",
+      "date": "Sep 2024",
+      "url": null
+    },
+    {
+      "name": "Introduction to CIP",
+      "issuer": "OPSWAT Academy",
+      "date": "Sep 2024",
+      "url": "https://learn.opswatacademy.com/certificate/P9uYj2fhKg"
+    },
+    {
+      "name": "🔵🏛 *13º Ciber Explorer*🏛 🔵",
+      "issuer": "Instituto de Defesa Cibernética",
+      "date": "Sep 2024",
+      "url": null
+    },
+    {
+      "name": "Jornada Cibernética 2024",
+      "issuer": "Instituto de Defesa Cibernética",
+      "date": "Sep 2024",
+      "url": null
+    },
+    {
+      "name": "2º Capture The Flag (CTF) do Programa Hackers do Bem",
+      "issuer": "Instituto Tecnológico de Aeronáutica - ITA",
+      "date": "Sep 2024",
+      "url": null
+    },
+    {
+      "name": "The Arcade Explorers",
+      "issuer": "Google",
+      "date": "Sep 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/11790845?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Level 3: GenAIus Chats",
+      "issuer": "Google",
+      "date": "Sep 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/11791916?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Cisco Cybersecurity Series Lives",
+      "issuer": "Cisco Networking Academy",
+      "date": "Oct 2024",
+      "url": null
+    },
+    {
+      "name": "9ª Semana da Capacitação nic.br e cgi.br",
+      "issuer": "NIC.br",
+      "date": "Oct 2024",
+      "url": null
+    },
+    {
+      "name": "Cyber Explorer: Kaspersky",
+      "issuer": "Instituto de Defesa Cibernética",
+      "date": "Oct 2024",
+      "url": null
+    },
+    {
+      "name": "The Arcade Base Camp October 2024",
+      "issuer": "Google",
+      "date": "Oct 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12040839?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Prompt Design in Vertex AI Skill Badge",
+      "issuer": "Google",
+      "date": "Oct 2024",
+      "url": "https://www.credly.com/badges/2ddd30f5-7c52-4970-98eb-cd2c6f8712eb/linked_in_profile"
+    },
+    {
+      "name": "The Arcade Certification Zone October 2024",
+      "issuer": "Google",
+      "date": "Oct 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12136538?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Cyber Explorer: ESET",
+      "issuer": "Instituto de Defesa Cibernética",
+      "date": "Oct 2024",
+      "url": null
+    },
+    {
+      "name": "Cyber Academy 2024",
+      "issuer": "FEBRABAN",
+      "date": "Oct 2024",
+      "url": null
+    },
+    {
+      "name": "Level 3: Google Cloud Adventures",
+      "issuer": "Google",
+      "date": "Oct 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12225376?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "IBM Z Day 2024 - IBM Z Skills Certificate",
+      "issuer": "BeMyApp",
+      "date": "Oct 2024",
+      "url": "https://www.virtualbadge.io/certificate-validator?credential=0fc271c3-2276-4aa4-b28e-b4100e0c7852"
+    },
+    {
+      "name": "IBM Z Day 2024 - Security Certificate",
+      "issuer": "BeMyApp",
+      "date": "Oct 2024",
+      "url": "https://www.virtualbadge.io/certificate-validator?credential=531edc7b-07fb-4a36-8830-9dc7fe6248fd"
+    },
+    {
+      "name": "Trick-or-Skills",
+      "issuer": "Google",
+      "date": "Oct 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12444956?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "9º Simpósio Crianças e Adolescentes na Internet",
+      "issuer": "NIC.br",
+      "date": "Oct 2024",
+      "url": "https://cursoseventos.nic.br/eventos/autenticidade"
+    },
+    {
+      "name": "4º Simpósio Dasa de Qualidade e Segurança",
+      "issuer": "Dasa Educa",
+      "date": "Oct 2024",
+      "url": null
+    },
+    {
+      "name": "CSA Global AI Symposium",
+      "issuer": "Cloud Security Alliance",
+      "date": "Nov 2024",
+      "url": null
+    },
+    {
+      "name": "Encoder-Decoder Architecture",
+      "issuer": "Google",
+      "date": "Nov 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12645825?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Machine Learning Operations (MLOps) for Generative AI",
+      "issuer": "Google",
+      "date": "Nov 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12667673?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Gemini for Security Engineers",
+      "issuer": "Google",
+      "date": "Nov 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12573390?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Gemini for DevOps Engineers",
+      "issuer": "Google",
+      "date": "Nov 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12573623?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Gemini for Network Engineers",
+      "issuer": "Google",
+      "date": "Nov 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12573344?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Gemini for Cloud Architects",
+      "issuer": "Google",
+      "date": "Oct 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12168236?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Responsible AI for Developers: Privacy & Safety",
+      "issuer": "Google",
+      "date": "Nov 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12754959?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Diwali in The Arcade",
+      "issuer": "Google",
+      "date": "Nov 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/12775046?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Arquiteto de Soluçõe em Nuvem - Huawei ICT Academy",
+      "issuer": "Instituto Federal de Educação, Ciência e Tecnologia de São Paulo - IFSP",
+      "date": "Nov 2024",
+      "url": null
+    },
+    {
+      "name": "Women Rock-IT broadcast - CyberSound: Leading Voice in investigative cybersecurity",
+      "issuer": "Cisco",
+      "date": "Nov 2024",
+      "url": "https://web.cvent.com/survey/certificate/2f311714-9427-4a7b-8eab-a5526b06fc98?r=2c656652-65dc-41b7-a1fa-33d24db4a520&code=WRIT%2BCertificate%2B21%2BNov%2B2024"
+    },
+    {
+      "name": "The Origins I: HTML",
+      "issuer": "Codédex",
+      "date": "Nov 2024",
+      "url": "https://www.codedex.io/certificates/e00b074f-a59f-42f0-8e34-c8c0969e85d1"
+    },
+    {
+      "name": "Mentor Voluntário EdN",
+      "issuer": "Escola da Nuvem",
+      "date": "Dec 2024",
+      "url": null
+    },
+    {
+      "name": "39ª Reunião do GTS - Grupo de Trabalho em Segurança de Redes",
+      "issuer": "Brazilian Internet Steering Committee/CGI.br",
+      "date": "Dec 2024",
+      "url": null
+    },
+    {
+      "name": "Professor e Mentor Voluntário",
+      "issuer": "Escola da Nuvem",
+      "date": "Dec 2024",
+      "url": null
+    },
+    {
+      "name": "Impulso Regional: Hackathon",
+      "issuer": "Enap",
+      "date": "Dec 2024",
+      "url": "https://www.escolavirtual.gov.br/documentos/validacao"
+    },
+    {
+      "name": "Arcade Snowdown",
+      "issuer": "Google",
+      "date": "Dec 2024",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/13390719?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "2024 Qiskit Fall Fest",
+      "issuer": "IBM",
+      "date": "Nov 2024",
+      "url": null
+    },
+    {
+      "name": "Advent of Cyber 2024 Certificate",
+      "issuer": "TryHackMe",
+      "date": "Jan 2025",
+      "url": "https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-KEWHSVJAHZ.pdf"
+    },
+    {
+      "name": "Lógica de programação: mergulhe em programação com JavaScript",
+      "issuer": "Alura",
+      "date": "Jan 2025",
+      "url": "https://cursos.alura.com.br/certificate/24aae1c1-526e-403c-a08a-d5ef463bdbd0?lang"
+    },
+    {
+      "name": "Introducing micro:bit CreateAI",
+      "issuer": "Micro:bit Educational Foundation",
+      "date": "Jan 2025",
+      "url": null
+    },
+    {
+      "name": "The Origins II: CSS",
+      "issuer": "Codédex",
+      "date": "Jan 2025",
+      "url": "https://www.credential.net/profile/venelouis/wallet"
+    },
+    {
+      "name": "Skills Boost Arcade Skillsresolve",
+      "issuer": "Google",
+      "date": "Jan 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/13709001?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "FOCO",
+      "issuer": "Escola Conquer",
+      "date": "Jan 2025",
+      "url": "https://drive.conqueronline.com.br/CertificadosTeste/FOCO:%20habilidades%20essenciais%20para%20desbloquear%20seu%20potencial/1738023516380-3baf5ec3-426a-47fa-9030-dea56320dd97.jpeg"
+    },
+    {
+      "name": "Level 3: Arcade Heroes",
+      "issuer": "Google",
+      "date": "Jan 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/13723994?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Certificate of Participation IBM TechXchange Dev Day: Virtual Agents",
+      "issuer": "BeMyApp",
+      "date": "Jan 2025",
+      "url": "https://www.virtualbadge.io/certificate-validator?credential=19fd76de-6f67-4523-87f2-80471b144b40"
+    },
+    {
+      "name": "Certificate of Completion - “I built a virtual agent at IBM TechXchange Dev Day: Virtual Agents.”",
+      "issuer": "IBM",
+      "date": "Jan 2025",
+      "url": "https://www.virtualbadge.io/certificate-validator?credential=b6ff601d-5265-4eaa-88db-449f512dd29f"
+    },
+    {
+      "name": "Seja incrível na Internet (Be Internet Awesome)",
+      "issuer": "Google",
+      "date": "Feb 2025",
+      "url": "https://beinternetawesome.withgoogle.com/"
+    },
+    {
+      "name": "Level 3: Building Blocks",
+      "issuer": "Google",
+      "date": "Feb 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/13821874?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Microsoft Certified: Azure Fundamentals",
+      "issuer": "Microsoft",
+      "date": "Feb 2025",
+      "url": "https://learn.microsoft.com/api/credentials/share/en-us/venelouis/925B622941B2B00C?sharingId=A6C032E30C07685D"
+    },
+    {
+      "name": "Dia da Internet Segura no Brasil",
+      "issuer": "Safernet Brasil",
+      "date": "Feb 2025",
+      "url": null
+    },
+    {
+      "name": "Love Beyond Query!",
+      "issuer": "Google",
+      "date": "Feb 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/14020301?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "The Origins III: JavaScript",
+      "issuer": "Codédex",
+      "date": "Mar 2025",
+      "url": "https://www.credential.net/9ca96636-5f23-4c87-89aa-8c4dd2d0b463#acc.HxgKTIvS"
+    },
+    {
+      "name": "Mentor técnico voluntário e de carreira com ênfase em tecnologia e computação em nuvem",
+      "issuer": "Escola da Nuvem",
+      "date": "Mar 2025",
+      "url": null
+    },
+    {
+      "name": "Level 3: ACE App Dev",
+      "issuer": "Google",
+      "date": "Mar 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/14300506?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Formação Desenvolvimento Pessoal G8 - ONE",
+      "issuer": "Alura",
+      "date": "Mar 2025",
+      "url": "https://cursos.alura.com.br/degree/certificate/a811b743-75d4-444f-8538-cda4f6a30ef6?lang"
+    },
+    {
+      "name": "The Skills Challenge at Next 2025",
+      "issuer": "Google",
+      "date": "Mar 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/14377350?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Skills Boost Arcade Trivia March 2025 Weeks 1, 2, 3 and 4",
+      "issuer": "Google",
+      "date": "Mar 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219"
+    },
+    {
+      "name": "Generative AI Professional Certification - GAIPC™",
+      "issuer": "Certiprof",
+      "date": "Apr 2025",
+      "url": "https://www.credly.com/badges/b23d1a80-2102-4f5a-902f-671248f5642d"
+    },
+    {
+      "name": "ICO 2025 Masterclass Series",
+      "issuer": "Qubits - Computer Science Curriculum",
+      "date": "May 2025",
+      "url": null
+    },
+    {
+      "name": "Green Digital Certificate",
+      "issuer": "INCO Academy",
+      "date": "May 2025",
+      "url": "https://learning.inco-group.co/admin/tool/certificate/index.php?code=6879481837VT"
+    },
+    {
+      "name": "Scratcher",
+      "issuer": "Scratch Foundation",
+      "date": "May 2025",
+      "url": null
+    },
+    {
+      "name": "Especialização em Resposta a Incidentes e Análise Forense do Programa Hackers do Bem - Formação em Cibersegurança",
+      "issuer": "RNP",
+      "date": "May 2025",
+      "url": "hackersdobem.org.br"
+    },
+    {
+      "name": "Skills Boost Arcade Trivia April 2025 Weeks 1, 2, 3 and 4",
+      "issuer": "Google",
+      "date": "Apr 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219"
+    },
+    {
+      "name": "Introduction to Security Principles in Cloud Computing",
+      "issuer": "Google",
+      "date": "Feb 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/13900897"
+    },
+    {
+      "name": "Strategies for Cloud Security Risk Management",
+      "issuer": "Google",
+      "date": "Mar 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/14487277"
+    },
+    {
+      "name": "Cloud Security Risks: Identify and Protect Against Threats",
+      "issuer": "Google",
+      "date": "Apr 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/14522839"
+    },
+    {
+      "name": "Detect, Respond, and Recover from Cloud Cybersecurity Attacks",
+      "issuer": "Google",
+      "date": "Apr 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/15263582"
+    },
+    {
+      "name": "Oracle Fusion Cloud Applications CX, ERP, HCM and SCM Certified Foundations Associate",
+      "issuer": "Oracle",
+      "date": "May 2025",
+      "url": null
+    },
+    {
+      "name": "Oracle Cloud Success Navigator Essentials - Certificate of Completion",
+      "issuer": "Oracle",
+      "date": "May 2025",
+      "url": null
+    },
+    {
+      "name": "Google Cloud Cybersecurity Certificate",
+      "issuer": "Google",
+      "date": "May 2025",
+      "url": "https://www.credly.com/badges/8f818b93-61d2-4b29-9268-ea25ee6e352e"
+    },
+    {
+      "name": "Put It All Together: Prepare for a Cloud Security Analyst Job",
+      "issuer": "Google",
+      "date": "May 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/15873567"
+    },
+    {
+      "name": "III Fórum de Cyber Security para o Setor da Saúde",
+      "issuer": "Faculdade Sírio-Libanês",
+      "date": "Jun 2025",
+      "url": null
+    },
+    {
+      "name": "Mentor at the International Computing Olympiad",
+      "issuer": "Qubits - Computer Science Curriculum",
+      "date": "Jun 2025",
+      "url": null
+    },
+    {
+      "name": "Programa ONE (Oracle Next Education) Oracle + Alura",
+      "issuer": "Oracle",
+      "date": "Jul 2025",
+      "url": "https://cursos.alura.com.br/user/venelouis"
+    },
+    {
+      "name": "Completion Certificate for Fundamentos do Suporte Técnico",
+      "issuer": "Coursera",
+      "date": "Sep 2025",
+      "url": "https://coursera.org/share/e569ccd8bef33fcd106f1e4d62b3e440"
+    },
+    {
+      "name": "Práticas Ágeis",
+      "issuer": "Rocketseat",
+      "date": "Sep 2025",
+      "url": null
+    },
+    {
+      "name": "CE3 Brazil CTF 2025",
+      "issuer": "SANS Institute",
+      "date": "Sep 2025",
+      "url": null
+    },
+    {
+      "name": "Foundations of Cybersecurity",
+      "issuer": "Coursera",
+      "date": "Oct 2025",
+      "url": "https://coursera.org/share/e730079e28c29278070e8fde7a1c4991"
+    },
+    {
+      "name": "Diwali Dialogues",
+      "issuer": "Google",
+      "date": "Oct 2025",
+      "url": "https://www.cloudskillsboost.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/19276662?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
+    },
+    {
+      "name": "Estrutura e Funcionamento das Redes de Computadores",
+      "issuer": "Google",
+      "date": "Oct 2025",
+      "url": "https://www.coursera.org/account/accomplishments/records/K1DBJHSCR82L"
+    },
+    {
+      "name": "Oracle Cloud Infrastructure 2025 Certified Foundations Associate",
+      "issuer": "Oracle",
+      "date": "Nov 2025",
+      "url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=CFE1192B879A5A4E6287F0A8053B8DB7EA211351A4187A4922270E06BB92410D"
+    },
+    {
+      "name": "Formação Jornada de certificação OCI Foundations Associate - ONE",
+      "issuer": "Alura",
+      "date": "Nov 2025",
+      "url": "https://cursos.alura.com.br/degree/certificate/728ab8c5-629e-4882-998d-31a404940fe3?lang"
+    },
+    {
+      "name": "Certificate of Inspirational Mentorship",
+      "issuer": "Qubits - Computer Science Curriculum",
+      "date": "Nov 2025",
+      "url": null
+    },
+    {
+      "name": "Administração de Sistemas e Serviços de Infraestrutura de TI",
+      "issuer": "Coursera",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/verify/DT5GXLET0EMF"
+    },
+    {
+      "name": "Play It Safe: Manage Security Risks",
+      "issuer": "Google",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/verify/RS5QA9IE4FTC"
+    },
+    {
+      "name": "Connect and Protect: Networks and Network Security",
+      "issuer": "Google",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/verify/1LEG6KJXGS0H"
+    },
+    {
+      "name": "Tools of the Trade: Linux and SQL",
+      "issuer": "Google",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/verify/5UXG20EYM1ZY"
+    },
+    {
+      "name": "Assets, Threats, and Vulnerabilities",
+      "issuer": "Google",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/verify/C1SP6B5N7ULE"
+    },
+    {
+      "name": "Sound the Alarm: Detection and Response",
+      "issuer": "Google",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/verify/IVIT9EZOKTN2"
+    },
+    {
+      "name": "Automate Cybersecurity Tasks with Python",
+      "issuer": "Google",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/verify/4B4VW0LH6KJG"
+    },
+    {
+      "name": "Put It to Work: Prepare for Cybersecurity Jobs",
+      "issuer": "Google",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/verify/O0LVVHT2RT0A"
+    },
+    {
+      "name": "Google Cybersecurity Specialization",
+      "issuer": "Google",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/4AXNFT641SME"
+    },
+    {
+      "name": "Sistemas Operacionais e Você: Tornando-se um Usuário Avançado",
+      "issuer": "Google",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/verify/Z5RN1QPWJJR5"
+    },
+    {
+      "name": "Suporte em TI do Google",
+      "issuer": "Google",
+      "date": "Nov 2025",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/OJAGZUNPKRL0"
+    },
+    {
+      "name": "Hackathon ONE 2026",
+      "issuer": "Oracle",
+      "date": "Jan 2026",
+      "url": "https://credsverse.com/credentials/0ed1a950-84b3-4c02-b61a-04fcf20cf144"
+    },
+    {
+      "name": "Programa de Aperfeiçoamento de Professores Olímpicos – PROLÍMPICO Nível A - Fundamental 1 (3º ao 5º ano)",
+      "issuer": "Instituto Nacional de Matemática Pura e Aplicada",
+      "date": "Feb 2026",
+      "url": null
+    },
+    {
+      "name": "Arcade for Brazil Feb 2026",
+      "issuer": "Google",
+      "date": "Feb 2026",
+      "url": "https://www.skills.google/public_profiles/a4e13add-ae30-4b16-a156-14f7d5f35219/badges/22836538"
+    },
+    {
+      "name": "AWS Certified AI Practitioner",
+      "issuer": "Amazon Web Services (AWS)",
+      "date": "Jul 2026",
+      "url": "https://www.credly.com/badges/6e2da58e-e0b0-49ef-b658-3aadc1dde3dd"
+    },
+    {
+      "name": "AI Fundamentals",
+      "issuer": "Google",
+      "date": "Jul 2026",
+      "url": "https://www.coursera.org/account/accomplishments/records/RTSXHC7EEX74"
+    },
+    {
+      "name": "Google AI Fundamentals",
+      "issuer": "Coursera",
+      "date": "Jul 2026",
+      "url": "https://www.credly.com/badges/8d9bb106-91f9-4dca-8e99-180ff22b4b1a/linked_in_profile"
+    },
+    {
+      "name": "AI for Brainstorming and Planning",
+      "issuer": "Google",
+      "date": "Jul 2026",
+      "url": "https://www.coursera.org/account/accomplishments/verify/DP64YIFD7DMA"
+    },
+    {
+      "name": "AI for Research and Insights",
+      "issuer": "Google",
+      "date": "Jul 2026",
+      "url": "https://www.coursera.org/account/accomplishments/records/I4PN65NGRJYQ"
+    },
+    {
+      "name": "AI for Writing and Communicating",
+      "issuer": "Google",
+      "date": "Jul 2026",
+      "url": "https://www.coursera.org/account/accomplishments/records/CURR7ASO2413"
+    },
+    {
+      "name": "AI for Content Creation",
+      "issuer": "Google",
+      "date": "Jul 2026",
+      "url": "https://www.coursera.org/account/accomplishments/records/F6HXF6WEB5C3"
+    },
+    {
+      "name": "AI for Data Analysis",
+      "issuer": "Google",
+      "date": "Sep 2026",
+      "url": "https://www.coursera.org/account/accomplishments/records/A4J53TKRVQXK"
+    },
+    {
+      "name": "Google AI",
+      "issuer": "Google",
+      "date": "Sep 2026",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/VCXTL2L7J9UQ"
+    },
+    {
+      "name": "AI for App Deployment",
+      "issuer": "Google",
+      "date": "Sep 2026",
+      "url": "https://www.coursera.org/account/accomplishments/records/TPDODWL9DDB6"
+    },
+    {
+      "name": "Google AI Professional Certificate",
+      "issuer": "Coursera",
+      "date": "Sep 2026",
+      "url": "https://www.credly.com/badges/61297223-4257-4ec8-a404-467591d8651b/linked_in_profile"
+    },
+    {
+      "name": "Python",
+      "issuer": "LinkedIn Course",
+      "date": null,
+      "url": null
+    },
+    {
+      "name": "Python, CyberSecurity, CCNA7, Dev-Net, CyberOps, EndPoint and Network Security.",
+      "issuer": "LinkedIn Course",
+      "date": null,
+      "url": null
+    },
+    {
+      "name": "DIO Campus Expert",
+      "issuer": "Course 2 and 6",
+      "date": null,
+      "url": null
+    },
+    {
+      "name": "Key Essentials: The Sustainable Development Goals and the Law",
+      "issuer": "LinkedIn Course",
+      "date": null,
+      "url": null
+    },
+    {
+      "name": "Justice",
+      "issuer": "LinkedIn Course",
+      "date": null,
+      "url": null
+    },
+    {
+      "name": "Science of Success: What Researchers Know that You Should Know.",
+      "issuer": "LinkedIn Course",
+      "date": null,
+      "url": null
+    },
+    {
+      "name": "Introduction to Philosophy: God, Knowledge and Consciousness.",
+      "issuer": "LinkedIn Course",
+      "date": null,
+      "url": null
+    },
+    {
+      "name": "Phylosophy, Science and Religion: Science and Philosophy.",
+      "issuer": "LinkedIn Course",
       "date": null,
       "url": null
     }
@@ -211,6 +1627,83 @@
       "title_en": "LinkedIn Top Community Voice",
       "detail_pt": "Selo comunitário em Web Development e Web Applications.",
       "detail_en": "Community voice recognition in Web Development and Web Applications."
+    },
+    {
+      "title_pt": "Dota 2 - Some Trophies",
+      "title_en": "Dota 2 - Some Trophies",
+      "detail_pt": "Jan 2025",
+      "detail_en": "Jan 2025"
+    },
+    {
+      "title_pt": "Jan 2025 JAM Session-AWS re/Start Post Grad",
+      "title_en": "Jan 2025 JAM Session-AWS re/Start Post Grad",
+      "detail_pt": "AWS Jam Hands-On Learning for AWS  Learn by doing. Join the ultimate AWS Cloud learning experience. Get hands-on, explore scenarios, and apply your skills in a fun and interactive environment. https://jam.aws.com/",
+      "detail_en": "AWS Jam Hands-On Learning for AWS  Learn by doing. Join the ultimate AWS Cloud learning experience. Get hands-on, explore scenarios, and apply your skills in a fun and interactive environment. https://jam.aws.com/"
+    }
+  ],
+  "volunteering": [
+    {
+      "org": "Escola da Nuvem",
+      "role": "Professor e Mentor",
+      "period": "Oct 2024 – Present",
+      "description": "Professor e mentor voluntário, para diversos tipos de alunos, desde aqueles que estão no inicio das suas jornadas, com aulas de nivelamento, assim como aqueles que são mais avançados no caminho mais de uma certificação AWS e ainda auxiliando e motivando alguns alunos no final de suas jornadas (que são apenas \"novos começos\") AWS, GitHub e outras.  Aula: Resolução de Problemas e Atenção aos Detalhes. Postagem: https://www.linkedin.com/feed/update/urn:li:activity:7262622311659278336/  Aula para + 70 alunos: \"Git, GitHub e Presença digital\" turma EdN AWS Solutions Architect. Postagem: https://www.linkedin.com/feed/update/urn:li:activity:7268057978442764288/  Aulas de Nivelamento para alunos AWS Re/Start Cloud Practitioner. https://www.linkedin.com/feed/update/urn:li:activity:7254486522991656962/"
+    },
+    {
+      "org": "Google Cloud Arcade Facilitator Program",
+      "role": "Facilitator",
+      "period": "Oct 2024 – Present",
+      "description": "Ajudando alunos no programa Google Cloud SkillsBoost Facilitator Latam"
+    },
+    {
+      "org": "Digital Innovation One Inc.",
+      "role": "Campus Representative",
+      "period": "Feb 2022 – Jan 2024",
+      "description": ""
+    },
+    {
+      "org": "Programming Hero",
+      "role": "Translator",
+      "period": "Nov 2021 – 2023",
+      "description": "Translating"
+    },
+    {
+      "org": "Coursera",
+      "role": "Translator",
+      "period": "2022",
+      "description": ""
+    },
+    {
+      "org": "Creation Ministries International",
+      "role": "Translator",
+      "period": "Present",
+      "description": "I did some translations of articles and subtitles from English to Portuguese"
+    }
+  ],
+  "recommendations": [
+    {
+      "author": "Gabrielly Gonçalves",
+      "role": "QA Game Tester (Beta Tester) · Keywords Studios",
+      "text": "Ótimo professor, didática descontraída e rica em conhecimento. Professor atencioso e muito carismático!"
+    },
+    {
+      "author": "Matheus Felipe de Santana",
+      "role": "Cloud Operations · Dedalus",
+      "text": "Venelouis repassou seu conhecimento nas aulas da Escola da Nuvem. Um bom mentor."
+    },
+    {
+      "author": "Marília Rodrigues",
+      "role": "Analista de cibersegurança · Amaris Consulting",
+      "text": "Um mentor com vasto conhecimento e sempre disposto a ajudar!"
+    },
+    {
+      "author": "Giovani Brasil",
+      "role": "Desenvolvedor de Softwares e Sistemas Web · Apoio 19 - Full Online Services",
+      "text": "Excellent student, his hard work and his greate performance in class are inspiring"
+    },
+    {
+      "author": "Maria Helena Ramos",
+      "role": "Agente de call center · CTIS Tecnologia",
+      "text": "Não é preciso conhece-lo muito para já notar seu incrível talento! Perfil crânio! Parabéns! Desejo sucesso profissional!"
     }
   ]
 }

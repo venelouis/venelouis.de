@@ -144,9 +144,8 @@
     updateNavLayout();
   }
 
-  // Progressive enhancement for /credenciais/ & /en/credentials/
-  var filterRoot = document.querySelector("[data-badge-browser]");
-  if (filterRoot) {
+  // Progressive enhancement for /credenciais/ & /en/credentials/ (Credly + LinkedIn filters)
+  document.querySelectorAll("[data-badge-browser]").forEach(function (filterRoot) {
     var filterButtons = filterRoot.querySelectorAll("[data-issuer-filter]");
     var searchInput = filterRoot.querySelector("[data-badge-search]");
     var badgeCards = filterRoot.querySelectorAll("[data-badge-card]");
@@ -186,5 +185,5 @@
     if (searchInput) {
       searchInput.addEventListener("input", applyBadgeFilters);
     }
-  }
+  });
 })();

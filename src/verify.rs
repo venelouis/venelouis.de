@@ -30,12 +30,7 @@ fn extract_asset_refs(html: &str) -> Vec<&str> {
     found
 }
 
-pub fn verify_page(
-    page: &str,
-    html: &str,
-    assets: &Assets,
-    data: &SiteData,
-) -> Result<(), String> {
+pub fn verify_page(page: &str, html: &str, assets: &Assets, data: &SiteData) -> Result<(), String> {
     let canonical = canonical_for(page).ok_or_else(|| format!("unknown page route: {page}"))?;
     if !html.contains(&format!("<link rel=\"canonical\" href=\"{canonical}\" />")) {
         return Err(format!("{page}: missing canonical URL {canonical}"));
@@ -44,7 +39,9 @@ pub fn verify_page(
         return Err(format!("{page}: missing strict Content-Security-Policy"));
     }
     if !html.contains("<meta name=\"color-scheme\" content=\"light dark\" />") {
-        return Err(format!("{page}: missing <meta name=\"color-scheme\" content=\"light dark\" />"));
+        return Err(format!(
+            "{page}: missing <meta name=\"color-scheme\" content=\"light dark\" />"
+        ));
     }
     if !html.contains("<meta property=\"og:image:alt\"") {
         return Err(format!("{page}: missing og:image:alt"));
@@ -59,7 +56,9 @@ pub fn verify_page(
     // Disallow third-party scripts or stylesheets
     for bad in ["<script src=\"http", "<link rel=\"stylesheet\" href=\"http"] {
         if html.contains(bad) {
-            return Err(format!("{page}: disallowed external asset reference ({bad})"));
+            return Err(format!(
+                "{page}: disallowed external asset reference ({bad})"
+            ));
         }
     }
 
@@ -80,7 +79,9 @@ pub fn verify_page(
 
     let has_ref = |expected: &str| refs.iter().any(|r| format!("/{r}") == expected);
     if !has_ref(&assets.css) || !has_ref(&assets.js) || !has_ref(&assets.theme_init) {
-        return Err(format!("{page}: missing content-versioned css/js/theme-init"));
+        return Err(format!(
+            "{page}: missing content-versioned css/js/theme-init"
+        ));
     }
 
     // Validate inline JSON-LD parses cleanly

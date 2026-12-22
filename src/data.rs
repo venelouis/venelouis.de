@@ -36,6 +36,25 @@ pub struct LinkedInDataset {
     pub experience: Vec<ExperienceItem>,
     pub linkedin_certifications: Vec<LinkedInCertItem>,
     pub honors: Vec<HonorItem>,
+    #[serde(default)]
+    pub volunteering: Vec<VolunteeringItem>,
+    #[serde(default)]
+    pub recommendations: Vec<RecommendationItem>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct VolunteeringItem {
+    pub org: String,
+    pub role: String,
+    pub period: String,
+    pub description: String,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct RecommendationItem {
+    pub author: String,
+    pub role: String,
+    pub text: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -98,13 +117,13 @@ pub struct Project {
     pub cta_en: &'static str,
 }
 
-pub const PROJECTS: [Project; 7] = [
+pub const PROJECTS: [Project; 6] = [
     Project {
         domain: "rullst.win",
         href_pt: "https://rullst.win/pt-br/",
         href_en: "https://rullst.win/",
-        title_pt: "Framework web full-stack em Rust (v13.0.0)",
-        title_en: "Full-stack Rust web framework (v13.0.0)",
+        title_pt: "Framework web full-stack em Rust (Rullst 13)",
+        title_en: "Full-stack Rust web framework (Rullst 13)",
         body_pt: "Suíte open-source sobre Axum e SQLx com starters Blank, API e SaaS, segurança por padrão (CSP nonce, CSRF, WAF), i18n verificado em compilação e ferramentas de medição como cargo rullst footprint.",
         body_en: "Open-source suite on Axum and SQLx with Blank, API, and SaaS starters, security defaults (CSP nonce, CSRF, WAF), compile-time checked i18n, and footprint auditing.",
         tags_pt: &["Rust", "Axum & SQLx", "Open Source"],
@@ -116,27 +135,14 @@ pub const PROJECTS: [Project; 7] = [
         domain: "vene.win",
         href_pt: "https://vene.win/",
         href_en: "https://vene.win/en",
-        title_pt: "Tio Vené — Aulas Particulares & Calendário de Competições",
-        title_en: "Tio Vené — Private Lessons & Competitions Calendar",
-        body_pt: "Aulas online ao vivo em português, inglês e espanhol de programação, jogos, IA e olimpíadas científicas, além de um calendário aberto com 938 competições (2026–2030) construído com Rullst 13.",
-        body_en: "Live online lessons in Portuguese, English, and Spanish covering coding, game making, AI, and olympiads, plus an open 2026–2030 calendar of 938 tech competitions powered by Rullst 13.",
+        title_pt: "vene.win — Aulas Particulares, Plataforma & Calendário Tech",
+        title_en: "vene.win — Private Lessons, Platform & Tech Calendar",
+        body_pt: "Aulas particulares online de programação, criação de jogos, IA e preparação para olimpíadas científicas (ICO, ACSL, OBI, IJAIO, USACO), plataforma gamificada e calendário aberto 2026–2030 construído com Rullst 13.",
+        body_en: "Live online private lessons covering coding, game making, AI, and science olympiads (ICO, ACSL, OBI, IJAIO, USACO), plus a gamified learning platform and open 2026–2030 competition calendar powered by Rullst 13.",
         tags_pt: &["Educação", "ACSL & ICO", "Rullst 13"],
         tags_en: &["Education", "ACSL & ICO", "Rullst 13"],
         cta_pt: "Visitar vene.win",
         cta_en: "Visit vene.win",
-    },
-    Project {
-        domain: "academy.rullst.win",
-        href_pt: "https://academy.rullst.win/pt-BR",
-        href_en: "https://academy.rullst.win/",
-        title_pt: "Rullst Academy — Trilhas gratuitas de Rust e Web",
-        title_en: "Rullst Academy — Free Rust & Web Learning Paths",
-        body_pt: "Lições gratuitas e progressivas do primeiro programa no terminal até aplicações web completas em Rust publicadas em produção.",
-        body_en: "Free progressive lessons taking learners from their first terminal program in Rust to deployed full-stack web applications.",
-        tags_pt: &["Rust", "Trilhas gratuitas", "Produção"],
-        tags_en: &["Rust", "Free paths", "Production"],
-        cta_pt: "Acessar Academy",
-        cta_en: "Open Academy",
     },
     Project {
         domain: "amplexoedu.com",
@@ -196,6 +202,22 @@ pub struct SiteData {
     pub credly: CredlyDataset,
     pub linkedin: LinkedInDataset,
     pub issuers: Vec<IssuerSummary>,
+    pub linkedin_issuers: Vec<IssuerSummary>,
+}
+
+pub fn slugify_issuer(name: &str) -> String {
+    let mut out = String::new();
+    let mut dash = false;
+    for ch in name.chars() {
+        if ch.is_ascii_alphanumeric() {
+            out.push(ch.to_ascii_lowercase());
+            dash = false;
+        } else if !dash && !out.is_empty() {
+            out.push('-');
+            dash = true;
+        }
+    }
+    out.trim_end_matches('-').to_owned()
 }
 
 impl SiteData {
@@ -222,10 +244,30 @@ impl SiteData {
             .collect();
         issuers.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.issuer.cmp(&b.issuer)));
 
+        let mut li_counts: BTreeMap<String, (String, usize)> = BTreeMap::new();
+        for cert in &linkedin.linkedin_certifications {
+            let slug = slugify_issuer(&cert.issuer);
+            let entry = li_counts
+                .entry(slug)
+                .or_insert_with(|| (cert.issuer.clone(), 0));
+            entry.1 += 1;
+        }
+        let mut linkedin_issuers: Vec<IssuerSummary> = li_counts
+            .into_iter()
+            .map(|(slug, (issuer, count))| IssuerSummary {
+                issuer,
+                slug,
+                count,
+            })
+            .collect();
+        linkedin_issuers
+            .sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.issuer.cmp(&b.issuer)));
+
         Self {
             credly,
             linkedin,
             issuers,
+            linkedin_issuers,
         }
     }
 
@@ -256,9 +298,9 @@ pub const FAQS: [FaqItem; 4] = [
     },
     FaqItem {
         q_pt: "Como agendar aulas particulares ou mentoria para a ACSL?",
-        a_pt: "As aulas particulares online (programação, criação de jogos, inteligência artificial e preparação para olimpíadas como ACSL, OBI e ICO) são organizadas pelo vene.win em português, inglês e espanhol, com contato direto via WhatsApp (+55 85 98679-4831) ou formulário no próprio vene.win.",
+        a_pt: "As aulas particulares online (programação, criação de jogos, inteligência artificial e preparação para olimpíadas como ACSL, OBI, ICO e USACO) são organizadas pelo vene.win, com contato direto via WhatsApp (+55 85 98679-4831) ou formulário no próprio vene.win.",
         q_en: "How can I book private lessons or ACSL mentorship?",
-        a_en: "Live online private lessons covering programming, game development, AI, and science olympiads (ACSL, OBI, ICO) are organized through vene.win in Portuguese, English, and Spanish, with direct booking via WhatsApp (+55 85 98679-4831) or the vene.win request form.",
+        a_en: "Live online private lessons covering programming, game development, AI, and science olympiads (ACSL, OBI, ICO, USACO) are organized through vene.win, with direct booking via WhatsApp (+55 85 98679-4831) or the vene.win request form.",
     },
     FaqItem {
         q_pt: "Onde verificar as 58 certificações e badges do Credly?",

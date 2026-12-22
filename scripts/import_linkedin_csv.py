@@ -21,6 +21,8 @@ def read_csv_sources(source: pathlib.Path) -> dict[str, list[dict[str, str]]]:
         "Courses.csv",
         "Honors.csv",
         "Positions.csv",
+        "Volunteering.csv",
+        "Recommendations_Received.csv",
     }
 
     if source.is_file() and source.suffix.lower() == ".zip":
@@ -56,7 +58,16 @@ def main() -> None:
         raise SystemExit("No LinkedIn CSV files found (Education.csv, Certifications.csv, Courses.csv, Honors.csv, Positions.csv).")
 
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    added = {"education": 0, "certifications": 0, "honors": 0, "experience": 0}
+    data.setdefault("volunteering", [])
+    data.setdefault("recommendations", [])
+    added = {
+        "education": 0,
+        "certifications": 0,
+        "honors": 0,
+        "experience": 0,
+        "volunteering": 0,
+        "recommendations": 0,
+    }
 
     edu_keys = {norm_key(f"{e['institution']}|{e['program_pt']}") for e in data["education"]}
     for row in tables.get("Education.csv", []):
@@ -155,6 +166,53 @@ def main() -> None:
             }
         )
         added["experience"] += 1
+
+    vol_keys = {norm_key(f"{v['org']}|{v['role']}") for v in data["volunteering"]}
+    for row in tables.get("Volunteering.csv", []):
+        org = (row.get("Company Name") or "").strip()
+        role = (row.get("Role") or "").strip()
+        start = (row.get("Started On") or "").strip()
+        end = (row.get("Finished On") or "Present").strip()
+        desc = (row.get("Description") or "").strip()
+        if not org or not role:
+            continue
+        key = norm_key(f"{org}|{role}")
+        if key in vol_keys:
+            continue
+        vol_keys.add(key)
+        data["volunteering"].append(
+            {
+                "org": org,
+                "role": role,
+                "period": f"{start} – {end}".strip(" –"),
+                "description": desc,
+            }
+        )
+        added["volunteering"] += 1
+
+    rec_keys = {norm_key(f"{r['author']}|{r['text'][:40]}") for r in data["recommendations"]}
+    for row in tables.get("Recommendations_Received.csv", []):
+        if (row.get("Status") or "").strip().upper() != "VISIBLE":
+            continue
+        author = f"{(row.get('First Name') or '').strip()} {(row.get('Last Name') or '').strip()}".strip()
+        title = (row.get("Job Title") or "").strip()
+        company = (row.get("Company") or "").strip()
+        text = (row.get("Text") or "").strip()
+        if not author or not text:
+            continue
+        key = norm_key(f"{author}|{text[:40]}")
+        if key in rec_keys:
+            continue
+        rec_keys.add(key)
+        role_line = " · ".join(p for p in [title, company] if p)
+        data["recommendations"].append(
+            {
+                "author": author,
+                "role": role_line,
+                "text": text,
+            }
+        )
+        added["recommendations"] += 1
 
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Merged LinkedIn CSVs into {DATA_PATH}: {added}")

@@ -43,8 +43,8 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
             "ICO 2025 (1º & 3º) · IJAIO 2026 · ACSL Brasil",
             "Nuvem, IA & Segurança",
             "Google ACE · AWS AI & Cloud · Cisco CCNA/CyberOps",
-            "Idiomas de ensino",
-            "Português · Inglês · Espanhol",
+            "Base acadêmica & credenciais",
+            "16 formações · 58 badges Credly · 216 certs LinkedIn",
         )
     } else {
         (
@@ -62,8 +62,8 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
             "ICO 2025 (1st & 3rd) · IJAIO 2026 · ACSL Brazil",
             "Cloud, AI & Security",
             "Google ACE · AWS AI & Cloud · Cisco CCNA/CyberOps",
-            "Teaching Languages",
-            "Portuguese · English · Spanish",
+            "Education & Credentials",
+            "16 institutions · 58 Credly badges · 216 LinkedIn certs",
         )
     };
 
@@ -139,9 +139,9 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
                     </article>
 
                     <article class="proof-card">
-                        <span class="proof-index">"RULLST 13.0.0"</span>
+                        <span class="proof-index">"RULLST 13"</span>
                         <p class="proof-value">"Rust Web Suite"</p>
-                        <p class="proof-desc">{if pt { "Criador do framework full-stack em produção no rullst.win, vene.win, academy e capoeira." } else { "Creator of the full-stack Rust framework powering rullst.win, vene.win, academy, and capoeira." }}</p>
+                        <p class="proof-desc">{if pt { "Criador do framework full-stack em produção no rullst.win, vene.win e capoeira.vene.win." } else { "Creator of the full-stack Rust framework powering rullst.win, vene.win, and capoeira.vene.win." }}</p>
                     </article>
 
                     <article class="proof-card">
@@ -152,8 +152,8 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
 
                     <article class="proof-card">
                         <span class="proof-index">{if pt { "ENSINO VIVO" } else { "LIVE TEACHING" }}</span>
-                        <p class="proof-value">{if pt { "3 Idiomas + 938 Eventos" } else { "3 Languages + 938 Events" }}</p>
-                        <p class="proof-desc">{if pt { "Aulas particulares no vene.win e calendário aberto 2026–2030 de competições de tecnologia." } else { "Private lessons at vene.win plus an open 2026–2030 calendar of tech competitions." }}</p>
+                        <p class="proof-value">{if pt { "vene.win · 938 Eventos" } else { "vene.win · 938 Events" }}</p>
+                        <p class="proof-desc">{if pt { "Aulas particulares, plataforma gamificada, resultados e calendário aberto 2026–2030 de competições." } else { "Private lessons, gamified platform, verified results and an open 2026–2030 competition calendar." }}</p>
                     </article>
                 </div>
             </div>
@@ -475,7 +475,11 @@ fn journey(cx: &RenderContext, lang: Lang) -> Markup {
         .iter()
         .map(|honor| {
             let title = if pt { &honor.title_pt } else { &honor.title_en };
-            let detail = if pt { &honor.detail_pt } else { &honor.detail_en };
+            let detail = if pt {
+                &honor.detail_pt
+            } else {
+                &honor.detail_en
+            };
             html! {
                 <article class="honor-card">
                     <strong>{title}</strong>
@@ -502,6 +506,40 @@ fn journey(cx: &RenderContext, lang: Lang) -> Markup {
                 <div class="honors-grid" aria-label={if pt { "Prêmios e reconhecimentos" } else { "Honors and awards" }}>
                     {honor_cards}
                 </div>
+
+                @if !cx.data.linkedin.volunteering.is_empty() {
+                    <div class="sub-block">
+                        <p class="kicker">{if pt { "Voluntariado & Comunidade" } else { "Volunteering & Community" }}</p>
+                        <div class="honors-grid">
+                            @for vol in &cx.data.linkedin.volunteering {
+                                <article class="honor-card">
+                                    <strong>{format!("{} — {}", vol.role, vol.org)}</strong>
+                                    <span>{&vol.period}</span>
+                                    @if !vol.description.is_empty() {
+                                        <p class="vol-desc">{&vol.description}</p>
+                                    }
+                                </article>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @if !cx.data.linkedin.recommendations.is_empty() {
+                    <div class="sub-block">
+                        <p class="kicker">{if pt { "Recomendações no LinkedIn" } else { "LinkedIn Recommendations" }}</p>
+                        <div class="honors-grid">
+                            @for rec in &cx.data.linkedin.recommendations {
+                                <blockquote class="honor-card rec-card">
+                                    <p class="rec-text">{format!("“{}”", rec.text)}</p>
+                                    <footer class="rec-author">
+                                        <strong>{&rec.author}</strong>
+                                        <span>{&rec.role}</span>
+                                    </footer>
+                                </blockquote>
+                            }
+                        </div>
+                    </div>
+                }
             </div>
         </section>
     }

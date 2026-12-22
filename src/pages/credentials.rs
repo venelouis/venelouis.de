@@ -10,6 +10,7 @@ pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
     let total_badges = cx.data.credly.total_count;
     let total_issuers = cx.data.issuers.len();
     let total_edu = cx.data.linkedin.education.len();
+    let total_li_certs = cx.data.linkedin.linkedin_certifications.len();
     let synced_at = &cx.data.credly.synced_at;
 
     let meta = PageMeta {
@@ -105,10 +106,10 @@ pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
                             <span>{&badge.issuer}</span>
                             <span class="badge-cat">{&badge.category}</span>
                         </div>
-                        <h3 style="margin-top:0.55rem">{&badge.name}</h3>
+                        <h3 class="badge-title">{&badge.name}</h3>
                         <p class="badge-date">{format!("{} · {}", badge.issued_at, badge.id)}</p>
                         @if !badge.skills.is_empty() {
-                            <div class="tag-row" style="margin-top:0.65rem">
+                            <div class="tag-row badge-tags">
                                 @for skill in badge.skills.iter().take(3) {
                                     <span class="tag">{skill}</span>
                                 }
@@ -123,14 +124,46 @@ pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
         })
         .collect();
 
+    let li_filter_buttons: Markup = cx
+        .data
+        .linkedin_issuers
+        .iter()
+        .take(14)
+        .map(|iss| {
+            html! {
+                <button
+                    class="filter-btn"
+                    type="button"
+                    data-issuer-filter={iss.slug.as_str()}
+                    aria-pressed="false"
+                >
+                    {format!("{} ({})", iss.issuer, iss.count)}
+                </button>
+            }
+        })
+        .collect();
+
     let extra_certs: Markup = cx
         .data
         .linkedin
         .linkedin_certifications
         .iter()
         .map(|cert| {
+            let slug = crate::data::slugify_issuer(&cert.issuer);
+            let haystack = format!(
+                "{} {} {}",
+                cert.name,
+                cert.issuer,
+                cert.date.as_deref().unwrap_or("")
+            )
+            .to_lowercase();
             html! {
-                <article class="honor-card">
+                <article
+                    class="honor-card"
+                    data-badge-card="true"
+                    data-issuer={slug.as_str()}
+                    data-search={haystack}
+                >
                     <strong>{&cert.name}</strong>
                     <span>
                         {&cert.issuer}
@@ -139,7 +172,7 @@ pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
                         }
                     </span>
                     @if let Some(url) = &cert.url {
-                        <p style="margin:0.45rem 0 0">
+                        <p class="cert-link-row">
                             <a class="badge-verify" href={url.as_str()} target="_blank" rel="noopener noreferrer">
                                 {if pt { "Abrir certificado ↗" } else { "Open credential ↗" }}
                             </a>
@@ -149,6 +182,12 @@ pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
             }
         })
         .collect();
+
+    let li_count_template = if pt {
+        "Exibindo {n} certificações do LinkedIn"
+    } else {
+        "Showing {n} LinkedIn certifications"
+    };
 
     let count_template = if pt {
         "Exibindo {n} conquistas verificadas"
@@ -163,39 +202,39 @@ pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
                     <span class="short-line" aria-hidden="true"></span>
                     {if pt { "Arquivo Público de Credenciais" } else { "Public Credentials Archive" }}
                 </p>
-                <h1 style="font-size:clamp(2.1rem,4.4vw,3.5rem);max-width:18ch">
+                <h1 class="creds-hero-title">
                     {if pt { "Formações & " } else { "Education & " }}
-                    <span style="color:var(--accent)">{format!("{total_badges} Badges Verificados")}</span>
+                    <span class="accent-text">{format!("{total_badges} Badges Verificados")}</span>
                 </h1>
                 <p class="hero-lede">
                     {if pt {
-                        format!("Todas as conquistas sincronizadas da API pública do Credly (atualizado em {synced_at}) junto à formação acadêmica e certificações do LinkedIn — servidas localmente sem rastreadores externos.")
+                        format!("Todas as conquistas sincronizadas da API pública do Credly (atualizado em {synced_at}) junto às {total_edu} formações acadêmicas e {total_li_certs} certificações registradas no LinkedIn — servidas localmente sem rastreadores externos.")
                     } else {
-                        format!("Every badge synced from Credly's public profile (synced {synced_at}) alongside LinkedIn academic studies and additional certifications — served locally with zero external trackers.")
+                        format!("Every badge synced from Credly's public profile (synced {synced_at}) alongside {total_edu} LinkedIn academic studies and {total_li_certs} recorded certifications — served locally with zero external trackers.")
                     }}
                 </p>
 
-                <div class="proof-grid" style="margin-top:1.75rem">
+                <div class="proof-grid creds-proof-grid">
                     <article class="proof-card">
                         <span class="proof-index">"CREDLY"</span>
                         <p class="proof-value">{total_badges}</p>
                         <p class="proof-desc">{if pt { "Badges públicos com verificação criptográfica direta." } else { "Public badges with direct verification links." }}</p>
                     </article>
                     <article class="proof-card">
-                        <span class="proof-index">{if pt { "EMISSORES" } else { "ISSUERS" }}</span>
-                        <p class="proof-value">{total_issuers}</p>
-                        <p class="proof-desc">"Google Cloud, Cisco, AWS, Coursera, Certiprof, IBM, Linux Foundation, OPSWAT, Pearson."</p>
+                        <span class="proof-index">{if pt { "LINKEDIN CERTS" } else { "LINKEDIN CERTS" }}</span>
+                        <p class="proof-value">{total_li_certs}</p>
+                        <p class="proof-desc">{if pt { format!("{total_issuers} emissores Credly + Google, AWS, Cisco, Oracle, ISC2, RNP e universidades.") } else { format!("{total_issuers} Credly issuers plus Google, AWS, Cisco, Oracle, ISC2, RNP and universities.") }}</p>
                     </article>
                     <article class="proof-card">
                         <span class="proof-index">{if pt { "FORMAÇÃO" } else { "EDUCATION" }}</span>
                         <p class="proof-value">{total_edu}</p>
-                        <p class="proof-desc">{if pt { "Instituições registradas no perfil (pronto para expansão via CSV)." } else { "Registered institutions (ready for full LinkedIn CSV import)." }}</p>
+                        <p class="proof-desc">{if pt { "Instituições registradas no perfil acadêmico do LinkedIn." } else { "Academic institutions recorded on LinkedIn." }}</p>
                     </article>
                     <article class="proof-card">
                         <span class="proof-index">{if pt { "SINCRONIZADO" } else { "LAST SYNC" }}</span>
                         <p class="proof-value">{synced_at}</p>
                         <p class="proof-desc">
-                            <a href={cx.data.credly.profile_url.as_str()} target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:none">
+                            <a class="accent-link" href={cx.data.credly.profile_url.as_str()} target="_blank" rel="noopener noreferrer">
                                 {if pt { "Perfil oficial no Credly ↗" } else { "Official Credly profile ↗" }}
                             </a>
                         </p>
@@ -259,14 +298,40 @@ pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
         </section>
 
         <section class="section" aria-labelledby="extra-certs-heading">
-            <div class="shell">
+            <div class="shell" data-badge-browser="true">
                 <div class="section-head">
                     <div>
-                        <p class="kicker">{if pt { "LinkedIn · Licenças & Cursos" } else { "LinkedIn · Additional Certifications" }}</p>
-                        <h2 id="extra-certs-heading">{if pt { "Certificações complementares e experiências registradas." } else { "Additional certifications and recorded studies." }}</h2>
+                        <p class="kicker">{if pt { "LinkedIn · Licenças & Cursos" } else { "LinkedIn · Certifications & Courses" }}</p>
+                        <h2 id="extra-certs-heading">{if pt { format!("Todas as {total_li_certs} certificações registradas no LinkedIn.") } else { format!("All {total_li_certs} certifications recorded on LinkedIn.") }}</h2>
                     </div>
                     <a class="btn" href={lang.home_href()}>{if pt { "← Voltar ao início" } else { "← Back to home" }}</a>
                 </div>
+
+                <div class="filter-bar">
+                    <div class="filter-buttons" role="group" aria-label={if pt { "Filtrar certificações por emissor" } else { "Filter certifications by issuer" }}>
+                        <button class="filter-btn" type="button" data-issuer-filter="all" aria-pressed="true">
+                            {if pt { format!("Todas ({total_li_certs})") } else { format!("All ({total_li_certs})") }}
+                        </button>
+                        {li_filter_buttons}
+                    </div>
+
+                    <div class="filter-controls">
+                        <label class="sr-only" for="li-cert-search">
+                            {if pt { "Buscar certificação no LinkedIn" } else { "Search LinkedIn certification" }}
+                        </label>
+                        <input
+                            id="li-cert-search"
+                            class="search-input"
+                            type="search"
+                            data-badge-search="true"
+                            placeholder={if pt { "Filtrar por Google, AWS, Cisco, IA, segurança, Rust..." } else { "Filter by Google, AWS, Cisco, AI, security, Rust..." }}
+                        />
+                        <span class="filter-count" aria-live="polite" data-badge-count="true" data-count-template={li_count_template}>
+                            {li_count_template.replace("{n}", &total_li_certs.to_string())}
+                        </span>
+                    </div>
+                </div>
+
                 <div class="honors-grid">
                     {extra_certs}
                 </div>
