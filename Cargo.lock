@@ -314,7 +314,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -700,7 +700,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a1832accd5a4ca2795ace4d05d15c4039be15b62d3b950eff99746a990e3cc10"
 dependencies = [
  "cfg-if",
- "windows-link",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
@@ -769,7 +769,7 @@ checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
 dependencies = [
  "libc",
  "wasi",
- "windows-sys",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -778,7 +778,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -797,7 +797,7 @@ dependencies = [
  "libc",
  "redox_syscall",
  "smallvec",
- "windows-link",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
@@ -983,9 +983,9 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "rullst"
-version = "13.0.0"
+version = "13.1.0-rc.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "841feaca47eddb30aa312ed53fef73c187400f3363d99f75baa1d94048203525"
+checksum = "e96eef8dd161f362b39c876e94827ed7107599e1c665c8568d1aeb382071a403"
 dependencies = [
  "async-trait",
  "axum",
@@ -1011,9 +1011,9 @@ dependencies = [
 
 [[package]]
 name = "rullst-core"
-version = "13.0.0"
+version = "13.1.0-rc.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e661e39ae6b3e79ed6bda2798e8ffab85a188cf8e98d57e01a9768aef077c6a"
+checksum = "4dfd6f37997466ca722181a9d9b218db748937273ec37fc911cba5e690c013d3"
 dependencies = [
  "async-trait",
  "axum",
@@ -1023,7 +1023,10 @@ dependencies = [
  "futures-util",
  "http",
  "http-body",
+ "hyper",
+ "hyper-util",
  "jiff",
+ "libc",
  "libloading",
  "rand 0.10.5",
  "rullst-macros",
@@ -1042,18 +1045,19 @@ dependencies = [
  "tracing",
  "tracing-core",
  "tracing-subscriber",
+ "typeid",
  "uuid",
  "validator",
  "wasm-bindgen-futures",
  "web-sys",
- "windows-sys",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
 name = "rullst-macros"
-version = "13.0.0"
+version = "13.1.0-rc.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f47d1345d3d3b413aca4315e756af2836649cf9ad4e96907a4b999f812cb6f7"
+checksum = "4b824683bc38f09f930517a36851d60e7e0e53d0c957e07d2a40a6642b7871f1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1214,7 +1218,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
 dependencies = [
  "libc",
- "windows-sys",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1326,7 +1330,7 @@ dependencies = [
  "signal-hook-registry",
  "socket2",
  "tokio-macros",
- "windows-sys",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1536,6 +1540,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "typeid"
+version = "1.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc7d623258602320d5c55d1bc22793b57daff0ec7efc270ea7d55ce1d5f5471c"
+
+[[package]]
 name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1742,12 +1752,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
 
 [[package]]
+name = "windows-link"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
+
+[[package]]
 name = "windows-sys"
 version = "0.61.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
 dependencies = [
- "windows-link",
+ "windows-link 0.2.1",
+]
+
+[[package]]
+name = "windows-sys"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c"
+dependencies = [
+ "windows-link 0.101.0",
 ]
 
 [[package]]

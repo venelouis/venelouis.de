@@ -1,6 +1,6 @@
 # Venelouis (`venelouis.de`)
 
-Hub pessoal de autoridade de **Venelouis** (Educador de Tecnologia, Engenheiro Multi-Cloud, Mentor Olímpico ICO/ACSL e criador do framework **Rullst**), gerado estaticamente em **Rust** com a macro `html!` do **Rullst 13.0.0** para publicação no GitHub Pages.
+Hub pessoal de autoridade de **Venelouis** (Educador de Tecnologia, Engenheiro Multi-Cloud, Mentor Olímpico ICO/ACSL e criador do framework **Rullst**), gerado estaticamente em **Rust** com a macro `html!` do **Rullst 13.1.0-rc.2** para publicação no GitHub Pages.
 
 ## Destaques
 
