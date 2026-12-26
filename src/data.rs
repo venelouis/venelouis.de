@@ -292,9 +292,17 @@ pub const FAQS: [FaqItem; 4] = [
     },
     FaqItem {
         q_pt: "O que é o framework Rullst?",
-        a_pt: "Rullst (rullst.win) é uma suíte open-source full-stack em Rust construída sobre Axum e SQLx, atualmente na versão 13.0.0. Oferece starters Blank, API e SaaS, segurança habilitada por padrão (CSP nonce, CSRF e WAF), internacionalização verificada em compilação e ferramentas de medição como cargo rullst footprint.",
+        a_pt: concat!(
+            "Rullst (rullst.win) é uma suíte open-source full-stack em Rust construída sobre Axum e SQLx, atualmente na versão ",
+            env!("RULLST_VERSION"),
+            ". Oferece starters Blank, API e SaaS, segurança habilitada por padrão (CSP nonce, CSRF e WAF), internacionalização verificada em compilação e ferramentas de medição como cargo rullst footprint."
+        ),
         q_en: "What is the Rullst framework?",
-        a_en: "Rullst (rullst.win) is an open-source full-stack Rust web framework suite built on Axum and SQLx, currently at version 13.0.0. It provides Blank, API, and SaaS starters, security layers on by default (CSP nonce, CSRF, and WAF), compile-time checked i18n, and footprint auditing.",
+        a_en: concat!(
+            "Rullst (rullst.win) is an open-source full-stack Rust web framework suite built on Axum and SQLx, currently at version ",
+            env!("RULLST_VERSION"),
+            ". It provides Blank, API, and SaaS starters, security layers on by default (CSP nonce, CSRF, and WAF), compile-time checked i18n, and footprint auditing."
+        ),
     },
     FaqItem {
         q_pt: "Como agendar aulas particulares ou mentoria para a ACSL?",

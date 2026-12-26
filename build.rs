@@ -29,6 +29,6 @@ fn main() {
             break;
         }
     }
-    let resolved = version.unwrap_or_else(|| "13.0.0".to_string());
+    let resolved = version.unwrap_or_else(|| "13.1.0".to_string());
     println!("cargo:rustc-env=RULLST_VERSION={resolved}");
 }
