@@ -88,7 +88,7 @@ def build_og_image() -> None:
     font_sub = load_font(28, bold=False)
     font_meta = load_font(22, bold=True)
 
-    draw.text((92, 110), "VENELOUIS.DE  ·  RULLST 13.0.0", fill=(255, 173, 114), font=font_eyebrow)
+    draw.text((92, 110), "VENELOUIS.DE  ·  RULLST 13.1", fill=(255, 173, 114), font=font_eyebrow)
     draw.text((92, 168), "Venelouis", fill=(241, 245, 251), font=font_title)
     draw.text((92, 250), "Tech Educator · Multi-Cloud", fill=(176, 245, 136), font=load_font(34, bold=True))
     draw.text((92, 315), "Criador do Rullst (Rust), professor no", fill=(169, 183, 205), font=font_sub)

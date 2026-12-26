@@ -178,8 +178,8 @@
       "role_en": "Creator & Main Developer",
       "period_pt": "Mai 2026 – Presente",
       "period_en": "May 2026 – Present",
-      "summary_pt": "Criador do framework web full-stack open-source em Rust (v13.0.0) sobre Axum e SQLx, com segurança padrão, i18n verificado em compilação e apps em produção (rullst.win, vene.win, academy.rullst.win).",
-      "summary_en": "Creator of the open-source full-stack Rust web framework (v13.0.0) on Axum and SQLx, featuring default security layers, compile-time checked i18n, and production apps.",
+      "summary_pt": "Criador do framework web full-stack open-source em Rust (v13.1) sobre Axum e SQLx, com segurança padrão, i18n verificado em compilação e apps em produção (rullst.win, vene.win, academy.rullst.win).",
+      "summary_en": "Creator of the open-source full-stack Rust web framework (v13.1) on Axum and SQLx, featuring default security layers, compile-time checked i18n, and production apps.",
       "featured": true
     },
     {
