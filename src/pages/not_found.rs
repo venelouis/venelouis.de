@@ -26,7 +26,7 @@ pub fn page(cx: &RenderContext) -> Markup {
                 <p>
                     "Esta rota não existe no venelouis.de. Use os links abaixo para voltar à página inicial em português ou inglês, ou abrir o arquivo completo de credenciais."
                 </p>
-                <div class="hero-actions" style="justify-content:center">
+                <div class="hero-actions centered">
                     <a class="btn btn-primary" href="/">"Início (PT-BR)"</a>
                     <a class="btn" href="/en/">"Home (EN)"</a>
                     <a class="btn" href="/credenciais/">"Credenciais"</a>

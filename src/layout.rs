@@ -503,6 +503,59 @@ fn footer(cx: &RenderContext, lang: Lang) -> Markup {
     }
 }
 
+/// Full-screen terminal opening, hidden unless `theme-init.js` adds `intro-on` to the root.
+fn intro(cx: &RenderContext, lang: Lang) -> Markup {
+    let pt = lang.is_pt();
+    let badge_count = cx.data.credly.total_count;
+    let (command, lines, granted, role, skip) = if pt {
+        (
+            "ssh visitante@venelouis.de",
+            [
+                format!("Rullst {RULLST_VERSION}, compilado em Rust"),
+                "ICO 2025: 1º e 3º lugares globais".to_owned(),
+                format!("{badge_count} badges verificados no Credly"),
+                "0 cookies, 0 rastreadores".to_owned(),
+            ],
+            "acesso liberado",
+            "professor, engenheiro multi-cloud, criador do Rullst",
+            "Pular abertura",
+        )
+    } else {
+        (
+            "ssh guest@venelouis.de",
+            [
+                format!("Rullst {RULLST_VERSION}, compiled in Rust"),
+                "ICO 2025: 1st and 3rd place worldwide".to_owned(),
+                format!("{badge_count} badges verified on Credly"),
+                "0 cookies, 0 trackers".to_owned(),
+            ],
+            "access granted",
+            "teacher, multi-cloud engineer, creator of Rullst",
+            "Skip intro",
+        )
+    };
+
+    html! {
+        <div class="intro" data-intro="true" aria-hidden="true">
+            <canvas></canvas>
+            <div class="intro-stage">
+                <div class="intro-log">
+                    <p><span class="intro-prompt">"$ "</span><span data-intro-command={command}></span><span class="caret"></span></p>
+                    @for line in &lines {
+                        <p data-intro-line="true"><span class="intro-ok">"[ok] "</span>{line}</p>
+                    }
+                    <p class="intro-granted" data-intro-line="true">{granted}</p>
+                </div>
+                <div class="intro-id">
+                    <p class="intro-name"><span data-intro-name="venelouis"></span><span class="brand-period">"."</span></p>
+                    <p class="intro-role">{role}</p>
+                </div>
+            </div>
+            <span class="intro-skip">{skip}</span>
+        </div>
+    }
+}
+
 pub fn document(cx: &RenderContext, meta: &PageMeta, body: Markup) -> Markup {
     let skip_text = if meta.lang.is_pt() {
         "Pular para o conteúdo"
@@ -560,11 +613,16 @@ pub fn document(cx: &RenderContext, meta: &PageMeta, body: Markup) -> Markup {
                 <link rel="icon" type="image/png" href="/assets/favicon.png" />
                 <link rel="stylesheet" href={cx.assets.css.as_str()} />
                 <script src={cx.assets.js.as_str()} defer></script>
+                @if meta.active == ActivePage::Home {
+                    <script src={cx.assets.intro.as_str()} defer></script>
+                }
                 {json_ld(meta, cx.data)}
             </head>
             <body>
                 <a class="skip-link" href="#main">{skip_text}</a>
-                <div class="ambient-scene" aria-hidden="true"><span></span><span></span></div>
+                @if meta.active == ActivePage::Home {
+                    {intro(cx, meta.lang)}
+                }
                 {header(meta)}
                 <main id="main">
                     {body}

@@ -4,6 +4,7 @@ use sha2::{Digest, Sha256};
 
 const CSS: &[u8] = include_bytes!("../site-assets/site.css");
 const JS: &[u8] = include_bytes!("../site-assets/site.js");
+const INTRO: &[u8] = include_bytes!("../site-assets/intro.js");
 const THEME_INIT: &[u8] = include_bytes!("../site-assets/theme-init.js");
 const FAVICON_SVG: &[u8] = include_bytes!("../site-assets/favicon.svg");
 const FAVICON_PNG: &[u8] = include_bytes!("../site-assets/favicon.png");
@@ -16,9 +17,10 @@ const FLAG_BR: &[u8] = include_bytes!("../site-assets/flags/br.svg");
 const FLAG_US: &[u8] = include_bytes!("../site-assets/flags/us.svg");
 
 /// Published path of each embedded static asset and its raw bytes.
-pub const FILES: [(&str, &[u8]); 12] = [
+pub const FILES: [(&str, &[u8]); 13] = [
     ("assets/site.css", CSS),
     ("assets/site.js", JS),
+    ("assets/intro.js", INTRO),
     ("assets/theme-init.js", THEME_INIT),
     ("assets/favicon.svg", FAVICON_SVG),
     ("assets/favicon.png", FAVICON_PNG),
@@ -35,6 +37,7 @@ pub const FILES: [(&str, &[u8]); 12] = [
 pub struct Assets {
     pub css: String,
     pub js: String,
+    pub intro: String,
     pub theme_init: String,
     pub portrait_webp: String,
     pub portrait_png: String,
@@ -56,6 +59,7 @@ impl Assets {
         Self {
             css: format!("/assets/site.css?v={}", version(CSS)),
             js: format!("/assets/site.js?v={}", version(JS)),
+            intro: format!("/assets/intro.js?v={}", version(INTRO)),
             theme_init: format!("/assets/theme-init.js?v={}", version(THEME_INIT)),
             portrait_webp: format!("/assets/vene-320.webp?v={}", version(PORTRAIT_WEBP)),
             portrait_png: format!("/assets/vene-320.png?v={}", version(PORTRAIT_PNG)),
@@ -76,6 +80,7 @@ impl Assets {
         match path {
             "assets/site.css" => Some(&self.css),
             "assets/site.js" => Some(&self.js),
+            "assets/intro.js" => Some(&self.intro),
             "assets/theme-init.js" => Some(&self.theme_init),
             "assets/vene-320.webp" => Some(&self.portrait_webp),
             "assets/vene-320.png" => Some(&self.portrait_png),

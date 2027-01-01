@@ -7,6 +7,7 @@ Hub pessoal de autoridade de **Venelouis** (Educador de Tecnologia, Engenheiro M
 - **Gerador estático em Rullst 13 (`rullst::html!`)**: páginas PT-BR (`/`, `/credenciais/`) e EN (`/en/`, `/en/credentials/`), `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` e `llms-full.txt`.
 - **Zero dependências externas em runtime**: Content-Security-Policy estrita, zero fontes/scripts/rastreadores de terceiros, assets com cache-busting SHA-256.
 - **Tema claro e escuro**: segue `prefers-color-scheme` com alternância manual sem flash (`site-assets/theme-init.js` + `light-dark()`).
+- **Abertura animada**: terminal + chuva de caracteres na página inicial (`site-assets/intro.js`), uma vez por sessão, pulável com clique, tecla ou rolagem, e desligada com `prefers-reduced-motion`.
 - **Credenciais verificadas**: catálogo completo dos 58 badges públicos do **Credly** (`data/credly_badges.json`) + formações, experiências e honras do **LinkedIn** (`data/linkedin.json`).
 
 ## Comandos locais

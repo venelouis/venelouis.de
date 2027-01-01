@@ -33,10 +33,10 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
             "Tecnologia que ",
             "ensina",
             ", constrói e permanece.",
-            "Olá, eu sou o professor Venelouis (Tio Vené): facilitador, instrutor, educador, mentor e advisor. Fui o facilitador com o maior número de conquistas de alunos no programa Google Cloud Arcade Brasil em 2024, mentor das equipes brasileiras que conquistaram o 1º e o 3º lugar globais na ICO (International Computing Olympiad) 2025 e, desde 2025, advisor e organizador da ACSL (American Computer Science League) Brasil, em que estudantes tiveram ótimas conquistas nacionais e internacionais. Também atuo como professor particular para competições e olimpíadas, como a IJAIO (International Junior Artificial Intelligence Olympiad) de Singapura, da qual participo desde 2026 e na qual meus alunos conquistaram medalhas e menção honrosa. Além disso, sou criador e mantenedor do Rullst, um framework web full-stack desenvolvido na linguagem de programação Rust.",
+            "Sou o professor Venelouis, o Tio Vené. Preparo estudantes para olimpíadas internacionais de computação e IA, ensino nuvem e programação, e criei o Rullst, um framework web full-stack em Rust.",
             "Explorar ecossistema",
             format!("{badge_count} badges Credly"),
-            "Aulas particulares (vene.win) ↗",
+            "Aulas particulares ↗",
             "https://vene.win/",
             "Educador Tech · Multi-Cloud · Criador do Rullst",
             "Olimpíadas Internacionais",
@@ -52,10 +52,10 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
             "Technology that ",
             "teaches",
             ", builds, and endures.",
-            "Hello, I am Professor Venelouis (Tio Vené): facilitator, instructor, educator, mentor, and advisor. I was the facilitator with the highest number of student achievements in the 2024 Google Cloud Arcade Brazil program, mentor of the Brazilian teams that won 1st and 3rd place worldwide at the 2025 ICO (International Computing Olympiad) and, since 2025, advisor and organizer of ACSL (American Computer Science League) Brazil, where students have earned excellent national and international results. I also coach students privately for competitions and olympiads, such as Singapore's IJAIO (International Junior Artificial Intelligence Olympiad), which I have taken part in since 2026 and where my students won medals and an honorable mention. I am also the creator and maintainer of Rullst, a full-stack web framework built in the Rust programming language.",
+            "I'm Professor Venelouis, also known as Tio Vené. I coach students for international computing and AI olympiads, teach cloud and programming, and created Rullst, a full-stack web framework in Rust.",
             "Explore ecosystem",
             format!("{badge_count} Credly badges"),
-            "Private lessons (vene.win) ↗",
+            "Private lessons ↗",
             "https://vene.win/en",
             "Tech Educator · Multi-Cloud · Creator of Rullst",
             "International Olympiads",
@@ -69,11 +69,11 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
 
     html! {
         <section class="hero">
+            <canvas class="hero-rain" data-hero-rain="true" aria-hidden="true"></canvas>
             <div class="shell">
                 <div class="hero-grid">
                     <div class="hero-copy">
                         <p class="eyebrow">
-                            <span class="short-line" aria-hidden="true"></span>
                             {eyebrow}
                         </p>
                         <h1>{h1_lead}<span>{h1_accent}</span>{h1_tail}</h1>
@@ -94,40 +94,48 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
                         </div>
                     </div>
 
-                    <aside class="hero-card" aria-label={if pt { "Resumo de perfil" } else { "Profile summary" }}>
-                        <div class="portrait-wrap">
-                            <picture>
-                                <source srcset={cx.assets.portrait_webp.as_str()} type="image/webp" />
-                                <img
-                                    src={cx.assets.portrait_png.as_str()}
-                                    alt="Venelouis"
-                                    width="112"
-                                    height="112"
-                                    fetchpriority="high"
-                                    decoding="async"
-                                />
-                            </picture>
-                            <div class="portrait-id">
-                                <strong>"Venelouis T. S. Palhano"</strong>
-                                <span>{role_line}</span>
-                                <span class="mono-handle">"@venelouis"</span>
-                            </div>
+                    <aside class="term-card" aria-label={if pt { "Resumo de perfil" } else { "Profile summary" }}>
+                        <div class="term-bar">
+                            <span>"venelouis.de"</span>
+                            <button type="button" class="term-replay" data-intro-replay="true">{if pt { "Rever abertura" } else { "Replay intro" }}</button>
                         </div>
-
-                        <dl class="meta-facts">
-                            <div>
-                                <dt>{fact_olympiad_label}</dt>
-                                <dd>{fact_olympiad_val}</dd>
+                        <div class="term-body">
+                            <p class="term-cmd" aria-hidden="true">"whoami"</p>
+                            <div class="portrait-wrap">
+                                <picture>
+                                    <source srcset={cx.assets.portrait_webp.as_str()} type="image/webp" />
+                                    <img
+                                        src={cx.assets.portrait_png.as_str()}
+                                        alt="Venelouis"
+                                        width="132"
+                                        height="132"
+                                        fetchpriority="high"
+                                        decoding="async"
+                                    />
+                                </picture>
+                                <div class="portrait-id">
+                                    <strong>"Venelouis T. S. Palhano"</strong>
+                                    <span>{role_line}</span>
+                                    <span class="mono-handle">"@venelouis"</span>
+                                </div>
                             </div>
-                            <div>
-                                <dt>{fact_cloud_label}</dt>
-                                <dd>{fact_cloud_val}</dd>
-                            </div>
-                            <div>
-                                <dt>{fact_lang_label}</dt>
-                                <dd>{fact_lang_val}</dd>
-                            </div>
-                        </dl>
+                            <p class="term-cmd" aria-hidden="true">{if pt { "cat conquistas.txt" } else { "cat highlights.txt" }}</p>
+                            <dl class="meta-facts">
+                                <div>
+                                    <dt>{fact_olympiad_label}</dt>
+                                    <dd>{fact_olympiad_val}</dd>
+                                </div>
+                                <div>
+                                    <dt>{fact_cloud_label}</dt>
+                                    <dd>{fact_cloud_val}</dd>
+                                </div>
+                                <div>
+                                    <dt>{fact_lang_label}</dt>
+                                    <dd>{fact_lang_val}</dd>
+                                </div>
+                            </dl>
+                            <p class="term-cmd" aria-hidden="true"><span class="caret"></span></p>
+                        </div>
                     </aside>
                 </div>
 
@@ -179,6 +187,9 @@ fn about(lang: Lang) -> Markup {
                             <blockquote class="epigraph">
                                 "O ouro pode brilhar, mas o conhecimento ilumina. O ouro é o tesouro, mas a sabedoria é a chave para ele."
                             </blockquote>
+                            <p>
+                                "Olá, eu sou o professor Venelouis (Tio Vené): facilitador, instrutor, educador, mentor e advisor. Fui o facilitador com o maior número de conquistas de alunos no programa Google Cloud Arcade Brasil em 2024, mentor das equipes brasileiras que conquistaram o 1º e o 3º lugar globais na ICO (International Computing Olympiad) 2025 e, desde 2025, advisor e organizador da ACSL (American Computer Science League) Brasil, em que estudantes tiveram ótimas conquistas nacionais e internacionais. Também atuo como professor particular para competições e olimpíadas, como a IJAIO (International Junior Artificial Intelligence Olympiad) de Singapura, da qual participo desde 2026 e na qual meus alunos conquistaram medalhas e menção honrosa. Além disso, sou criador e mantenedor do Rullst, um framework web full-stack desenvolvido na linguagem de programação Rust."
+                            </p>
                             <p>
                                 "Minha atuação une sala de aula, engenharia de software e preparação de alto rendimento. No "
                                 <strong>"Clube Amplexo Educação"</strong>
@@ -246,6 +257,9 @@ fn about(lang: Lang) -> Markup {
                             <blockquote class="epigraph">
                                 "Gold may glitter, but knowledge enlightens. Gold is the treasure, but wisdom is the key to it."
                             </blockquote>
+                            <p>
+                                "Hello, I am Professor Venelouis (Tio Vené): facilitator, instructor, educator, mentor, and advisor. I was the facilitator with the highest number of student achievements in the 2024 Google Cloud Arcade Brazil program, mentor of the Brazilian teams that won 1st and 3rd place worldwide at the 2025 ICO (International Computing Olympiad) and, since 2025, advisor and organizer of ACSL (American Computer Science League) Brazil, where students have earned excellent national and international results. I also coach students privately for competitions and olympiads, such as Singapore's IJAIO (International Junior Artificial Intelligence Olympiad), which I have taken part in since 2026 and where my students won medals and an honorable mention. I am also the creator and maintainer of Rullst, a full-stack web framework built in the Rust programming language."
+                            </p>
                             <p>
                                 "My work brings together classroom teaching, systems engineering, and competitive mentorship. At "
                                 <strong>"Clube Amplexo Educação"</strong>
@@ -323,7 +337,7 @@ fn ecosystem(lang: Lang) -> Markup {
                                 <span class="tag">{*tag}</span>
                             }
                         </div>
-                        <p style="margin-top:0.9rem;margin-bottom:0">
+                        <p class="card-cta">
                             <a class="card-link" href={href} target="_blank" rel="noopener noreferrer">
                                 <span>{cta}</span>
                                 <span aria-hidden="true">"↗"</span>
@@ -406,7 +420,7 @@ fn credentials_preview(cx: &RenderContext, lang: Lang) -> Markup {
                             <span>{&badge.issuer}</span>
                             <span class="badge-cat">{&badge.category}</span>
                         </div>
-                        <h3 style="margin-top:0.55rem">{&badge.name}</h3>
+                        <h3 class="badge-title">{&badge.name}</h3>
                         <p class="badge-date">{&badge.issued_at}</p>
                     </div>
                     <a class="badge-verify" href={badge.url.as_str()} target="_blank" rel="noopener noreferrer">{verify_label}</a>
@@ -510,7 +524,7 @@ fn journey(cx: &RenderContext, lang: Lang) -> Markup {
                 @if !cx.data.linkedin.volunteering.is_empty() {
                     <div class="sub-block">
                         <p class="kicker">{if pt { "Voluntariado & Comunidade" } else { "Volunteering & Community" }}</p>
-                        <div class="honors-grid">
+                        <div class="honors-grid trio-grid">
                             @for vol in &cx.data.linkedin.volunteering {
                                 <article class="honor-card">
                                     <strong>{format!("{} — {}", vol.role, vol.org)}</strong>
@@ -527,7 +541,7 @@ fn journey(cx: &RenderContext, lang: Lang) -> Markup {
                 @if !cx.data.linkedin.recommendations.is_empty() {
                     <div class="sub-block">
                         <p class="kicker">{if pt { "Recomendações no LinkedIn" } else { "LinkedIn Recommendations" }}</p>
-                        <div class="honors-grid">
+                        <div class="honors-grid rec-grid">
                             @for rec in &cx.data.linkedin.recommendations {
                                 <blockquote class="honor-card rec-card">
                                     <p class="rec-text">{format!("“{}”", rec.text)}</p>
@@ -571,9 +585,9 @@ fn contact(lang: Lang) -> Markup {
                 <div class="contact-grid">
                     <div class="panel">
                         <p class="kicker">{kicker}</p>
-                        <h2 id="contato-heading" style="font-size:clamp(1.5rem,2.6vw,2.15rem);margin-bottom:0.85rem">{title}</h2>
+                        <h2 id="contato-heading" class="contact-title">{title}</h2>
                         <p>{body}</p>
-                        <div class="hero-actions" style="margin-bottom:0">
+                        <div class="hero-actions flush">
                             <a class="btn btn-primary" href="https://wa.me/5585986794831" target="_blank" rel="noopener noreferrer">{wa_cta}</a>
                             <a class="btn" href="mailto:venelouistyago@gmail.com">"venelouistyago@gmail.com"</a>
                             <a class="btn" href={if pt { "https://vene.win/" } else { "https://vene.win/en" }} target="_blank" rel="noopener noreferrer">{lessons_cta}</a>
