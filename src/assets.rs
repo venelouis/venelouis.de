@@ -4,10 +4,16 @@ use sha2::{Digest, Sha256};
 
 const CSS: &[u8] = include_bytes!("../site-assets/site.css");
 const JS: &[u8] = include_bytes!("../site-assets/site.js");
-const INTRO: &[u8] = include_bytes!("../site-assets/intro.js");
+const RETRO: &[u8] = include_bytes!("../site-assets/retro.js");
 const THEME_INIT: &[u8] = include_bytes!("../site-assets/theme-init.js");
-const FAVICON_SVG: &[u8] = include_bytes!("../site-assets/favicon.svg");
 const FAVICON_PNG: &[u8] = include_bytes!("../site-assets/favicon.png");
+const TOUCH_ICON: &[u8] = include_bytes!("../site-assets/touch-icon.png");
+const AVATAR: &[u8] = include_bytes!("../site-assets/avatar.webp");
+const FONT_PIXEL: &[u8] = include_bytes!("../site-assets/fonts/pixelify-700.woff2");
+const FONT_TERM: &[u8] = include_bytes!("../site-assets/fonts/vt323.woff2");
+const FONT_BODY: &[u8] = include_bytes!("../site-assets/fonts/plex-400.woff2");
+const FONT_BODY_BOLD: &[u8] = include_bytes!("../site-assets/fonts/plex-600.woff2");
+const FONT_LICENSE: &[u8] = include_bytes!("../site-assets/fonts/OFL.txt");
 const PORTRAIT_WEBP: &[u8] = include_bytes!("../site-assets/vene-320.webp");
 const PORTRAIT_PNG: &[u8] = include_bytes!("../site-assets/vene-320.png");
 const RULLST_WEBP: &[u8] = include_bytes!("../site-assets/rullst-logo.webp");
@@ -17,13 +23,19 @@ const FLAG_BR: &[u8] = include_bytes!("../site-assets/flags/br.svg");
 const FLAG_US: &[u8] = include_bytes!("../site-assets/flags/us.svg");
 
 /// Published path of each embedded static asset and its raw bytes.
-pub const FILES: [(&str, &[u8]); 13] = [
+pub const FILES: [(&str, &[u8]); 19] = [
     ("assets/site.css", CSS),
     ("assets/site.js", JS),
-    ("assets/intro.js", INTRO),
+    ("assets/retro.js", RETRO),
     ("assets/theme-init.js", THEME_INIT),
-    ("assets/favicon.svg", FAVICON_SVG),
     ("assets/favicon.png", FAVICON_PNG),
+    ("assets/touch-icon.png", TOUCH_ICON),
+    ("assets/avatar.webp", AVATAR),
+    ("assets/fonts/pixelify-700.woff2", FONT_PIXEL),
+    ("assets/fonts/vt323.woff2", FONT_TERM),
+    ("assets/fonts/plex-400.woff2", FONT_BODY),
+    ("assets/fonts/plex-600.woff2", FONT_BODY_BOLD),
+    ("assets/fonts/OFL.txt", FONT_LICENSE),
     ("assets/vene-320.webp", PORTRAIT_WEBP),
     ("assets/vene-320.png", PORTRAIT_PNG),
     ("assets/rullst-logo.webp", RULLST_WEBP),
@@ -37,8 +49,11 @@ pub const FILES: [(&str, &[u8]); 13] = [
 pub struct Assets {
     pub css: String,
     pub js: String,
-    pub intro: String,
+    pub retro: String,
     pub theme_init: String,
+    pub favicon: String,
+    pub touch_icon: String,
+    pub avatar: String,
     pub portrait_webp: String,
     pub portrait_png: String,
     pub rullst_webp: String,
@@ -59,8 +74,11 @@ impl Assets {
         Self {
             css: format!("/assets/site.css?v={}", version(CSS)),
             js: format!("/assets/site.js?v={}", version(JS)),
-            intro: format!("/assets/intro.js?v={}", version(INTRO)),
+            retro: format!("/assets/retro.js?v={}", version(RETRO)),
             theme_init: format!("/assets/theme-init.js?v={}", version(THEME_INIT)),
+            favicon: format!("/assets/favicon.png?v={}", version(FAVICON_PNG)),
+            touch_icon: format!("/assets/touch-icon.png?v={}", version(TOUCH_ICON)),
+            avatar: format!("/assets/avatar.webp?v={}", version(AVATAR)),
             portrait_webp: format!("/assets/vene-320.webp?v={}", version(PORTRAIT_WEBP)),
             portrait_png: format!("/assets/vene-320.png?v={}", version(PORTRAIT_PNG)),
             rullst_webp: format!("/assets/rullst-logo.webp?v={}", version(RULLST_WEBP)),
@@ -80,8 +98,11 @@ impl Assets {
         match path {
             "assets/site.css" => Some(&self.css),
             "assets/site.js" => Some(&self.js),
-            "assets/intro.js" => Some(&self.intro),
+            "assets/retro.js" => Some(&self.retro),
             "assets/theme-init.js" => Some(&self.theme_init),
+            "assets/favicon.png" => Some(&self.favicon),
+            "assets/touch-icon.png" => Some(&self.touch_icon),
+            "assets/avatar.webp" => Some(&self.avatar),
             "assets/vene-320.webp" => Some(&self.portrait_webp),
             "assets/vene-320.png" => Some(&self.portrait_png),
             "assets/rullst-logo.webp" => Some(&self.rullst_webp),

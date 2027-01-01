@@ -40,7 +40,14 @@ def build_portraits() -> None:
     p320_quant = p320_rgb.quantize(colors=192, method=Image.Quantize.MEDIANCUT)
     p320_quant.save(OUT_DIR / "vene-320.png", format="PNG", optimize=True)
 
-    fav = cropped.resize((64, 64), Image.Resampling.LANCZOS)
+    # Tight face crop: header logo, favicon and home-screen icon
+    face = im.crop((232, 42, 702, 512)).convert("RGB")
+    face.resize((128, 128), Image.Resampling.LANCZOS).save(OUT_DIR / "avatar.webp", format="WEBP", quality=84, method=6)
+    face.resize((180, 180), Image.Resampling.LANCZOS).save(OUT_DIR / "touch-icon.png", format="PNG", optimize=True)
+    fav = face.resize((64, 64), Image.Resampling.LANCZOS).convert("RGBA")
+    mask = Image.new("L", (256, 256), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, 255, 255], radius=48, fill=255)
+    fav.putalpha(mask.resize((64, 64), Image.Resampling.LANCZOS))
     fav.save(OUT_DIR / "favicon.png", format="PNG", optimize=True)
 
     if SRC_RULLST.exists():

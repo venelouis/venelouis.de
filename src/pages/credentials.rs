@@ -199,7 +199,6 @@ pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
         <section class="hero">
             <div class="shell">
                 <p class="kicker">
-                    <span class="short-line" aria-hidden="true"></span>
                     {if pt { "Arquivo Público de Credenciais" } else { "Public Credentials Archive" }}
                 </p>
                 <h1 class="creds-hero-title">

@@ -76,7 +76,7 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
                         <p class="eyebrow">
                             {eyebrow}
                         </p>
-                        <h1>{h1_lead}<span>{h1_accent}</span>{h1_tail}</h1>
+                        <h1>{h1_lead}<span class="glitch" data-text={h1_accent}>{h1_accent}</span>{h1_tail}</h1>
                         <p class="hero-lede">{lede}</p>
 
                         <div class="hero-actions">
@@ -85,41 +85,37 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
                             <a class="btn" href={lessons_href} target="_blank" rel="noopener noreferrer">{cta_lessons}</a>
                         </div>
 
-                        <div class="pill-row">
-                            <span class="pill">"Rust & Rullst 13"</span>
-                            <span class="pill">"AWS & Google Cloud"</span>
-                            <span class="pill">"ICO & ACSL"</span>
-                            <span class="pill">"Cybersecurity"</span>
-                            <span class="pill">"AI & Quantum"</span>
-                        </div>
                     </div>
 
-                    <aside class="term-card" aria-label={if pt { "Resumo de perfil" } else { "Profile summary" }}>
-                        <div class="term-bar">
+                    <aside class="term-card win" aria-label={if pt { "Resumo de perfil" } else { "Profile summary" }}>
+                        <div class="win-bar">
                             <span>"venelouis.de"</span>
-                            <button type="button" class="term-replay" data-intro-replay="true">{if pt { "Rever abertura" } else { "Replay intro" }}</button>
+                            <button type="button" class="term-replay" data-intro-replay="true">{if pt { "Reiniciar" } else { "Reboot" }}</button>
                         </div>
                         <div class="term-body">
                             <p class="term-cmd" aria-hidden="true">"whoami"</p>
                             <div class="portrait-wrap">
-                                <picture>
-                                    <source srcset={cx.assets.portrait_webp.as_str()} type="image/webp" />
-                                    <img
-                                        src={cx.assets.portrait_png.as_str()}
-                                        alt="Venelouis"
-                                        width="132"
-                                        height="132"
-                                        fetchpriority="high"
-                                        decoding="async"
-                                    />
-                                </picture>
+                                <div class="portrait" data-portrait-frame="true">
+                                    <picture>
+                                        <source srcset={cx.assets.portrait_webp.as_str()} type="image/webp" />
+                                        <img
+                                            src={cx.assets.portrait_png.as_str()}
+                                            alt="Venelouis"
+                                            width="150"
+                                            height="150"
+                                            fetchpriority="high"
+                                            decoding="async"
+                                            data-portrait="true"
+                                        />
+                                    </picture>
+                                    <canvas data-portrait-fx="true" width="320" height="320" aria-hidden="true"></canvas>
+                                </div>
                                 <div class="portrait-id">
                                     <strong>"Venelouis T. S. Palhano"</strong>
                                     <span>{role_line}</span>
                                     <span class="mono-handle">"@venelouis"</span>
                                 </div>
                             </div>
-                            <p class="term-cmd" aria-hidden="true">{if pt { "cat conquistas.txt" } else { "cat highlights.txt" }}</p>
                             <dl class="meta-facts">
                                 <div>
                                     <dt>{fact_olympiad_label}</dt>
@@ -134,38 +130,291 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
                                     <dd>{fact_lang_val}</dd>
                                 </div>
                             </dl>
-                            <p class="term-cmd" aria-hidden="true"><span class="caret"></span></p>
+                            {terminal_prompt(lang)}
                         </div>
                     </aside>
                 </div>
+            </div>
+        </section>
+    }
+}
 
-                <div class="proof-grid" aria-label={if pt { "Indicadores principais" } else { "Key highlights" }}>
-                    <article class="proof-card">
-                        <span class="proof-index">"ICO · IJAIO · ACSL"</span>
-                        <p class="proof-value">{if pt { "Medalhas & Top 3 Global" } else { "Medals & Top 3 Global" }}</p>
-                        <p class="proof-desc">{if pt { "ICO 2025 (1º & 3º globais), IJAIO 2026 Singapura (medalhas e menção honrosa) e ACSL Brasil desde 2025." } else { "ICO 2025 (1st & 3rd global), Singapore IJAIO 2026 (medals & honorable mention), and ACSL Brazil since 2025." }}</p>
-                    </article>
+/// Small command prompt under the profile. `retro.js` reads the localized commands from the
+/// hidden list: `data-cmd` holds the accepted words, `data-do` an optional action.
+fn terminal_prompt(lang: Lang) -> Markup {
+    let pt = lang.is_pt();
+    let commands: [(&str, &str, &str); 10] = if pt {
+        [
+            (
+                "ajuda help ?",
+                "",
+                "Comandos: sobre, projetos, recordes, credenciais, aulas, contato, tema, reiniciar, limpar",
+            ),
+            ("sobre about", "#sobre", "Abrindo LEIAME.TXT"),
+            (
+                "projetos ecossistema projects",
+                "#ecossistema",
+                "Abrindo 6 projetos",
+            ),
+            ("recordes placar scores", "#recordes", "Carregando placar"),
+            ("credenciais badges", "#credenciais", "Inserindo disquetes"),
+            (
+                "aulas aula",
+                "",
+                "Aulas particulares de programação, jogos, IA e olimpíadas: vene.win",
+            ),
+            ("contato whatsapp email", "#contato", "Discando"),
+            ("tema cor theme", "theme", "Trocando o monitor"),
+            ("reiniciar reboot matrix intro", "reboot", "Reiniciando"),
+            ("limpar clear cls", "clear", ""),
+        ]
+    } else {
+        [
+            (
+                "help ajuda ?",
+                "",
+                "Commands: about, projects, scores, credentials, lessons, contact, theme, reboot, clear",
+            ),
+            ("about sobre", "#sobre", "Opening README.TXT"),
+            (
+                "projects ecosystem projetos",
+                "#ecossistema",
+                "Opening 6 projects",
+            ),
+            (
+                "scores highscores recordes",
+                "#recordes",
+                "Loading scoreboard",
+            ),
+            (
+                "credentials badges",
+                "#credenciais",
+                "Inserting floppy disks",
+            ),
+            (
+                "lessons lesson",
+                "",
+                "Private lessons in coding, games, AI and olympiads: vene.win/en",
+            ),
+            ("contact whatsapp email", "#contato", "Dialing"),
+            ("theme color tema", "theme", "Swapping the monitor"),
+            ("reboot restart matrix intro", "reboot", "Rebooting"),
+            ("clear cls limpar", "clear", ""),
+        ]
+    };
+    let (label, unknown, chips) = if pt {
+        (
+            "Digite um comando",
+            "{cmd}: comando não encontrado. Digite ajuda.",
+            ["ajuda", "projetos", "recordes", "tema"],
+        )
+    } else {
+        (
+            "Type a command",
+            "{cmd}: command not found. Type help.",
+            ["help", "projects", "scores", "theme"],
+        )
+    };
 
-                    <article class="proof-card">
-                        <span class="proof-index">"RULLST 13"</span>
-                        <p class="proof-value">"Rust Web Suite"</p>
-                        <p class="proof-desc">{if pt { "Criador do framework full-stack em produção no rullst.win, vene.win e capoeira.vene.win." } else { "Creator of the full-stack Rust framework powering rullst.win, vene.win, and capoeira.vene.win." }}</p>
-                    </article>
+    html! {
+        <div class="term-shell">
+            <div class="term-log" data-term-log="true" role="log"></div>
+            <form class="term-cmd" data-term-form="true" data-unknown={unknown}>
+                <input
+                    id="term-input"
+                    type="text"
+                    aria-label={label}
+                    placeholder={label}
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    maxlength="40"
+                />
+            </form>
+            <div class="term-chips">
+                @for chip in chips {
+                    <button type="button" data-term-run={chip}>{chip}</button>
+                }
+            </div>
+            <div hidden="hidden" data-term-commands="true">
+                @for (words, action, output) in commands {
+                    <span data-cmd={words} data-do={action}>{output}</span>
+                }
+            </div>
+        </div>
+    }
+}
 
-                    <article class="proof-card">
-                        <span class="proof-index">{if pt { "CREDLY VERIFICADO" } else { "CREDLY VERIFIED" }}</span>
-                        <p class="proof-value">{format!("{badge_count} Badges")}</p>
-                        <p class="proof-desc">{if pt { "Google Cloud, AWS, Cisco, Coursera, IBM, OPSWAT e Linux Foundation Quantum." } else { "Google Cloud, AWS, Cisco, Coursera, IBM, OPSWAT, and Linux Foundation Quantum." }}</p>
-                    </article>
+/// Scrolling LED band between the hero and the scoreboard.
+fn ticker(lang: Lang) -> Markup {
+    let items = if lang.is_pt() {
+        [
+            "Rust e Rullst 13",
+            "AWS e Google Cloud",
+            "ICO, IJAIO e ACSL Brasil",
+            "Cibersegurança",
+            "IA e computação quântica",
+            "Aulas dos 4 aos 99 anos",
+            "7 idiomas antigos",
+            "Capoeira em Santo André",
+        ]
+    } else {
+        [
+            "Rust and Rullst 13",
+            "AWS and Google Cloud",
+            "ICO, IJAIO and ACSL Brazil",
+            "Cybersecurity",
+            "AI and quantum computing",
+            "Lessons from age 4 to 99",
+            "7 ancient languages",
+            "Capoeira in Santo André",
+        ]
+    };
+    html! {
+        <div class="ticker">
+            <div class="ticker-track">
+                <ul>
+                    @for item in items {
+                        <li>{item}</li>
+                    }
+                </ul>
+                <ul aria-hidden="true">
+                    @for item in items {
+                        <li>{item}</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+}
 
-                    <article class="proof-card">
-                        <span class="proof-index">{if pt { "ENSINO VIVO" } else { "LIVE TEACHING" }}</span>
-                        <p class="proof-value">{if pt { "vene.win · 938 Eventos" } else { "vene.win · 938 Events" }}</p>
-                        <p class="proof-desc">{if pt { "Aulas particulares, plataforma gamificada, resultados e calendário aberto 2026–2030 de competições." } else { "Private lessons, gamified platform, verified results and an open 2026–2030 competition calendar." }}</p>
-                    </article>
+/// Arcade-style scoreboard: olympiad results plus four counters.
+fn scoreboard(cx: &RenderContext, lang: Lang) -> Markup {
+    let pt = lang.is_pt();
+    let rows = if pt {
+        [
+            (
+                "1º",
+                "ICO 2025",
+                "Equipe brasileira em 1º lugar global, como mentor",
+            ),
+            (
+                "3º",
+                "ICO 2025",
+                "Equipe brasileira em 3º lugar global, como mentor",
+            ),
+            (
+                "Nº 1",
+                "Google Cloud Arcade 2024",
+                "Facilitador com mais conquistas de alunos no Brasil",
+            ),
+            (
+                "Medalhas",
+                "IJAIO 2026, Singapura",
+                "Alunos particulares com medalhas e menção honrosa",
+            ),
+            (
+                "Advisor",
+                "ACSL Brasil",
+                "Organizador da liga no país desde 2025",
+            ),
+        ]
+    } else {
+        [
+            (
+                "1st",
+                "ICO 2025",
+                "Brazilian team in 1st place worldwide, as mentor",
+            ),
+            (
+                "3rd",
+                "ICO 2025",
+                "Brazilian team in 3rd place worldwide, as mentor",
+            ),
+            (
+                "No. 1",
+                "Google Cloud Arcade 2024",
+                "Facilitator with the most student achievements in Brazil",
+            ),
+            (
+                "Medals",
+                "IJAIO 2026, Singapore",
+                "Private students with medals and an honorable mention",
+            ),
+            (
+                "Advisor",
+                "ACSL Brazil",
+                "Organizer of the league in the country since 2025",
+            ),
+        ]
+    };
+    let counters = [
+        (
+            cx.data.credly.total_count,
+            if pt {
+                "badges verificados no Credly"
+            } else {
+                "verified Credly badges"
+            },
+        ),
+        (
+            cx.data.linkedin.linkedin_certifications.len(),
+            if pt {
+                "certificações no LinkedIn"
+            } else {
+                "LinkedIn certifications"
+            },
+        ),
+        (
+            cx.data.linkedin.education.len(),
+            if pt {
+                "formações acadêmicas"
+            } else {
+                "academic programs"
+            },
+        ),
+        (
+            938,
+            if pt {
+                "eventos no calendário 2026–2030 do vene.win"
+            } else {
+                "events in the 2026–2030 vene.win calendar"
+            },
+        ),
+    ];
+
+    html! {
+        <section class="section scores" id="recordes" aria-labelledby="scores-heading">
+            <div class="shell">
+                <div class="section-head">
+                    <h2 id="scores-heading">{if pt { "Recordes" } else { "High scores" }}</h2>
+                </div>
+                <div class="score-grid">
+                    <ol class="score-table">
+                        @for (rank, event, detail) in rows {
+                            <li data-fx="true">
+                                <span class="score-rank">{rank}</span>
+                                <strong>{event}</strong>
+                                <span class="score-detail">{detail}</span>
+                            </li>
+                        }
+                    </ol>
+                    <ul class="counters">
+                        @for (value, label) in counters {
+                            <li><strong data-count="true">{value}</strong><span>{label}</span></li>
+                        }
+                    </ul>
                 </div>
             </div>
         </section>
+    }
+}
+
+fn trophy_icon() -> Markup {
+    html! {
+        <svg class="trophy" viewBox="0 0 12 12" width="36" height="36" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="currentColor" d="M3 1h6v1h2v3h-1v1h-1v1H8v1H7v2h2v1H3v-1h2V8H4V7H3V6H2V5H1V2h2zM2 3v2h1V3zm7 0v2h1V3z" />
+        </svg>
     }
 }
 
@@ -183,7 +432,8 @@ fn about(lang: Lang) -> Markup {
                     </div>
 
                     <div class="about-grid">
-                        <article class="panel">
+                        <article class="panel win" data-fx="true">
+                            <div class="win-bar"><span>"LEIAME.TXT"</span></div>
                             <blockquote class="epigraph">
                                 "O ouro pode brilhar, mas o conhecimento ilumina. O ouro é o tesouro, mas a sabedoria é a chave para ele."
                             </blockquote>
@@ -208,7 +458,7 @@ fn about(lang: Lang) -> Markup {
                             </p>
                         </article>
 
-                        <aside class="panel">
+                        <aside class="modules">
                             <p class="kicker">"Áreas de atuação"</p>
                             <div class="focus-grid">
                                 <div class="focus-item">
@@ -253,7 +503,8 @@ fn about(lang: Lang) -> Markup {
                     </div>
 
                     <div class="about-grid">
-                        <article class="panel">
+                        <article class="panel win" data-fx="true">
+                            <div class="win-bar"><span>"README.TXT"</span></div>
                             <blockquote class="epigraph">
                                 "Gold may glitter, but knowledge enlightens. Gold is the treasure, but wisdom is the key to it."
                             </blockquote>
@@ -278,7 +529,7 @@ fn about(lang: Lang) -> Markup {
                             </p>
                         </article>
 
-                        <aside class="panel">
+                        <aside class="modules">
                             <p class="kicker">"Core Domains"</p>
                             <div class="focus-grid">
                                 <div class="focus-item">
@@ -325,9 +576,9 @@ fn ecosystem(lang: Lang) -> Markup {
             let tags = if pt { p.tags_pt } else { p.tags_en };
             let cta = if pt { p.cta_pt } else { p.cta_en };
             html! {
-                <article class="project-card">
-                    <div>
-                        <span class="project-domain">{p.domain}</span>
+                <article class="project-card win" data-fx="true">
+                    <div class="win-bar"><span>{p.domain}</span></div>
+                    <div class="project-copy">
                         <h3>{title}</h3>
                         <p>{body}</p>
                     </div>
@@ -399,10 +650,15 @@ fn credentials_preview(cx: &RenderContext, lang: Lang) -> Markup {
         .iter()
         .map(|item| {
             html! {
-                <span class="issuer-pill">
+                <li>
                     <span>{&item.issuer}</span>
+                    <span class="seg-bar" aria-hidden="true">
+                        @for _ in 0..item.count {
+                            <i></i>
+                        }
+                    </span>
                     <strong>{item.count}</strong>
-                </span>
+                </li>
             }
         })
         .collect();
@@ -414,7 +670,7 @@ fn credentials_preview(cx: &RenderContext, lang: Lang) -> Markup {
         .map(|badge| {
             let verify_label = if pt { "Verificar no Credly ↗" } else { "Verify on Credly ↗" };
             html! {
-                <article class="badge-card">
+                <article class="badge-card" data-fx="true">
                     <div>
                         <div class="badge-meta">
                             <span>{&badge.issuer}</span>
@@ -447,16 +703,31 @@ fn credentials_preview(cx: &RenderContext, lang: Lang) -> Markup {
                     {edu_cards}
                 </div>
 
-                <div class="issuer-strip" aria-label={if pt { "Emissores no Credly" } else { "Credly issuers" }}>
+                <ul class="issuer-bars" data-fx="true" aria-label={if pt { "Badges por emissor no Credly" } else { "Credly badges by issuer" }}>
                     {issuer_pills}
-                </div>
+                </ul>
 
-                <div class="badge-grid">
+                <div class="badge-grid floppy-grid">
                     {featured_badges}
                 </div>
             </div>
         </section>
     }
+}
+
+/// Turns bare URLs inside imported LinkedIn text into short links.
+fn with_links(text: &str) -> Markup {
+    text.split_whitespace()
+        .map(|word| {
+            if let Some(rest) = word.strip_prefix("https://") {
+                let host = rest.split('/').next().unwrap_or(rest);
+                let label = format!("{} ↗", host.trim_start_matches("www."));
+                html! { <a href={word} target="_blank" rel="noopener noreferrer">{label}</a>" " }
+            } else {
+                html! { {word}" " }
+            }
+        })
+        .collect()
 }
 
 fn journey(cx: &RenderContext, lang: Lang) -> Markup {
@@ -472,7 +743,7 @@ fn journey(cx: &RenderContext, lang: Lang) -> Markup {
             let period = if pt { &exp.period_pt } else { &exp.period_en };
             let summary = if pt { &exp.summary_pt } else { &exp.summary_en };
             html! {
-                <article class="timeline-card">
+                <article class="timeline-card" data-fx="true">
                     <span class="period">{period}</span>
                     <h3>{&exp.org}</h3>
                     <p class="role">{role}</p>
@@ -495,9 +766,12 @@ fn journey(cx: &RenderContext, lang: Lang) -> Markup {
                 &honor.detail_en
             };
             html! {
-                <article class="honor-card">
-                    <strong>{title}</strong>
-                    <span>{detail}</span>
+                <article class="honor-card trophy-card" data-fx="true">
+                    {trophy_icon()}
+                    <div>
+                        <strong>{title}</strong>
+                        <span>{with_links(detail)}</span>
+                    </div>
                 </article>
             }
         })
@@ -524,14 +798,13 @@ fn journey(cx: &RenderContext, lang: Lang) -> Markup {
                 @if !cx.data.linkedin.volunteering.is_empty() {
                     <div class="sub-block">
                         <p class="kicker">{if pt { "Voluntariado & Comunidade" } else { "Volunteering & Community" }}</p>
-                        <div class="honors-grid trio-grid">
+                        <div class="timeline-grid">
                             @for vol in &cx.data.linkedin.volunteering {
-                                <article class="honor-card">
-                                    <strong>{format!("{} — {}", vol.role, vol.org)}</strong>
-                                    <span>{&vol.period}</span>
-                                    @if !vol.description.is_empty() {
-                                        <p class="vol-desc">{&vol.description}</p>
-                                    }
+                                <article class="timeline-card">
+                                    <span class="period">{&vol.period}</span>
+                                    <h3>{&vol.org}</h3>
+                                    <p class="role">{&vol.role}</p>
+                                    <p>{with_links(&vol.description)}</p>
                                 </article>
                             }
                         </div>
@@ -696,6 +969,8 @@ pub fn page(cx: &RenderContext, lang: Lang) -> Markup {
 
     let body = html! {
         {hero(cx, lang)}
+        {ticker(lang)}
+        {scoreboard(cx, lang)}
         {about(lang)}
         {ecosystem(lang)}
         {credentials_preview(cx, lang)}

@@ -142,6 +142,13 @@
       window.addEventListener("resize", updateNavLayout);
     }
     updateNavLayout();
+    // The web fonts change how wide the menu is, so measure again once they are in.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        lastMeasuredWidth = 0;
+        updateNavLayout();
+      });
+    }
   }
 
   // Progressive enhancement for /credenciais/ & /en/credentials/ (Credly + LinkedIn filters)

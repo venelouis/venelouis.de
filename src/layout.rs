@@ -235,18 +235,13 @@ fn menu_icon() -> Markup {
     }
 }
 
-fn brand_mark() -> Markup {
+fn brand_mark(cx: &RenderContext) -> Markup {
     html! {
-        <svg class="brand-mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill="#0c1424" />
-            <rect x="1.25" y="1.25" width="33.5" height="33.5" rx="8.75" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.4" />
-            <path d="M9 10.5h4.9l4.1 11.8 4.1-11.8H27l-7.1 17h-3.8L9 10.5z" fill="#f1f5fb" />
-            <circle cx="26.5" cy="25.2" r="2.5" fill="#ffad72" />
-        </svg>
+        <img class="brand-mark" src={cx.assets.avatar.as_str()} alt="" width="42" height="42" />
     }
 }
 
-fn header(meta: &PageMeta) -> Markup {
+fn header(cx: &RenderContext, meta: &PageMeta) -> Markup {
     let pt = meta.lang.is_pt();
     let home = meta.lang.home_href();
     let creds = meta.lang.credentials_href();
@@ -310,7 +305,7 @@ fn header(meta: &PageMeta) -> Markup {
         <header class="site-header" data-site-header="true">
             <div class="shell nav-inner" data-nav-inner="true">
                 <a class="brand" href={home} aria-label="Venelouis">
-                    {brand_mark()}
+                    {brand_mark(cx)}
                     <span class="brand-text">"venelouis"<span class="brand-period">"."</span></span>
                 </a>
 
@@ -421,12 +416,13 @@ fn footer(cx: &RenderContext, lang: Lang) -> Markup {
     };
 
     html! {
+        <div class="grid-floor" aria-hidden="true"><div></div></div>
         <footer class="site-footer">
             <div class="shell">
                 <div class="footer-grid">
                     <div class="footer-brand">
                         <a class="brand" href={lang.home_href()}>
-                            {brand_mark()}
+                            {brand_mark(cx)}
                             <span class="brand-text">"venelouis"<span class="brand-period">"."</span></span>
                         </a>
                         <p>{tagline}</p>
@@ -462,7 +458,7 @@ fn footer(cx: &RenderContext, lang: Lang) -> Markup {
                     </div>
                 </div>
 
-                <aside class="rullst-showcase" aria-label={rullst_kicker}>
+                <aside class="rullst-showcase" data-fx="true" aria-label={rullst_kicker}>
                     <div class="rullst-showcase-brand">
                         <picture>
                             <source srcset={cx.assets.rullst_webp.as_str()} type="image/webp" />
@@ -503,53 +499,71 @@ fn footer(cx: &RenderContext, lang: Lang) -> Markup {
     }
 }
 
-/// Full-screen terminal opening, hidden unless `theme-init.js` adds `intro-on` to the root.
+/// Boot screen and title card, hidden unless `theme-init.js` adds `intro-on` to the root.
 fn intro(cx: &RenderContext, lang: Lang) -> Markup {
     let pt = lang.is_pt();
-    let badge_count = cx.data.credly.total_count;
-    let (command, lines, granted, role, skip) = if pt {
+    let badges = cx.data.credly.total_count;
+    let certs = cx.data.linkedin.linkedin_certifications.len();
+    let (badges_txt, certs_txt, ico_val, trackers_txt, none_txt, start_txt) = if pt {
         (
-            "ssh visitante@venelouis.de",
-            [
-                format!("Rullst {RULLST_VERSION}, compilado em Rust"),
-                "ICO 2025: 1º e 3º lugares globais".to_owned(),
-                format!("{badge_count} badges verificados no Credly"),
-                "0 cookies, 0 rastreadores".to_owned(),
-            ],
-            "acesso liberado",
-            "professor, engenheiro multi-cloud, criador do Rullst",
-            "Pular abertura",
+            "Badges Credly",
+            "Certificados",
+            "1º e 3º do mundo",
+            "Rastreadores",
+            "nenhum",
+            "Iniciando venelouis.de",
         )
     } else {
         (
-            "ssh guest@venelouis.de",
-            [
-                format!("Rullst {RULLST_VERSION}, compiled in Rust"),
-                "ICO 2025: 1st and 3rd place worldwide".to_owned(),
-                format!("{badge_count} badges verified on Credly"),
-                "0 cookies, 0 trackers".to_owned(),
-            ],
-            "access granted",
+            "Credly badges",
+            "Certificates",
+            "1st and 3rd worldwide",
+            "Trackers",
+            "none",
+            "Starting venelouis.de",
+        )
+    };
+    let (role, press_key, press_touch, skip) = if pt {
+        (
+            "professor, engenheiro multi-cloud, criador do Rullst",
+            "Pressione Enter",
+            "Toque para entrar",
+            "Pular",
+        )
+    } else {
+        (
             "teacher, multi-cloud engineer, creator of Rullst",
-            "Skip intro",
+            "Press Enter",
+            "Tap to enter",
+            "Skip",
         )
     };
 
     html! {
         <div class="intro" data-intro="true" aria-hidden="true">
-            <canvas></canvas>
-            <div class="intro-stage">
-                <div class="intro-log">
-                    <p><span class="intro-prompt">"$ "</span><span data-intro-command={command}></span><span class="caret"></span></p>
-                    @for line in &lines {
-                        <p data-intro-line="true"><span class="intro-ok">"[ok] "</span>{line}</p>
+            <canvas class="intro-rain" data-intro-rain="true"></canvas>
+            <div class="boot">
+                <canvas class="boot-photo" data-boot-photo="true" width="320" height="320"></canvas>
+                <p class="boot-title">{format!("VeneBIOS {RULLST_VERSION}")}</p>
+                <dl>
+                    <div data-boot-line="true"><dt>"CPU"</dt><dd>{format!("Rust + Rullst {RULLST_VERSION}")}</dd></div>
+                    <div data-boot-line="true"><dt>{badges_txt}</dt><dd><span data-boot-count={badges}>{badges}</span>" OK"</dd></div>
+                    <div data-boot-line="true"><dt>{certs_txt}</dt><dd><span data-boot-count={certs}>{certs}</span>" OK"</dd></div>
+                    <div data-boot-line="true"><dt>"ICO 2025"</dt><dd>{ico_val}</dd></div>
+                    <div data-boot-line="true"><dt>{trackers_txt}</dt><dd>{none_txt}</dd></div>
+                </dl>
+                <p data-boot-line="true">{start_txt}</p>
+                <p class="boot-bar" data-boot-bar="true" data-boot-line="true">
+                    @for _ in 0..24 {
+                        <i></i>
                     }
-                    <p class="intro-granted" data-intro-line="true">{granted}</p>
-                </div>
-                <div class="intro-id">
-                    <p class="intro-name"><span data-intro-name="venelouis"></span><span class="brand-period">"."</span></p>
-                    <p class="intro-role">{role}</p>
-                </div>
+                </p>
+            </div>
+            <div class="title-card">
+                <canvas class="title-photo" data-title-photo="true" width="320" height="320"></canvas>
+                <p class="intro-name"><span data-intro-name="venelouis"></span><span class="brand-period">"."</span></p>
+                <p class="intro-role">{role}</p>
+                <p class="intro-press"><span class="for-keys">{press_key}</span><span class="for-touch">{press_touch}</span></p>
             </div>
             <span class="intro-skip">{skip}</span>
         </div>
@@ -609,13 +623,11 @@ pub fn document(cx: &RenderContext, meta: &PageMeta, body: Markup) -> Markup {
                 <meta name="twitter:description" content={meta.description} />
                 <meta name="twitter:image" content="https://venelouis.de/assets/og-image.png" />
                 <meta name="twitter:image:alt" content={og_image_alt} />
-                <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-                <link rel="icon" type="image/png" href="/assets/favicon.png" />
+                <link rel="icon" type="image/png" sizes="64x64" href={cx.assets.favicon.as_str()} />
+                <link rel="apple-touch-icon" href={cx.assets.touch_icon.as_str()} />
                 <link rel="stylesheet" href={cx.assets.css.as_str()} />
                 <script src={cx.assets.js.as_str()} defer></script>
-                @if meta.active == ActivePage::Home {
-                    <script src={cx.assets.intro.as_str()} defer></script>
-                }
+                <script src={cx.assets.retro.as_str()} defer></script>
                 {json_ld(meta, cx.data)}
             </head>
             <body>
@@ -623,7 +635,7 @@ pub fn document(cx: &RenderContext, meta: &PageMeta, body: Markup) -> Markup {
                 @if meta.active == ActivePage::Home {
                     {intro(cx, meta.lang)}
                 }
-                {header(meta)}
+                {header(cx, meta)}
                 <main id="main">
                     {body}
                 </main>
