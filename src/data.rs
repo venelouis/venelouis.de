@@ -117,7 +117,7 @@ pub struct Project {
     pub cta_en: &'static str,
 }
 
-pub const PROJECTS: [Project; 6] = [
+pub const PROJECTS: [Project; 7] = [
     Project {
         domain: "rullst.win",
         href_pt: "https://rullst.win/pt-br/",
@@ -130,6 +130,19 @@ pub const PROJECTS: [Project; 6] = [
         tags_en: &["Rust", "Axum & SQLx", "Open Source"],
         cta_pt: "Explorar rullst.win",
         cta_en: "Explore rullst.win",
+    },
+    Project {
+        domain: "academy.rullst.win",
+        href_pt: "https://academy.rullst.win/pt-BR",
+        href_en: "https://academy.rullst.win/en",
+        title_pt: "Rullst Academy: curso gratuito de Rust",
+        title_en: "Rullst Academy: free Rust course",
+        body_pt: "Trilhas gratuitas de Rust e Rullst, do primeiro programa ao deploy, com código que roda na página e projetos próprios. Dá para começar sem conta e sem instalar nada, a partir dos 13 anos.",
+        body_en: "Free Rust and Rullst paths, from the first program to deployment, with code that runs on the page and projects of your own. Start without an account or any install, from age 13.",
+        tags_pt: &["Gratuito", "Rust do zero", "13+ anos"],
+        tags_en: &["Free", "Rust from zero", "Ages 13+"],
+        cta_pt: "Começar na Academy",
+        cta_en: "Start at the Academy",
     },
     Project {
         domain: "vene.win",

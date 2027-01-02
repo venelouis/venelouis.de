@@ -367,8 +367,11 @@
     var input = form.querySelector("input");
     var log = document.querySelector("[data-term-log]");
     var commands = $$("[data-term-commands] [data-cmd]");
+    var chips = document.querySelector(".term-chips");
+    var quiz = document.querySelector("[data-quiz]");
     var past = [];
     var cursor = 0;
+    var round = null; // { index, right } while the quiz is running
 
     function print(text, className) {
       var line = document.createElement("p");
@@ -378,9 +381,68 @@
       log.scrollTop = log.scrollHeight;
     }
 
+    function chip(label) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("data-term-run", label);
+      button.textContent = label;
+      return button;
+    }
+
+    function ask() {
+      var question = quiz.children[round.index];
+      print(round.index + 1 + "/" + quiz.children.length + " " + question.textContent);
+      var options = question.getAttribute("data-options").split(" ");
+      chips.replaceChildren.apply(chips, options.concat(quiz.getAttribute("data-quit")).map(chip));
+    }
+
+    function label(text) {
+      input.placeholder = text;
+      input.setAttribute("aria-label", text);
+    }
+
+    function startQuiz() {
+      round = { index: 0, right: 0, chips: Array.from(chips.children), prompt: input.placeholder };
+      label(quiz.getAttribute("data-prompt"));
+      ask();
+    }
+
+    function endQuiz(text) {
+      print(text);
+      chips.replaceChildren.apply(chips, round.chips);
+      label(round.prompt);
+      round = null;
+    }
+
+    function answer(text) {
+      var question = quiz.children[round.index];
+      if (text.toLowerCase() === quiz.getAttribute("data-quit")) {
+        endQuiz(quiz.getAttribute("data-stopped"));
+        return;
+      }
+      if (question.getAttribute("data-options").split(" ").indexOf(text) === -1) {
+        print(quiz.getAttribute("data-retry"));
+        return;
+      }
+      var right = text === question.getAttribute("data-answer");
+      if (right) round.right += 1;
+      print(quiz.getAttribute(right ? "data-right" : "data-wrong") + " " + question.getAttribute("data-why"), right ? "" : "term-miss");
+      round.index += 1;
+      if (round.index < quiz.children.length) {
+        ask();
+      } else {
+        endQuiz(quiz.getAttribute("data-end").replace("{n}", round.right).replace("{total}", quiz.children.length));
+      }
+    }
+
     function run(raw) {
       var text = raw.trim();
       if (!text) return;
+      if (round) {
+        print("$ " + text, "term-echo");
+        answer(text);
+        return;
+      }
       past.push(text);
       cursor = past.length;
       print("$ " + text, "term-echo");
@@ -397,6 +459,7 @@
       if (action === "clear") log.textContent = "";
       if (action === "reboot") setTimeout(reboot, 350);
       if (action === "play") document.dispatchEvent(new CustomEvent("snake:open"));
+      if (action === "quiz") startQuiz();
       if (action === "theme") document.querySelector("[data-theme-toggle]").click();
       if (action && action.charAt(0) === "#") {
         setTimeout(function () { document.querySelector(action).scrollIntoView(); }, 450);
@@ -414,8 +477,12 @@
       cursor = Math.max(0, Math.min(past.length, cursor + (event.key === "ArrowUp" ? -1 : 1)));
       input.value = past[cursor] || "";
     });
-    $$("[data-term-run]").forEach(function (button) {
-      button.addEventListener("click", function () { run(button.getAttribute("data-term-run")); });
+    chips.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-term-run]");
+      if (!button) return;
+      run(button.getAttribute("data-term-run"));
+      // The quiz swaps the chips, so keep keyboard users on the row they were using.
+      if (!button.isConnected) chips.querySelector("button").focus({ preventScroll: true });
     });
   }
 

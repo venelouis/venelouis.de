@@ -149,6 +149,7 @@ fn json_ld(meta: &PageMeta, data: &SiteData) -> Markup {
                 "https://www.credly.com/users/venelouis/badges",
                 "https://vene.win/",
                 "https://rullst.win/",
+                "https://academy.rullst.win/",
                 "https://sessionize.com/venelouis",
                 "https://dev.to/venelouis",
                 "https://g.dev/venelouis",

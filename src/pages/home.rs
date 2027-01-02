@@ -144,18 +144,18 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
 /// hidden list: `data-cmd` holds the accepted words, `data-do` an optional action.
 fn terminal_prompt(lang: Lang) -> Markup {
     let pt = lang.is_pt();
-    let commands: [(&str, &str, &str); 11] = if pt {
+    let commands: [(&str, &str, &str); 13] = if pt {
         [
             (
                 "ajuda help ?",
                 "",
-                "Comandos: sobre, projetos, recordes, credenciais, aulas, contato, jogar, tema, reiniciar, limpar",
+                "Comandos: sobre, projetos, recordes, credenciais, aulas, contato, academy, jogar, desafio, tema, reiniciar, limpar",
             ),
             ("sobre about", "#sobre", "Abrindo LEIAME.TXT"),
             (
                 "projetos ecossistema projects",
                 "#ecossistema",
-                "Abrindo 6 projetos",
+                "Abrindo 7 projetos",
             ),
             ("recordes placar scores", "#recordes", "Carregando placar"),
             ("credenciais badges", "#credenciais", "Inserindo disquetes"),
@@ -170,6 +170,12 @@ fn terminal_prompt(lang: Lang) -> Markup {
                 "play",
                 "Carregando COBRINHA.EXE",
             ),
+            (
+                "academy rust curso",
+                "",
+                "Curso gratuito de Rust e Rullst, a partir dos 13 anos: academy.rullst.win",
+            ),
+            ("desafio quiz desafios", "quiz", "Carregando DESAFIO.EXE"),
             ("tema cor theme", "theme", "Trocando o monitor"),
             ("reiniciar reboot matrix intro", "reboot", "Reiniciando"),
             ("limpar clear cls", "clear", ""),
@@ -179,13 +185,13 @@ fn terminal_prompt(lang: Lang) -> Markup {
             (
                 "help ajuda ?",
                 "",
-                "Commands: about, projects, scores, credentials, lessons, contact, play, theme, reboot, clear",
+                "Commands: about, projects, scores, credentials, lessons, contact, academy, play, quiz, theme, reboot, clear",
             ),
             ("about sobre", "#sobre", "Opening README.TXT"),
             (
                 "projects ecosystem projetos",
                 "#ecossistema",
-                "Opening 6 projects",
+                "Opening 7 projects",
             ),
             (
                 "scores highscores recordes",
@@ -204,6 +210,12 @@ fn terminal_prompt(lang: Lang) -> Markup {
             ),
             ("contact whatsapp email", "#contato", "Dialing"),
             ("play game snake jogar", "play", "Loading SNAKE.EXE"),
+            (
+                "academy rust course",
+                "",
+                "Free Rust and Rullst course, from age 13: academy.rullst.win",
+            ),
+            ("quiz challenge desafio", "quiz", "Loading QUIZ.EXE"),
             ("theme color tema", "theme", "Swapping the monitor"),
             ("reboot restart matrix intro", "reboot", "Rebooting"),
             ("clear cls limpar", "clear", ""),
@@ -213,13 +225,13 @@ fn terminal_prompt(lang: Lang) -> Markup {
         (
             "Digite um comando",
             "{cmd}: comando não encontrado. Digite ajuda.",
-            ["jogar", "ajuda", "projetos", "tema"],
+            ["jogar", "desafio", "ajuda", "projetos"],
         )
     } else {
         (
             "Type a command",
             "{cmd}: command not found. Type help.",
-            ["play", "help", "projects", "theme"],
+            ["play", "quiz", "help", "projects"],
         )
     };
 
@@ -243,11 +255,124 @@ fn terminal_prompt(lang: Lang) -> Markup {
                     <button type="button" data-term-run={chip}>{chip}</button>
                 }
             </div>
+            {quiz(lang)}
             <div hidden="hidden" data-term-commands="true">
                 @for (words, action, output) in commands {
                     <span data-cmd={words} data-do={action}>{output}</span>
                 }
             </div>
+        </div>
+    }
+}
+
+/// Logic questions for the "desafio"/"quiz" command. Each entry is (question, options, answer,
+/// explanation); `retro.js` asks them in this order inside the terminal log.
+fn quiz(lang: Lang) -> Markup {
+    let pt = lang.is_pt();
+    let questions: [(&str, &str, &str, &str); 5] = if pt {
+        [
+            (
+                "Qual é o próximo número? 3, 7, 15, 31, ?",
+                "45 59 63 72",
+                "63",
+                "Dobre e some 1: 31 × 2 + 1 = 63.",
+            ),
+            (
+                "Um robô anda 3 passos para a frente e 1 para trás. Depois de 4 rodadas, a quantos passos ele está do início?",
+                "8 9 11 12",
+                "8",
+                "Cada rodada avança 2 passos: 4 × 2 = 8.",
+            ),
+            (
+                "Quanto vale o número binário 1101?",
+                "11 12 13 14",
+                "13",
+                "8 + 4 + 0 + 1 = 13.",
+            ),
+            (
+                "total = 0. Para i de 1 até 4: total = total + i. Quanto vale total no fim?",
+                "4 8 10 16",
+                "10",
+                "1 + 2 + 3 + 4 = 10.",
+            ),
+            (
+                "Num torneio mata-mata com 16 jogadores, quantas partidas são jogadas até sair o campeão?",
+                "8 15 16 31",
+                "15",
+                "Cada partida elimina 1 jogador, e 15 precisam sair.",
+            ),
+        ]
+    } else {
+        [
+            (
+                "What comes next? 3, 7, 15, 31, ?",
+                "45 59 63 72",
+                "63",
+                "Double it and add 1: 31 × 2 + 1 = 63.",
+            ),
+            (
+                "A robot walks 3 steps forward and 1 step back. After 4 rounds, how many steps is it from the start?",
+                "8 9 11 12",
+                "8",
+                "Each round gains 2 steps: 4 × 2 = 8.",
+            ),
+            (
+                "What is the binary number 1101 worth?",
+                "11 12 13 14",
+                "13",
+                "8 + 4 + 0 + 1 = 13.",
+            ),
+            (
+                "total = 0. For i from 1 to 4: total = total + i. What is total at the end?",
+                "4 8 10 16",
+                "10",
+                "1 + 2 + 3 + 4 = 10.",
+            ),
+            (
+                "In a knockout tournament with 16 players, how many matches are played to get a champion?",
+                "8 15 16 31",
+                "15",
+                "Each match knocks out 1 player, and 15 have to go.",
+            ),
+        ]
+    };
+    let (right, wrong, retry, end, quit, stopped, prompt) = if pt {
+        (
+            "Certo!",
+            "Ainda não.",
+            "Escolha uma das opções ou digite sair.",
+            "Você acertou {n} de {total}. Treino para olimpíadas: vene.win",
+            "sair",
+            "Desafio encerrado.",
+            "Digite a resposta",
+        )
+    } else {
+        (
+            "Right!",
+            "Not yet.",
+            "Pick one of the options or type quit.",
+            "You got {n} out of {total}. Olympiad training: vene.win/en",
+            "quit",
+            "Quiz closed.",
+            "Type your answer",
+        )
+    };
+
+    html! {
+        <div
+            hidden="hidden"
+            data-quiz="true"
+            data-right={right}
+            data-wrong={wrong}
+            data-retry={retry}
+            data-end={end}
+            data-quit={quit}
+            data-stopped={stopped}
+            data-prompt={prompt}
+        >
+            @for (question, options, answer, why) in questions {
+                <span data-options={options} data-answer={answer} data-why={why}>{question}</span>
+            }
         </div>
     }
 }
@@ -940,6 +1065,12 @@ fn contact(lang: Lang) -> Markup {
         )
     };
 
+    let wa_href = if pt {
+        "https://wa.me/5585986794831?text=Ol%C3%A1%2C%20Venelouis!%20Vim%20pelo%20venelouis.de%20e%20gostaria%20de%20conversar."
+    } else {
+        "https://wa.me/5585986794831?text=Hello%2C%20Venelouis!%20I%20found%20you%20on%20venelouis.de%20and%20would%20like%20to%20talk."
+    };
+
     html! {
         <section class="section" id="contato" aria-labelledby="contato-heading">
             <div class="shell">
@@ -949,7 +1080,7 @@ fn contact(lang: Lang) -> Markup {
                         <h2 id="contato-heading" class="contact-title">{title}</h2>
                         <p>{body}</p>
                         <div class="hero-actions flush">
-                            <a class="btn btn-primary" href="https://wa.me/5585986794831" target="_blank" rel="noopener noreferrer">{wa_cta}</a>
+                            <a class="btn btn-primary" href={wa_href} target="_blank" rel="noopener noreferrer">{wa_cta}</a>
                             <a class="btn" href="mailto:venelouistyago@gmail.com">"venelouistyago@gmail.com"</a>
                             <a class="btn" href={if pt { "https://vene.win/" } else { "https://vene.win/en" }} target="_blank" rel="noopener noreferrer">{lessons_cta}</a>
                         </div>
