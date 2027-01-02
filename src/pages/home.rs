@@ -467,7 +467,7 @@ fn ticker(lang: Lang) -> Markup {
             "ICO, IJAIO e ACSL Brasil",
             "Cibersegurança",
             "IA e computação quântica",
-            "Aulas dos 4 aos 99 anos",
+            "Aulas para todas as idades",
             "7 idiomas antigos",
             "Capoeira em Santo André",
         ]
@@ -478,7 +478,7 @@ fn ticker(lang: Lang) -> Markup {
             "ICO, IJAIO and ACSL Brazil",
             "Cybersecurity",
             "AI and quantum computing",
-            "Lessons from age 4 to 99",
+            "Lessons for all ages",
             "7 ancient languages",
             "Capoeira in Santo André",
         ]
@@ -691,8 +691,8 @@ fn about(lang: Lang) -> Markup {
                                     <span>"Vertex AI, Gemini, CyberOps, Hackers do Bem (RNP) e OPSWAT."</span>
                                 </div>
                                 <div class="focus-item">
-                                    <strong>"Educação 4–99 anos"</strong>
-                                    <span>"Do Scratch e criação de jogos a algoritmos avançados no vene.win."</span>
+                                    <strong>"Educação para todas as idades"</strong>
+                                    <span>"Do primeiro projeto às olimpíadas internacionais, no vene.win. Basta já saber ler e conseguir interagir."</span>
                                 </div>
                                 <div class="focus-item">
                                     <strong>"Línguas & Humanidades"</strong>
@@ -762,8 +762,8 @@ fn about(lang: Lang) -> Markup {
                                     <span>"Vertex AI, Gemini, CyberOps, RNP Hackers do Bem, and OPSWAT."</span>
                                 </div>
                                 <div class="focus-item">
-                                    <strong>"Education (Ages 4+)"</strong>
-                                    <span>"From Scratch and game creation to algorithms at vene.win."</span>
+                                    <strong>"Education for all ages"</strong>
+                                    <span>"From the first project to international olympiads, at vene.win. All it takes is being able to read and interact."</span>
                                 </div>
                                 <div class="focus-item">
                                     <strong>"Languages & Humanities"</strong>
