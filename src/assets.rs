@@ -5,6 +5,7 @@ use sha2::{Digest, Sha256};
 const CSS: &[u8] = include_bytes!("../site-assets/site.css");
 const JS: &[u8] = include_bytes!("../site-assets/site.js");
 const RETRO: &[u8] = include_bytes!("../site-assets/retro.js");
+const SNAKE: &[u8] = include_bytes!("../site-assets/snake.js");
 const THEME_INIT: &[u8] = include_bytes!("../site-assets/theme-init.js");
 const FAVICON_PNG: &[u8] = include_bytes!("../site-assets/favicon.png");
 const TOUCH_ICON: &[u8] = include_bytes!("../site-assets/touch-icon.png");
@@ -23,10 +24,11 @@ const FLAG_BR: &[u8] = include_bytes!("../site-assets/flags/br.svg");
 const FLAG_US: &[u8] = include_bytes!("../site-assets/flags/us.svg");
 
 /// Published path of each embedded static asset and its raw bytes.
-pub const FILES: [(&str, &[u8]); 19] = [
+pub const FILES: [(&str, &[u8]); 20] = [
     ("assets/site.css", CSS),
     ("assets/site.js", JS),
     ("assets/retro.js", RETRO),
+    ("assets/snake.js", SNAKE),
     ("assets/theme-init.js", THEME_INIT),
     ("assets/favicon.png", FAVICON_PNG),
     ("assets/touch-icon.png", TOUCH_ICON),
@@ -50,6 +52,7 @@ pub struct Assets {
     pub css: String,
     pub js: String,
     pub retro: String,
+    pub snake: String,
     pub theme_init: String,
     pub favicon: String,
     pub touch_icon: String,
@@ -75,6 +78,7 @@ impl Assets {
             css: format!("/assets/site.css?v={}", version(CSS)),
             js: format!("/assets/site.js?v={}", version(JS)),
             retro: format!("/assets/retro.js?v={}", version(RETRO)),
+            snake: format!("/assets/snake.js?v={}", version(SNAKE)),
             theme_init: format!("/assets/theme-init.js?v={}", version(THEME_INIT)),
             favicon: format!("/assets/favicon.png?v={}", version(FAVICON_PNG)),
             touch_icon: format!("/assets/touch-icon.png?v={}", version(TOUCH_ICON)),
@@ -99,6 +103,7 @@ impl Assets {
             "assets/site.css" => Some(&self.css),
             "assets/site.js" => Some(&self.js),
             "assets/retro.js" => Some(&self.retro),
+            "assets/snake.js" => Some(&self.snake),
             "assets/theme-init.js" => Some(&self.theme_init),
             "assets/favicon.png" => Some(&self.favicon),
             "assets/touch-icon.png" => Some(&self.touch_icon),

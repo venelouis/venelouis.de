@@ -396,6 +396,7 @@
       var action = match.getAttribute("data-do");
       if (action === "clear") log.textContent = "";
       if (action === "reboot") setTimeout(reboot, 350);
+      if (action === "play") document.dispatchEvent(new CustomEvent("snake:open"));
       if (action === "theme") document.querySelector("[data-theme-toggle]").click();
       if (action && action.charAt(0) === "#") {
         setTimeout(function () { document.querySelector(action).scrollIntoView(); }, 450);

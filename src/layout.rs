@@ -628,6 +628,9 @@ pub fn document(cx: &RenderContext, meta: &PageMeta, body: Markup) -> Markup {
                 <link rel="stylesheet" href={cx.assets.css.as_str()} />
                 <script src={cx.assets.js.as_str()} defer></script>
                 <script src={cx.assets.retro.as_str()} defer></script>
+                @if meta.active == ActivePage::Home {
+                    <script src={cx.assets.snake.as_str()} defer></script>
+                }
                 {json_ld(meta, cx.data)}
             </head>
             <body>

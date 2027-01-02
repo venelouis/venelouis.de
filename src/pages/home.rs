@@ -131,6 +131,7 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
                                 </div>
                             </dl>
                             {terminal_prompt(lang)}
+                            {snake_game(lang)}
                         </div>
                     </aside>
                 </div>
@@ -143,12 +144,12 @@ fn hero(cx: &RenderContext, lang: Lang) -> Markup {
 /// hidden list: `data-cmd` holds the accepted words, `data-do` an optional action.
 fn terminal_prompt(lang: Lang) -> Markup {
     let pt = lang.is_pt();
-    let commands: [(&str, &str, &str); 10] = if pt {
+    let commands: [(&str, &str, &str); 11] = if pt {
         [
             (
                 "ajuda help ?",
                 "",
-                "Comandos: sobre, projetos, recordes, credenciais, aulas, contato, tema, reiniciar, limpar",
+                "Comandos: sobre, projetos, recordes, credenciais, aulas, contato, jogar, tema, reiniciar, limpar",
             ),
             ("sobre about", "#sobre", "Abrindo LEIAME.TXT"),
             (
@@ -164,6 +165,11 @@ fn terminal_prompt(lang: Lang) -> Markup {
                 "Aulas particulares de programação, jogos, IA e olimpíadas: vene.win",
             ),
             ("contato whatsapp email", "#contato", "Discando"),
+            (
+                "jogar jogo cobrinha snake play",
+                "play",
+                "Carregando COBRINHA.EXE",
+            ),
             ("tema cor theme", "theme", "Trocando o monitor"),
             ("reiniciar reboot matrix intro", "reboot", "Reiniciando"),
             ("limpar clear cls", "clear", ""),
@@ -173,7 +179,7 @@ fn terminal_prompt(lang: Lang) -> Markup {
             (
                 "help ajuda ?",
                 "",
-                "Commands: about, projects, scores, credentials, lessons, contact, theme, reboot, clear",
+                "Commands: about, projects, scores, credentials, lessons, contact, play, theme, reboot, clear",
             ),
             ("about sobre", "#sobre", "Opening README.TXT"),
             (
@@ -197,6 +203,7 @@ fn terminal_prompt(lang: Lang) -> Markup {
                 "Private lessons in coding, games, AI and olympiads: vene.win/en",
             ),
             ("contact whatsapp email", "#contato", "Dialing"),
+            ("play game snake jogar", "play", "Loading SNAKE.EXE"),
             ("theme color tema", "theme", "Swapping the monitor"),
             ("reboot restart matrix intro", "reboot", "Rebooting"),
             ("clear cls limpar", "clear", ""),
@@ -206,13 +213,13 @@ fn terminal_prompt(lang: Lang) -> Markup {
         (
             "Digite um comando",
             "{cmd}: comando não encontrado. Digite ajuda.",
-            ["ajuda", "projetos", "recordes", "tema"],
+            ["jogar", "ajuda", "projetos", "tema"],
         )
     } else {
         (
             "Type a command",
             "{cmd}: command not found. Type help.",
-            ["help", "projects", "scores", "theme"],
+            ["play", "help", "projects", "theme"],
         )
     };
 
@@ -241,6 +248,87 @@ fn terminal_prompt(lang: Lang) -> Markup {
                     <span data-cmd={words} data-do={action}>{output}</span>
                 }
             </div>
+        </div>
+    }
+}
+
+/// Snake window content, hidden until the terminal runs "jogar"/"play". Logic in `snake.js`.
+fn snake_game(lang: Lang) -> Markup {
+    let pt = lang.is_pt();
+    let (words, board_label, score_txt, best_txt, close_txt) = if pt {
+        (
+            "RUST NUVEM JOGO CODIGO REDES ROBO PYTHON RULLST CAPOEIRA ALGORITMO",
+            "Jogo da cobrinha. Use as setas para virar, Enter para pausar e Esc para sair.",
+            "Pontos",
+            "Recorde",
+            "Sair",
+        )
+    } else {
+        (
+            "RUST CLOUD GAME CODE ROBOT PYTHON RULLST NETWORK CAPOEIRA ALGORITHM",
+            "Snake game. Use the arrow keys to turn, Enter to pause and Esc to quit.",
+            "Score",
+            "Best",
+            "Quit",
+        )
+    };
+    let (ready, paused, over, record) = if pt {
+        (
+            "Coma as letras na ordem e monte a palavra. Aperte uma seta ou deslize para começar.",
+            "Pausado. Aperte uma seta ou deslize para continuar.",
+            "Você se mordeu! {n} pontos. Enter ou toque para jogar de novo.",
+            "Novo recorde: {n} pontos! Enter ou toque para jogar de novo.",
+        )
+    } else {
+        (
+            "Eat the letters in order to spell the word. Press an arrow or swipe to start.",
+            "Paused. Press an arrow or swipe to continue.",
+            "You bit yourself! {n} points. Enter or tap to play again.",
+            "New record: {n} points! Enter or tap to play again.",
+        )
+    };
+    let turns = if pt {
+        [
+            ("left", "←", "Esquerda"),
+            ("up", "↑", "Cima"),
+            ("down", "↓", "Baixo"),
+            ("right", "→", "Direita"),
+        ]
+    } else {
+        [
+            ("left", "←", "Left"),
+            ("up", "↑", "Up"),
+            ("down", "↓", "Down"),
+            ("right", "→", "Right"),
+        ]
+    };
+
+    html! {
+        <div
+            class="game"
+            hidden="hidden"
+            data-game="true"
+            data-words={words}
+            data-ready={ready}
+            data-paused={paused}
+            data-over={over}
+            data-record={record}
+        >
+            <div class="game-status">
+                <span class="game-word" data-game-word="true"></span>
+                <span>{score_txt}" "<b data-game-score="true">"0"</b></span>
+                <span>{best_txt}" "<b data-game-best="true">"0"</b></span>
+            </div>
+            <div class="game-board" data-game-board="true" tabindex="0" role="application" aria-label={board_label}>
+                <canvas width="480" height="360"></canvas>
+                <p class="game-message" role="status" data-game-message="true"></p>
+            </div>
+            <div class="game-pad">
+                @for (direction, arrow, label) in turns {
+                    <button type="button" data-game-turn={direction} aria-label={label}>{arrow}</button>
+                }
+            </div>
+            <button type="button" class="game-close" data-game-close="true">{close_txt}</button>
         </div>
     }
 }

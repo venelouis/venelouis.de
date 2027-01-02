@@ -8,6 +8,7 @@ Hub pessoal de autoridade de **Venelouis** (Educador de Tecnologia, Engenheiro M
 - **Zero dependências externas em runtime**: Content-Security-Policy estrita, zero fontes/scripts/rastreadores de terceiros, assets com cache-busting SHA-256.
 - **Tema claro e escuro**: segue `prefers-color-scheme` com alternância manual sem flash (`site-assets/theme-init.js` + `light-dark()`).
 - **Visual retrô**: tela de boot na primeira visita da sessão (pulável), chuva de caracteres, terminal com comandos, placar e disquetes em `site-assets/retro.js` e `site-assets/site.css`. Com `prefers-reduced-motion` tudo fica parado; a abertura só roda pelo botão Reiniciar.
+- **Cobrinha no terminal**: o comando `jogar` abre um jogo em que a cobra come letras e forma palavras (`site-assets/snake.js`).
 - **Fontes auto-hospedadas** (Pixelify Sans, VT323, IBM Plex Sans; licença em `site-assets/fonts/OFL.txt`).
 - **Credenciais verificadas**: catálogo completo dos 58 badges públicos do **Credly** (`data/credly_badges.json`) + formações, experiências e honras do **LinkedIn** (`data/linkedin.json`).
 

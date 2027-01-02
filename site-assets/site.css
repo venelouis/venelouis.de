@@ -846,6 +846,119 @@ h3 {
   color: #07120a;
 }
 
+/* Snake */
+.term-body.is-gaming {
+  align-content: start;
+}
+
+.term-body.is-gaming > :not(.game) {
+  display: none;
+}
+
+.game {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.game-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
+  color: var(--muted);
+}
+
+.game-status b {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.game-word {
+  flex: 1 0 100%;
+  display: flex;
+  gap: 4px;
+}
+
+.game-word span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 34px;
+  border: 2px solid var(--line-strong);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.game-word .is-eaten {
+  border-color: #b0f588;
+  background: #b0f588;
+  color: #07120a;
+}
+
+.game-word .is-next {
+  border-color: #ffad72;
+  color: #ffad72;
+}
+
+.game-board {
+  position: relative;
+  display: grid;
+  border: 2px solid #b0f588;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.game-board canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.game-message {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: #b0f588;
+  color: #07120a;
+}
+
+.game-pad {
+  display: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.game-pad button,
+.game-close {
+  min-height: 44px;
+  border: 2px solid var(--line-strong);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.game-pad button {
+  min-height: 60px;
+  font-size: 1.8rem;
+}
+
+.game-pad button:active,
+.game-close:hover {
+  background: #b0f588;
+  color: #07120a;
+}
+
+@media (hover: none) {
+  .game-pad {
+    display: grid;
+  }
+}
+
 /* LED band */
 .ticker {
   overflow: hidden;
